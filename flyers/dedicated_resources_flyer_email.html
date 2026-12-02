@@ -1,551 +1,398 @@
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
-<html xmlns="http://www.w3.org/1999/xhtml" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office" lang="en">
+<!DOCTYPE html>
+<html lang="en">
 <head>
-  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="x-apple-disable-message-reformatting" />
-  <title>Reubro Dedicated Resources &#8212; Engineers Who Work Only for You</title>
-  <!--[if mso]>
-  <noscript><xml><o:OfficeDocumentSettings><o:PixelsPerInch>96</o:PixelsPerInch></o:OfficeDocumentSettings></xml></noscript>
-  <style type="text/css">body, table, td, p, a, span, h1, h2, h3 { font-family: Arial, Helvetica, sans-serif !important; }</style>
-  <![endif]-->
-  <!--[if !mso]><!-->
-  <link href="https://fonts.googleapis.com/css2?family=42dot+Sans:wght@400;700&amp;display=swap" rel="stylesheet" type="text/css" />
-  <!--<![endif]-->
-  <style type="text/css">
-    body { margin:0; padding:0; -webkit-text-size-adjust:100%; -ms-text-size-adjust:100%; }
-    img { -ms-interpolation-mode:bicubic; }
-    a[x-apple-data-detectors] { color:inherit !important; text-decoration:none !important; }
-    @media only screen and (max-width:620px) {
-      .wrap-pad { padding:0 !important; }
-      .container { width:100% !important; }
-      .px-m { padding-left:20px !important; padding-right:20px !important; }
-      .stack { display:block !important; width:100% !important; height:auto !important; box-sizing:border-box !important; }
-      .gap-v { display:block !important; width:100% !important; height:10px !important; }
-      .hide-m { display:none !important; }
-      .center-m { text-align:center !important; }
-      .img-m { width:100% !important; height:auto !important; }
-      .h1-m { font-size:32px !important; line-height:36px !important; }
-      .h2-m { font-size:24px !important; line-height:29px !important; }
-      .eyebrow-m { letter-spacing:2px !important; }
-    }
-  </style>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Dedicated Resources: Personal Email</title>
+<link href="https://fonts.googleapis.com/css2?family=42dot+Sans:wght@400;700&amp;display=swap" rel="stylesheet" type="text/css" />
+<style>
+  :root {
+    --ed-bg: #E9ECEF; --ed-panel: #FFFFFF; --ed-text: #1F2733; --ed-muted: #5F6B7A;
+    --ed-line: #D5DBE3; --ed-focus: #0675E8; --ed-primary: #0675E8; --ed-ok: #1E7B45; --ed-warn: #A15C00;
+  }
+  * { box-sizing: border-box; }
+  body.ed-body { margin: 0; background: var(--ed-bg); color: var(--ed-text);
+    font-family: 'Segoe UI', system-ui, -apple-system, Arial, sans-serif; font-size: 14px; }
+  .ed-wrap { max-width: 760px; margin: 0 auto; padding: 24px 16px 8px; }
+  .ed-panel { background: var(--ed-panel); border: 1px solid var(--ed-line); border-radius: 12px; padding: 20px 22px 18px; }
+  .ed-kicker { margin: 0; font-size: 11px; font-weight: 700; letter-spacing: 1.4px; color: var(--ed-primary); text-transform: uppercase; }
+  .ed-title { margin: 4px 0 2px; font-size: 21px; line-height: 1.25; }
+  .ed-intro { margin: 0 0 16px; color: var(--ed-muted); line-height: 1.5; }
+  .ed-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 14px; }
+  .ed-full { grid-column: 1 / -1; }
+  .ed-field label { display: block; font-size: 12px; font-weight: 600; color: var(--ed-muted); margin-bottom: 5px; }
+  .ed-field input, .ed-field select, .ed-field textarea {
+    width: 100%; font: inherit; color: var(--ed-text); background: #FFF; border: 1px solid var(--ed-line);
+    border-radius: 8px; padding: 9px 11px; }
+  .ed-field textarea { min-height: 170px; resize: vertical; line-height: 1.5; }
+  .ed-field input:focus, .ed-field select:focus, .ed-field textarea:focus { outline: 2px solid var(--ed-focus); outline-offset: -1px; border-color: var(--ed-focus); }
+  .ed-row { display: flex; gap: 8px; }
+  .ed-row > input { flex: 1; min-width: 0; }
+  .ed-greet { display: grid; grid-template-columns: 110px 1fr; gap: 8px; }
+  .ed-hint { margin: 5px 0 0; font-size: 12px; color: var(--ed-muted); }
+  .ed-hint code { font-family: inherit; font-weight: 700; color: var(--ed-text); background: #EEF3F9; border-radius: 4px; padding: 0 4px; }
+  .ed-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--ed-line); }
+  .ed-btn { font: inherit; font-weight: 600; border-radius: 8px; padding: 10px 16px; cursor: pointer; border: 1px solid var(--ed-line); background: #FFF; color: var(--ed-text); }
+  .ed-btn:hover { background: #F4F6F8; }
+  .ed-btn-primary { background: var(--ed-primary); border-color: var(--ed-primary); color: #FFF; }
+  .ed-btn-primary:hover { background: var(--ed-primary); filter: brightness(1.08); }
+  .ed-btn-dark { background: #0B1730; border-color: #0B1730; color: #FFF; }
+  .ed-btn-dark:hover { background: #1A2A4A; }
+  .ed-btn-small { padding: 8px 12px; font-size: 13px; white-space: nowrap; }
+  .ed-status { font-size: 13px; color: var(--ed-muted); min-height: 18px; }
+  .ed-status.ok { color: var(--ed-ok); } .ed-status.warn { color: var(--ed-warn); }
+  .ed-howto { margin: 12px 0 0; font-size: 12.5px; color: var(--ed-muted); line-height: 1.5; }
+  .ed-howto kbd { font-family: inherit; font-size: 11.5px; border: 1px solid var(--ed-line); border-bottom-width: 2px; border-radius: 4px; padding: 0 5px; background: #FFF; }
+  .ed-preview-head { max-width: 760px; margin: 0 auto; padding: 18px 16px 8px; display: flex; justify-content: space-between; align-items: baseline; }
+  .ed-preview-head h2 { margin: 0; font-size: 13px; letter-spacing: 1.2px; text-transform: uppercase; color: var(--ed-muted); }
+  .ed-stale { font-size: 12.5px; color: var(--ed-warn); display: none; }
+  .ed-flyer { max-width: 680px; margin: 0 auto 40px; padding: 0 16px; }
+  @media (max-width: 560px) {
+    .ed-grid { grid-template-columns: 1fr; }
+    .ed-panel { padding: 16px; }
+  }
+</style>
 </head>
-<body bgcolor="#D4D7DC" style="margin:0; padding:0; background-color:#D4D7DC; font-family:'42dot Sans', 'Segoe UI', Arial, Helvetica, sans-serif;">
+<body class="ed-body">
 
-  <!-- Preheader hidden text -->
-  <div style="display:none; max-height:0; overflow:hidden; mso-hide:all;">Hand-picked mobile, web, backend, cloud and QA engineers you interview, approve and direct. Monthly, per engineer.&nbsp;&#xFEFF;&nbsp;&#xFEFF;&nbsp;&#xFEFF;&nbsp;&#xFEFF;&nbsp;&#xFEFF;&nbsp;&#xFEFF;&nbsp;&#xFEFF;</div>
+<!--
+  Personalised version of the Dedicated Resources flyer.
+  The original static email is kept as dedicated_resources_flyer_email_BACKUP_2026-12-02.html.
+-->
 
-  <!-- Outer wrapper -->
-  <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" bgcolor="#D4D7DC" style="background-color:#D4D7DC;">
-    <tr>
-      <td class="wrap-pad" align="center" valign="top" bgcolor="#D4D7DC" style="background-color:#D4D7DC; padding:24px 0;">
+<div class="ed-wrap">
+  <div class="ed-panel">
+    <p class="ed-kicker">Reubro International &middot; Dedicated Resources</p>
+    <h1 class="ed-title" id="ed-title"></h1>
+    <p class="ed-intro" id="ed-intro"></p>
 
-        <!--[if mso]><table role="presentation" border="0" cellpadding="0" cellspacing="0" width="600" align="center"><tr><td><![endif]-->
-        <!-- ── Main container: 600px ── -->
-        <table role="presentation" class="container" border="0" cellpadding="0" cellspacing="0" width="600" style="max-width:600px; width:100%; background-color:#FFFFFF;">
+    <div class="ed-grid">
+      <div class="ed-field ed-full">
+        <label for="f-subject">Email subject</label>
+        <div class="ed-row">
+          <input id="f-subject" type="text" />
+          <button class="ed-btn ed-btn-small" id="btn-subject" type="button">Copy subject</button>
+        </div>
+      </div>
 
-          <!-- ══════════ HEADER (white) ══════════ -->
-          <tr>
-            <td style="background-color:#FFFFFF; padding:11px 22px 11px 22px; border-bottom:2px solid #0675E8;">
-              <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%">
-                <tr>
-                  <td valign="middle" width="87" style="width:87px;">
-                    <a href="https://www.reubro.com" target="_blank" style="text-decoration:none;">
-                      <img src="https://raw.githubusercontent.com/sarath-reubro/email-assets/refs/heads/main/reubro_logo_color.png"
-                           alt="Reubro International" width="87" height="35"
-                           style="display:block; border:0; width:87px; height:35px;" />
-                    </a>
-                  </td>
-                  <td valign="middle" align="right">
-                    <table role="presentation" border="0" cellpadding="0" cellspacing="0" align="right">
-                      <tr>
-                        <td valign="middle" style="border-left:1px solid #D6E2EE; padding:2px 0 2px 13px; font-family:'42dot Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size:10px; font-weight:400; line-height:14px; color:#000000; white-space:nowrap;">
-                          Software &nbsp;&#183;&nbsp; Development &nbsp;&#183;&nbsp; Technology Solution
-                        </td>
-                      </tr>
-                    </table>
-                  </td>
-                </tr>
-              </table>
-            </td>
-          </tr>
+      <div class="ed-field">
+        <label for="f-name">Recipient name</label>
+        <div class="ed-greet">
+          <select id="f-greeting" aria-label="Greeting">
+            <option>Hi</option><option>Hello</option><option>Dear</option>
+          </select>
+          <input id="f-name" type="text" />
+        </div>
+        <p class="ed-hint" id="hint-name"></p>
+      </div>
 
-          <!-- ══════════ HERO (tint) ══════════ -->
-          <tr>
-            <td class="px-m" align="center" style="background-color:#F3F8FD; padding:31px 28px 24px 28px;">
-              <p class="eyebrow-m" style="margin:0; font-family:'42dot Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size:14px; font-weight:700; line-height:14px; letter-spacing:4px; text-transform:uppercase; text-align:center; color:#00AEEA;">
-                Dedicated Resources
-              </p>
-              <h1 class="h1-m" style="margin:8px 0 0 0; font-family:'42dot Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size:38px; font-weight:700; line-height:42px; text-align:center; color:#0B1730;">
-                Engineers Who Work<br />
-                <span style="color:#0675E8;">Only for You.</span>
-              </h1>
-              <p style="margin:10px 0 0 0; font-family:'42dot Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size:14px; font-weight:400; line-height:21px; text-align:center; color:#52667F;">
-                Hand-picked Reubro engineers who join your stand-ups, work in your tools and answer to your managers &#8212; for as long as you need them.
-              </p>
+      <div class="ed-field">
+        <label for="f-company">Recipient company (optional)</label>
+        <input id="f-company" type="text" placeholder="e.g. Acme Corp" />
+        <p class="ed-hint">Fills in <code>{company}</code> in the message and subject. Left blank, it reads &ldquo;your team&rdquo;.</p>
+      </div>
 
-              <!-- Benefit pills -->
-              <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" style="margin-top:16px;">
-                <tr>
-                  <td class="stack" valign="middle" width="176" style="width:176px; background-color:#FFFFFF; border:1px solid #DCE8F3; border-radius:24px; padding:10px 8px 10px 12px; font-family:'42dot Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size:11px; font-weight:700; line-height:15px; color:#0B1730; white-space:nowrap;">
-                    &#10003;&nbsp; You Interview &amp; Approve
-                  </td>
-                  <td class="gap-v" width="7" style="width:7px; font-size:0; line-height:0;">&nbsp;</td>
-                  <td class="stack" valign="middle" width="176" style="width:176px; background-color:#FFFFFF; border:1px solid #DCE8F3; border-radius:24px; padding:10px 8px 10px 12px; font-family:'42dot Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size:11px; font-weight:700; line-height:15px; color:#0B1730; white-space:nowrap;">
-                    &#10003;&nbsp; Monthly, Per Engineer
-                  </td>
-                  <td class="gap-v" width="7" style="width:7px; font-size:0; line-height:0;">&nbsp;</td>
-                  <td class="stack" valign="middle" width="176" style="width:176px; background-color:#FFFFFF; border:1px solid #DCE8F3; border-radius:24px; padding:10px 8px 10px 12px; font-family:'42dot Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size:11px; font-weight:700; line-height:15px; color:#0B1730; white-space:nowrap;">
-                    &#10003;&nbsp; Scale Up or Down
-                  </td>
-                </tr>
-              </table>
+      <div class="ed-field ed-full">
+        <label for="f-preset">Starting message</label>
+        <select id="f-preset"></select>
+        <p class="ed-hint">Choosing one replaces the text in the message box.</p>
+      </div>
 
-              <!-- Hero image -->
-              <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" style="margin-top:18px;">
-                <tr>
-                  <td align="center" style="font-size:0; line-height:0;">
-                    <img src="https://raw.githubusercontent.com/sarath-reubro/email-assets/refs/heads/main/dedicated_resources_flyer_hero.png"
-                         alt="A Reubro-built operations dashboard on a laptop and a phone" width="544"
-                         style="display:block; border:0; width:100%; max-width:544px; height:auto; border-radius:16px;" />
-                  </td>
-                </tr>
-              </table>
+      <div class="ed-field ed-full">
+        <label for="f-message">Message (edit freely; leave a blank line between paragraphs)</label>
+        <textarea id="f-message"></textarea>
+      </div>
 
-              <p style="margin:12px 0 0 0; font-family:'42dot Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size:10px; font-weight:700; line-height:16px; text-align:center; color:#0B1730;">
-                Mobile &#183; Web &#183; Backend &amp; Data &#183; Cloud &amp; DevOps &#183; QA &#183; UI/UX
-              </p>
-            </td>
-          </tr>
+      <div class="ed-field">
+        <label for="f-signoff">Sign-off</label>
+        <input id="f-signoff" type="text" list="signoff-list" />
+        <datalist id="signoff-list">
+          <option value="Best regards,"></option>
+          <option value="Kind regards,"></option>
+          <option value="Warm regards,"></option>
+          <option value="Regards,"></option>
+          <option value="Thanks,"></option>
+        </datalist>
+      </div>
 
-          <!-- ══════════ WHO WE ARE + NUMBERS (navy) ══════════ -->
-          <tr>
-            <td class="px-m" align="center" style="background-color:#0B1730; padding:30px 28px 20px 28px;">
-              <h2 class="h2-m" style="margin:0; font-family:'42dot Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size:27px; font-weight:700; line-height:33px; text-align:center; color:#FFFFFF;">
-                More engineering capacity &#8212;<br />
-                <span style="color:#CFE8FB;">without the cost and delay of hiring.</span>
-              </h2>
-              <p style="margin:10px 0 0 0; font-family:'42dot Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size:12px; font-weight:400; line-height:19px; text-align:center; color:#CFE8FB;">
-                Reubro International is a software engineering company headquartered in Kochi, India, building software for clients across the US, Europe and Asia since 1996. Some of our engineers have worked on the same client&#8217;s product for more than a decade.
-              </p>
+      <div class="ed-field">
+        <label for="f-sender">Your name</label>
+        <input id="f-sender" type="text" placeholder="e.g. Philip Abraham" />
+        <p class="ed-hint">Remembered on this computer for next time.</p>
+      </div>
 
-              <!-- Stat tiles (2 x 2) -->
-              <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" style="margin-top:18px;">
-                <tr>
-                  <td class="stack" valign="top" width="267" style="width:267px; background-color:#152440; border-radius:14px; padding:16px 16px 16px 16px;">
-                    <p style="margin:0; font-family:'42dot Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size:26px; font-weight:700; line-height:28px; color:#FFFFFF;">30+</p>
-                    <p style="margin:0; font-family:'42dot Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size:9px; font-weight:700; line-height:13px; letter-spacing:0.7px; text-transform:uppercase; color:#CFE8FB;">Years building software</p>
-                  </td>
-                  <td class="gap-v" width="10" style="width:10px; font-size:0; line-height:0;">&nbsp;</td>
-                  <td class="stack" valign="top" width="267" style="width:267px; background-color:#152440; border-radius:14px; padding:16px 16px 16px 16px;">
-                    <p style="margin:0; font-family:'42dot Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size:26px; font-weight:700; line-height:28px; color:#FFFFFF;">300+</p>
-                    <p style="margin:0; font-family:'42dot Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size:9px; font-weight:700; line-height:13px; letter-spacing:0.7px; text-transform:uppercase; color:#CFE8FB;">Clients served worldwide</p>
-                  </td>
-                </tr>
-                <tr><td colspan="3" height="10" style="height:10px; font-size:0; line-height:0;">&nbsp;</td></tr>
-                <tr>
-                  <td class="stack" valign="top" width="267" style="width:267px; background-color:#152440; border-radius:14px; padding:16px 16px 16px 16px;">
-                    <p style="margin:0; font-family:'42dot Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size:26px; font-weight:700; line-height:28px; color:#FFFFFF;">1000+</p>
-                    <p style="margin:0; font-family:'42dot Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size:9px; font-weight:700; line-height:13px; letter-spacing:0.7px; text-transform:uppercase; color:#CFE8FB;">Projects delivered</p>
-                  </td>
-                  <td class="gap-v" width="10" style="width:10px; font-size:0; line-height:0;">&nbsp;</td>
-                  <td class="stack" valign="top" width="267" style="width:267px; background-color:#152440; border-radius:14px; padding:16px 16px 16px 16px;">
-                    <p style="margin:0; font-family:'42dot Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size:26px; font-weight:700; line-height:28px; color:#FFFFFF;">20+</p>
-                    <p style="margin:0; font-family:'42dot Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size:9px; font-weight:700; line-height:13px; letter-spacing:0.7px; text-transform:uppercase; color:#CFE8FB;">Countries served</p>
-                  </td>
-                </tr>
-              </table>
-            </td>
-          </tr>
+      <div class="ed-field ed-full">
+        <label for="f-title">Your title / company (optional)</label>
+        <input id="f-title" type="text" placeholder="e.g. CEO, Reubro International" />
+        <p class="ed-hint">Shown on a line under your name. Leave blank to skip it.</p>
+      </div>
+    </div>
 
-          <!-- ══════════ HOW IT WORKS (tint) ══════════ -->
-          <tr>
-            <td class="px-m" style="background-color:#F3F8FD; padding:30px 28px 26px 28px;">
-              <p class="eyebrow-m" style="margin:0; font-family:'42dot Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size:12px; font-weight:700; line-height:14px; letter-spacing:4px; text-transform:uppercase; text-align:center; color:#00AEEA;">
-                How It Works
-              </p>
-              <h2 class="h2-m" style="margin:6px 0 0 0; font-family:'42dot Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size:28px; font-weight:700; line-height:33px; text-align:center; color:#0B1730;">
-                Your Team, Extended by Ours.
-              </h2>
-              <p style="margin:12px 0 0 0; font-family:'42dot Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size:13px; font-weight:400; line-height:20px; text-align:center; color:#52667F;">
-                Our engineers, your process. You set the priorities &#8212; we take care of everything around them.
-              </p>
+    <div class="ed-actions">
+      <button class="ed-btn ed-btn-primary" id="btn-generate" type="button">Generate flyer</button>
+      <button class="ed-btn ed-btn-dark" id="btn-copy" type="button">Copy flyer for Gmail</button>
+      <span class="ed-status" id="status" role="status" aria-live="polite"></span>
+    </div>
+    <p class="ed-howto">In Gmail, click <strong>Compose</strong>, paste the subject, then click in the message body and press <kbd>Ctrl</kbd>+<kbd>V</kbd> (<kbd>&#8984;</kbd>+<kbd>V</kbd> on a Mac). Send yourself a test first to see how it looks.</p>
+  </div>
+</div>
 
-              <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" style="margin-top:16px;">
-                <tr>
-                  <td style="padding:17px 15px 15px 15px;">
-                    <p style="margin:0; font-family:'42dot Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size:14px; font-weight:700; line-height:19px; color:#0B1730;">&#10003; You Choose Every Engineer</p>
-                    <p style="margin:0; font-family:'42dot Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size:11px; font-weight:400; line-height:16px; color:#52667F;">We shortlist the profiles; you interview and approve each one.</p>
-                  </td>
-                </tr>
-                <tr><td height="13" style="height:13px; font-size:0; line-height:0;">&nbsp;</td></tr>
-                <tr>
-                  <td style="padding:17px 15px 15px 15px;">
-                    <p style="margin:0; font-family:'42dot Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size:14px; font-weight:700; line-height:19px; color:#0B1730;">&#10003; Working Only for You</p>
-                    <p style="margin:0; font-family:'42dot Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size:11px; font-weight:400; line-height:16px; color:#52667F;">Full-time on your product &#8212; never shared with other clients.</p>
-                  </td>
-                </tr>
-                <tr><td height="13" style="height:13px; font-size:0; line-height:0;">&nbsp;</td></tr>
-                <tr>
-                  <td style="padding:17px 15px 15px 15px;">
-                    <p style="margin:0; font-family:'42dot Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size:14px; font-weight:700; line-height:19px; color:#0B1730;">&#10003; Your Stand-ups, Your Tools</p>
-                    <p style="margin:0; font-family:'42dot Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size:11px; font-weight:400; line-height:16px; color:#52667F;">They join your sprints, repos, boards and chat, and follow your process.</p>
-                  </td>
-                </tr>
-                <tr><td height="13" style="height:13px; font-size:0; line-height:0;">&nbsp;</td></tr>
-                <tr>
-                  <td style="padding:17px 15px 15px 15px;">
-                    <p style="margin:0; font-family:'42dot Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size:14px; font-weight:700; line-height:19px; color:#0B1730;">&#10003; Work Moves While You Sleep</p>
-                    <p style="margin:0; font-family:'42dot Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size:11px; font-weight:400; line-height:16px; color:#52667F;">A daily overlap for live calls, and progress waiting each morning.</p>
-                  </td>
-                </tr>
-                <tr><td height="13" style="height:13px; font-size:0; line-height:0;">&nbsp;</td></tr>
-                <tr>
-                  <td style="padding:17px 15px 15px 15px;">
-                    <p style="margin:0; font-family:'42dot Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size:14px; font-weight:700; line-height:19px; color:#0B1730;">&#10003; Scale Up or Down</p>
-                    <p style="margin:0; font-family:'42dot Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size:11px; font-weight:400; line-height:16px; color:#52667F;">Monthly rate per engineer &#8212; add or release people as your roadmap changes.</p>
-                  </td>
-                </tr>
-                <tr><td height="13" style="height:13px; font-size:0; line-height:0;">&nbsp;</td></tr>
-                <tr>
-                  <td style="padding:17px 15px 15px 15px;">
-                    <p style="margin:0; font-family:'42dot Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size:14px; font-weight:700; line-height:19px; color:#0B1730;">&#10003; Hiring, Cover &amp; Retention</p>
-                    <p style="margin:0; font-family:'42dot Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size:11px; font-weight:400; line-height:16px; color:#52667F;">Recruitment, leave cover and continuity handled by Reubro.</p>
-                  </td>
-                </tr>
-              </table>
-            </td>
-          </tr>
+<div class="ed-preview-head">
+  <h2>Flyer preview</h2>
+  <span class="ed-stale" id="stale">You have unsaved edits. Click Generate to update the preview.</span>
+</div>
+<div class="ed-flyer" id="flyer"></div>
 
-          <!-- ══════════ TECHNOLOGIES (white) ══════════ -->
-          <tr>
-            <td class="px-m" style="background-color:#FFFFFF; padding:30px 28px 30px 28px;">
-              <p class="eyebrow-m" style="margin:0; font-family:'42dot Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size:13px; font-weight:700; line-height:14px; letter-spacing:4px; text-transform:uppercase; text-align:center; color:#00AEEA;">
-                Technologies We Support
-              </p>
-              <h2 class="h2-m" style="margin:8px 0 0 0; font-family:'42dot Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size:28px; font-weight:700; line-height:33px; text-align:center; color:#0B1730;">
-                The Right Engineers for Your Stack.
-              </h2>
-              <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" style="margin-top:22px;">
-                <tr>
-                  <td align="center">
-                    <p style="margin:0 auto; max-width:463px; font-family:'42dot Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size:13px; font-weight:400; line-height:20px; text-align:center; color:#52667F;">
-                      Engineers matched to the technology you already use &#8212; chosen on skill, not on who happens to be free.
-                    </p>
-                  </td>
-                </tr>
-              </table>
+<script>
+/* ------------------------------------------------------------------ *
+ *  Editable content: subject, starting messages, defaults.            *
+ * ------------------------------------------------------------------ */
+const CFG = {
+  pageTitle: "Dedicated Resources: Personal Email",
+  intro: "For the CEO and team to send to clients, partners and prospects from your own Gmail. Fill in the fields, click Generate, then Copy and paste into Gmail.",
+  subject: "Engineers who work only for {company} | Reubro Dedicated Resources",
+  greeting: "Hi",
+  namePlaceholder: "e.g. John",
+  nameHint: "Leave blank to say “Hi there,”",
+  signoff: "Best regards,",
+  companyFallback: "your team",
+  messages: [
+    {
+      label: "Introducing Dedicated Resources (default)",
+      text: "I wanted to share something we do at Reubro that may be useful to you: Dedicated Resources. These are hand-picked engineers who work only for you. You interview and approve each one, they join your stand-ups and tools, and they answer to your managers.\n\nIf {company} needs more engineering capacity without the cost and delay of hiring, I’d be glad to set up a short call. A quick overview is below."
+    },
+    {
+      label: "Reconnecting with a past client",
+      text: "I hope you’re well. It’s been a while since we last spoke, and I wanted to share how many of our longest partnerships work today: through Dedicated Resources.\n\nOur engineers work only for you, in your tools and on your schedule, billed monthly per engineer, and you can scale up or down as your roadmap changes. If {company} could use extra hands, just reply and we’ll send you engineer profiles to interview."
+    },
+    {
+      label: "Follow-up after a call or meeting",
+      text: "Thank you for your time when we spoke recently. As promised, here is an overview of how our Dedicated Resources model works.\n\nYou choose every engineer, they work only on your product, and everything they produce belongs to you from day one. Whenever you’re ready, tell us the roles you need and we’ll come back with a proposal within 48 hours."
+    },
+    {
+      label: "Hard-to-fill roles",
+      text: "Finding good mobile, web, backend, cloud or QA engineers takes time. If {company} has roles that are hard to fill, we may be able to help.\n\nWe shortlist engineers matched to the technology you already use, you interview and choose, and they work full-time on your product. Send me the roles and skills you need and we’ll share profiles, with no obligation."
+    },
+    {
+      label: "Short & simple",
+      text: "A quick note to share how Reubro can add dedicated engineers to your team: hand-picked, working only for you, and billed monthly per engineer.\n\nIf that could help {company}, simply reply to this email."
+    }
+  ]
+};
 
-              <!-- Technology tiles (2 x 2) -->
-              <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" style="margin-top:22px;">
-                <tr>
-                  <td class="stack" valign="top" width="267" style="width:267px; background-color:#F3F8FD; border-radius:14px; padding:16px 16px 16px 16px;">
-                    <table role="presentation" border="0" cellpadding="0" cellspacing="0"><tr><td width="42" height="4" style="width:42px; height:4px; background-color:#0675E8; border-radius:2px; font-size:0; line-height:0;">&nbsp;</td></tr></table>
-                    <p style="margin:10px 0 0 0; font-family:'42dot Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size:16px; font-weight:700; line-height:18px; color:#0B1730;">Mobile</p>
-                    <p style="margin:2px 0 0 0; font-family:'42dot Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size:11px; font-weight:400; line-height:16px; color:#52667F;">Native and cross-platform apps</p>
-                    <p style="margin:7px 0 0 0; font-family:'42dot Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size:10px; font-weight:400; line-height:17px; color:#0B1730;">Kotlin &amp; Jetpack Compose &#183; Swift &amp; SwiftUI &#183; Flutter &#183; React Native</p>
-                  </td>
-                  <td class="gap-v" width="10" style="width:10px; font-size:0; line-height:0;">&nbsp;</td>
-                  <td class="stack" valign="top" width="267" style="width:267px; background-color:#F3F8FD; border-radius:14px; padding:16px 16px 16px 16px;">
-                    <table role="presentation" border="0" cellpadding="0" cellspacing="0"><tr><td width="42" height="4" style="width:42px; height:4px; background-color:#18B6DA; border-radius:2px; font-size:0; line-height:0;">&nbsp;</td></tr></table>
-                    <p style="margin:10px 0 0 0; font-family:'42dot Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size:16px; font-weight:700; line-height:18px; color:#0B1730;">Web</p>
-                    <p style="margin:2px 0 0 0; font-family:'42dot Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size:11px; font-weight:400; line-height:16px; color:#52667F;">Front ends, portals and e-commerce</p>
-                    <p style="margin:7px 0 0 0; font-family:'42dot Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size:10px; font-weight:400; line-height:17px; color:#0B1730;">React &#183; Angular &#183; Vue.js &#183; Node.js &#183; Laravel &amp; PHP &#183; Django</p>
-                  </td>
-                </tr>
-                <tr><td colspan="3" height="10" style="height:10px; font-size:0; line-height:0;">&nbsp;</td></tr>
-                <tr>
-                  <td class="stack" valign="top" width="267" style="width:267px; background-color:#F3F8FD; border-radius:14px; padding:16px 16px 16px 16px;">
-                    <table role="presentation" border="0" cellpadding="0" cellspacing="0"><tr><td width="42" height="4" style="width:42px; height:4px; background-color:#0B1730; border-radius:2px; font-size:0; line-height:0;">&nbsp;</td></tr></table>
-                    <p style="margin:10px 0 0 0; font-family:'42dot Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size:16px; font-weight:700; line-height:18px; color:#0B1730;">Backend &amp; Data</p>
-                    <p style="margin:2px 0 0 0; font-family:'42dot Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size:11px; font-weight:400; line-height:16px; color:#52667F;">APIs, business logic and databases</p>
-                    <p style="margin:7px 0 0 0; font-family:'42dot Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size:10px; font-weight:400; line-height:17px; color:#0B1730;">Java &amp; Spring Boot &#183; Python &#183; .NET &#183; PostgreSQL &#183; MySQL &#183; MongoDB &#183; Firebase</p>
-                  </td>
-                  <td class="gap-v" width="10" style="width:10px; font-size:0; line-height:0;">&nbsp;</td>
-                  <td class="stack" valign="top" width="267" style="width:267px; background-color:#F3F8FD; border-radius:14px; padding:16px 16px 16px 16px;">
-                    <table role="presentation" border="0" cellpadding="0" cellspacing="0"><tr><td width="42" height="4" style="width:42px; height:4px; background-color:#0675E8; border-radius:2px; font-size:0; line-height:0;">&nbsp;</td></tr></table>
-                    <p style="margin:10px 0 0 0; font-family:'42dot Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size:16px; font-weight:700; line-height:18px; color:#0B1730;">Cloud &amp; DevOps</p>
-                    <p style="margin:2px 0 0 0; font-family:'42dot Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size:11px; font-weight:400; line-height:16px; color:#52667F;">Hosting, pipelines and monitoring</p>
-                    <p style="margin:7px 0 0 0; font-family:'42dot Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size:10px; font-weight:400; line-height:17px; color:#0B1730;">AWS &#183; Azure &#183; Google Cloud &#183; Docker &amp; Kubernetes &#183; CI/CD &#183; Monitoring</p>
-                  </td>
-                </tr>
-              </table>
+const FONT = "'42dot Sans', 'Segoe UI', Arial, Helvetica, sans-serif";
+const NAVY = "#0B1730";
+const BLUE = "#0675E8";
+const $ = (id) => document.getElementById(id);
+const SENDER_KEY = "reubro_dr_sender";
+const TITLE_KEY = "reubro_dr_title";
 
-              <!-- Roles you can add -->
-              <p class="eyebrow-m" style="margin:24px 0 0 0; font-family:'42dot Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size:10px; font-weight:700; line-height:14px; letter-spacing:3px; text-transform:uppercase; text-align:center; color:#00AEEA;">
-                Roles You Can Add
-              </p>
-              <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" style="margin-top:7px;">
-                <tr>
-                  <td align="center">
-                    <p style="margin:0 auto; max-width:470px; font-family:'42dot Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size:12px; font-weight:700; line-height:19px; text-align:center; color:#0B1730;">
-                      Android, iOS &amp; Flutter engineers &#183; Full-stack web developers &#183; QA &amp; automation engineers &#183; UI/UX designers &#183; Project managers
-                    </p>
-                  </td>
-                </tr>
-              </table>
-              <p style="margin:10px 0 0 0; font-family:'42dot Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size:11px; font-weight:400; line-height:16px; text-align:center; color:#52667F;">
-                Also available: engineers experienced in Bluetooth, BLE and IoT companion apps, AR, and adding AI features to existing software.
-              </p>
-            </td>
-          </tr>
+let stale = false;
 
-          <!-- ══════════ THE MODEL AT A GLANCE (tint) ══════════ -->
-          <tr>
-            <td class="px-m" style="background-color:#F3F8FD; padding:30px 28px 28px 28px;">
-              <p class="eyebrow-m" style="margin:0; font-family:'42dot Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size:13px; font-weight:700; line-height:14px; letter-spacing:4px; text-transform:uppercase; text-align:center; color:#00AEEA;">
-                The Model at a Glance
-              </p>
-              <h2 class="h2-m" style="margin:6px 0 0 0; font-family:'42dot Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size:28px; font-weight:700; line-height:33px; text-align:center; color:#0B1730;">
-                Dedicated Team, Clearly Defined.
-              </h2>
+/* ---------- original flyer sections (unchanged copy and styling) ---------- */
+const HEADER_ROW = `<tr><td style="background-color:#FFFFFF; padding:11px 22px 11px 22px; border-bottom:2px solid #0675E8;"><table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%"><tr><td valign="middle" width="87" style="width:87px;"><a href="https://www.reubro.com" target="_blank" style="text-decoration:none;"><img src="https://raw.githubusercontent.com/sarath-reubro/email-assets/refs/heads/main/reubro_logo_color.png" alt="Reubro International" width="87" height="35" style="display:block; border:0; width:87px; height:35px;" /></a></td><td valign="middle" align="right"><table role="presentation" border="0" cellpadding="0" cellspacing="0" align="right"><tr><td valign="middle" style="border-left:1px solid #D6E2EE; padding:2px 0 2px 13px; font-family:'42dot Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size:10px; font-weight:400; line-height:14px; color:#000000; white-space:nowrap;"> Software &nbsp;&#183;&nbsp; Development &nbsp;&#183;&nbsp; Technology Solution </td></tr></table></td></tr></table></td></tr>`;
+const BODY_ROWS = `<tr><td class="px-m" align="center" style="background-color:#F3F8FD; padding:31px 28px 24px 28px;"><p class="eyebrow-m" style="margin:0; font-family:'42dot Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size:14px; font-weight:700; line-height:14px; letter-spacing:4px; text-transform:uppercase; text-align:center; color:#00AEEA;"> Dedicated Resources </p><h1 class="h1-m" style="margin:8px 0 0 0; font-family:'42dot Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size:38px; font-weight:700; line-height:42px; text-align:center; color:#0B1730;"> Engineers Who Work<br /><span style="color:#0675E8;">Only for You.</span></h1><p style="margin:10px 0 0 0; font-family:'42dot Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size:14px; font-weight:400; line-height:21px; text-align:center; color:#52667F;"> Hand-picked Reubro engineers who join your stand-ups, work in your tools and answer to your managers &#8212; for as long as you need them. </p><table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" style="margin-top:16px;"><tr><td class="stack" valign="middle" width="176" style="width:176px; background-color:#FFFFFF; border:1px solid #DCE8F3; border-radius:24px; padding:10px 8px 10px 12px; font-family:'42dot Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size:11px; font-weight:700; line-height:15px; color:#0B1730; white-space:nowrap;"> &#10003;&nbsp; You Interview &amp; Approve </td><td class="gap-v" width="7" style="width:7px; font-size:0; line-height:0;">&nbsp;</td><td class="stack" valign="middle" width="176" style="width:176px; background-color:#FFFFFF; border:1px solid #DCE8F3; border-radius:24px; padding:10px 8px 10px 12px; font-family:'42dot Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size:11px; font-weight:700; line-height:15px; color:#0B1730; white-space:nowrap;"> &#10003;&nbsp; Monthly, Per Engineer </td><td class="gap-v" width="7" style="width:7px; font-size:0; line-height:0;">&nbsp;</td><td class="stack" valign="middle" width="176" style="width:176px; background-color:#FFFFFF; border:1px solid #DCE8F3; border-radius:24px; padding:10px 8px 10px 12px; font-family:'42dot Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size:11px; font-weight:700; line-height:15px; color:#0B1730; white-space:nowrap;"> &#10003;&nbsp; Scale Up or Down </td></tr></table><table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" style="margin-top:18px;"><tr><td align="center" style="font-size:0; line-height:0;"><img src="https://raw.githubusercontent.com/sarath-reubro/email-assets/refs/heads/main/dedicated_resources_flyer_hero.png" alt="A Reubro-built operations dashboard on a laptop and a phone" width="544" style="display:block; border:0; width:100%; max-width:544px; height:auto; border-radius:16px;" /></td></tr></table><p style="margin:12px 0 0 0; font-family:'42dot Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size:10px; font-weight:700; line-height:16px; text-align:center; color:#0B1730;"> Mobile &#183; Web &#183; Backend &amp; Data &#183; Cloud &amp; DevOps &#183; QA &#183; UI/UX </p></td></tr><tr><td class="px-m" align="center" style="background-color:#0B1730; padding:30px 28px 20px 28px;"><h2 class="h2-m" style="margin:0; font-family:'42dot Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size:27px; font-weight:700; line-height:33px; text-align:center; color:#FFFFFF;"> More engineering capacity &#8212;<br /><span style="color:#CFE8FB;">without the cost and delay of hiring.</span></h2><p style="margin:10px 0 0 0; font-family:'42dot Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size:12px; font-weight:400; line-height:19px; text-align:center; color:#CFE8FB;"> Reubro International is a software engineering company headquartered in Kochi, India, building software for clients across the US, Europe and Asia since 1996. Some of our engineers have worked on the same client&#8217;s product for more than a decade. </p><table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" style="margin-top:18px;"><tr><td class="stack" valign="top" width="267" style="width:267px; background-color:#152440; border-radius:14px; padding:16px 16px 16px 16px;"><p style="margin:0; font-family:'42dot Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size:26px; font-weight:700; line-height:28px; color:#FFFFFF;">30+</p><p style="margin:0; font-family:'42dot Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size:9px; font-weight:700; line-height:13px; letter-spacing:0.7px; text-transform:uppercase; color:#CFE8FB;">Years building software</p></td><td class="gap-v" width="10" style="width:10px; font-size:0; line-height:0;">&nbsp;</td><td class="stack" valign="top" width="267" style="width:267px; background-color:#152440; border-radius:14px; padding:16px 16px 16px 16px;"><p style="margin:0; font-family:'42dot Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size:26px; font-weight:700; line-height:28px; color:#FFFFFF;">300+</p><p style="margin:0; font-family:'42dot Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size:9px; font-weight:700; line-height:13px; letter-spacing:0.7px; text-transform:uppercase; color:#CFE8FB;">Clients served worldwide</p></td></tr><tr><td colspan="3" height="10" style="height:10px; font-size:0; line-height:0;">&nbsp;</td></tr><tr><td class="stack" valign="top" width="267" style="width:267px; background-color:#152440; border-radius:14px; padding:16px 16px 16px 16px;"><p style="margin:0; font-family:'42dot Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size:26px; font-weight:700; line-height:28px; color:#FFFFFF;">1000+</p><p style="margin:0; font-family:'42dot Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size:9px; font-weight:700; line-height:13px; letter-spacing:0.7px; text-transform:uppercase; color:#CFE8FB;">Projects delivered</p></td><td class="gap-v" width="10" style="width:10px; font-size:0; line-height:0;">&nbsp;</td><td class="stack" valign="top" width="267" style="width:267px; background-color:#152440; border-radius:14px; padding:16px 16px 16px 16px;"><p style="margin:0; font-family:'42dot Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size:26px; font-weight:700; line-height:28px; color:#FFFFFF;">20+</p><p style="margin:0; font-family:'42dot Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size:9px; font-weight:700; line-height:13px; letter-spacing:0.7px; text-transform:uppercase; color:#CFE8FB;">Countries served</p></td></tr></table></td></tr><tr><td class="px-m" style="background-color:#F3F8FD; padding:30px 28px 26px 28px;"><p class="eyebrow-m" style="margin:0; font-family:'42dot Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size:12px; font-weight:700; line-height:14px; letter-spacing:4px; text-transform:uppercase; text-align:center; color:#00AEEA;"> How It Works </p><h2 class="h2-m" style="margin:6px 0 0 0; font-family:'42dot Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size:28px; font-weight:700; line-height:33px; text-align:center; color:#0B1730;"> Your Team, Extended by Ours. </h2><p style="margin:12px 0 0 0; font-family:'42dot Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size:13px; font-weight:400; line-height:20px; text-align:center; color:#52667F;"> Our engineers, your process. You set the priorities &#8212; we take care of everything around them. </p><table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" style="margin-top:16px;"><tr><td style="padding:17px 15px 15px 15px;"><p style="margin:0; font-family:'42dot Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size:14px; font-weight:700; line-height:19px; color:#0B1730;">&#10003; You Choose Every Engineer</p><p style="margin:0; font-family:'42dot Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size:11px; font-weight:400; line-height:16px; color:#52667F;">We shortlist the profiles; you interview and approve each one.</p></td></tr><tr><td height="13" style="height:13px; font-size:0; line-height:0;">&nbsp;</td></tr><tr><td style="padding:17px 15px 15px 15px;"><p style="margin:0; font-family:'42dot Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size:14px; font-weight:700; line-height:19px; color:#0B1730;">&#10003; Working Only for You</p><p style="margin:0; font-family:'42dot Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size:11px; font-weight:400; line-height:16px; color:#52667F;">Full-time on your product &#8212; never shared with other clients.</p></td></tr><tr><td height="13" style="height:13px; font-size:0; line-height:0;">&nbsp;</td></tr><tr><td style="padding:17px 15px 15px 15px;"><p style="margin:0; font-family:'42dot Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size:14px; font-weight:700; line-height:19px; color:#0B1730;">&#10003; Your Stand-ups, Your Tools</p><p style="margin:0; font-family:'42dot Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size:11px; font-weight:400; line-height:16px; color:#52667F;">They join your sprints, repos, boards and chat, and follow your process.</p></td></tr><tr><td height="13" style="height:13px; font-size:0; line-height:0;">&nbsp;</td></tr><tr><td style="padding:17px 15px 15px 15px;"><p style="margin:0; font-family:'42dot Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size:14px; font-weight:700; line-height:19px; color:#0B1730;">&#10003; Work Moves While You Sleep</p><p style="margin:0; font-family:'42dot Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size:11px; font-weight:400; line-height:16px; color:#52667F;">A daily overlap for live calls, and progress waiting each morning.</p></td></tr><tr><td height="13" style="height:13px; font-size:0; line-height:0;">&nbsp;</td></tr><tr><td style="padding:17px 15px 15px 15px;"><p style="margin:0; font-family:'42dot Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size:14px; font-weight:700; line-height:19px; color:#0B1730;">&#10003; Scale Up or Down</p><p style="margin:0; font-family:'42dot Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size:11px; font-weight:400; line-height:16px; color:#52667F;">Monthly rate per engineer &#8212; add or release people as your roadmap changes.</p></td></tr><tr><td height="13" style="height:13px; font-size:0; line-height:0;">&nbsp;</td></tr><tr><td style="padding:17px 15px 15px 15px;"><p style="margin:0; font-family:'42dot Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size:14px; font-weight:700; line-height:19px; color:#0B1730;">&#10003; Hiring, Cover &amp; Retention</p><p style="margin:0; font-family:'42dot Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size:11px; font-weight:400; line-height:16px; color:#52667F;">Recruitment, leave cover and continuity handled by Reubro.</p></td></tr></table></td></tr><tr><td class="px-m" style="background-color:#FFFFFF; padding:30px 28px 30px 28px;"><p class="eyebrow-m" style="margin:0; font-family:'42dot Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size:13px; font-weight:700; line-height:14px; letter-spacing:4px; text-transform:uppercase; text-align:center; color:#00AEEA;"> Technologies We Support </p><h2 class="h2-m" style="margin:8px 0 0 0; font-family:'42dot Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size:28px; font-weight:700; line-height:33px; text-align:center; color:#0B1730;"> The Right Engineers for Your Stack. </h2><table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" style="margin-top:22px;"><tr><td align="center"><p style="margin:0 auto; max-width:463px; font-family:'42dot Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size:13px; font-weight:400; line-height:20px; text-align:center; color:#52667F;"> Engineers matched to the technology you already use &#8212; chosen on skill, not on who happens to be free. </p></td></tr></table><table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" style="margin-top:22px;"><tr><td class="stack" valign="top" width="267" style="width:267px; background-color:#F3F8FD; border-radius:14px; padding:16px 16px 16px 16px;"><table role="presentation" border="0" cellpadding="0" cellspacing="0"><tr><td width="42" height="4" style="width:42px; height:4px; background-color:#0675E8; border-radius:2px; font-size:0; line-height:0;">&nbsp;</td></tr></table><p style="margin:10px 0 0 0; font-family:'42dot Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size:16px; font-weight:700; line-height:18px; color:#0B1730;">Mobile</p><p style="margin:2px 0 0 0; font-family:'42dot Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size:11px; font-weight:400; line-height:16px; color:#52667F;">Native and cross-platform apps</p><p style="margin:7px 0 0 0; font-family:'42dot Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size:10px; font-weight:400; line-height:17px; color:#0B1730;">Kotlin &amp; Jetpack Compose &#183; Swift &amp; SwiftUI &#183; Flutter &#183; React Native</p></td><td class="gap-v" width="10" style="width:10px; font-size:0; line-height:0;">&nbsp;</td><td class="stack" valign="top" width="267" style="width:267px; background-color:#F3F8FD; border-radius:14px; padding:16px 16px 16px 16px;"><table role="presentation" border="0" cellpadding="0" cellspacing="0"><tr><td width="42" height="4" style="width:42px; height:4px; background-color:#18B6DA; border-radius:2px; font-size:0; line-height:0;">&nbsp;</td></tr></table><p style="margin:10px 0 0 0; font-family:'42dot Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size:16px; font-weight:700; line-height:18px; color:#0B1730;">Web</p><p style="margin:2px 0 0 0; font-family:'42dot Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size:11px; font-weight:400; line-height:16px; color:#52667F;">Front ends, portals and e-commerce</p><p style="margin:7px 0 0 0; font-family:'42dot Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size:10px; font-weight:400; line-height:17px; color:#0B1730;">React &#183; Angular &#183; Vue.js &#183; Node.js &#183; Laravel &amp; PHP &#183; Django</p></td></tr><tr><td colspan="3" height="10" style="height:10px; font-size:0; line-height:0;">&nbsp;</td></tr><tr><td class="stack" valign="top" width="267" style="width:267px; background-color:#F3F8FD; border-radius:14px; padding:16px 16px 16px 16px;"><table role="presentation" border="0" cellpadding="0" cellspacing="0"><tr><td width="42" height="4" style="width:42px; height:4px; background-color:#0B1730; border-radius:2px; font-size:0; line-height:0;">&nbsp;</td></tr></table><p style="margin:10px 0 0 0; font-family:'42dot Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size:16px; font-weight:700; line-height:18px; color:#0B1730;">Backend &amp; Data</p><p style="margin:2px 0 0 0; font-family:'42dot Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size:11px; font-weight:400; line-height:16px; color:#52667F;">APIs, business logic and databases</p><p style="margin:7px 0 0 0; font-family:'42dot Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size:10px; font-weight:400; line-height:17px; color:#0B1730;">Java &amp; Spring Boot &#183; Python &#183; .NET &#183; PostgreSQL &#183; MySQL &#183; MongoDB &#183; Firebase</p></td><td class="gap-v" width="10" style="width:10px; font-size:0; line-height:0;">&nbsp;</td><td class="stack" valign="top" width="267" style="width:267px; background-color:#F3F8FD; border-radius:14px; padding:16px 16px 16px 16px;"><table role="presentation" border="0" cellpadding="0" cellspacing="0"><tr><td width="42" height="4" style="width:42px; height:4px; background-color:#0675E8; border-radius:2px; font-size:0; line-height:0;">&nbsp;</td></tr></table><p style="margin:10px 0 0 0; font-family:'42dot Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size:16px; font-weight:700; line-height:18px; color:#0B1730;">Cloud &amp; DevOps</p><p style="margin:2px 0 0 0; font-family:'42dot Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size:11px; font-weight:400; line-height:16px; color:#52667F;">Hosting, pipelines and monitoring</p><p style="margin:7px 0 0 0; font-family:'42dot Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size:10px; font-weight:400; line-height:17px; color:#0B1730;">AWS &#183; Azure &#183; Google Cloud &#183; Docker &amp; Kubernetes &#183; CI/CD &#183; Monitoring</p></td></tr></table><p class="eyebrow-m" style="margin:24px 0 0 0; font-family:'42dot Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size:10px; font-weight:700; line-height:14px; letter-spacing:3px; text-transform:uppercase; text-align:center; color:#00AEEA;"> Roles You Can Add </p><table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" style="margin-top:7px;"><tr><td align="center"><p style="margin:0 auto; max-width:470px; font-family:'42dot Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size:12px; font-weight:700; line-height:19px; text-align:center; color:#0B1730;"> Android, iOS &amp; Flutter engineers &#183; Full-stack web developers &#183; QA &amp; automation engineers &#183; UI/UX designers &#183; Project managers </p></td></tr></table><p style="margin:10px 0 0 0; font-family:'42dot Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size:11px; font-weight:400; line-height:16px; text-align:center; color:#52667F;"> Also available: engineers experienced in Bluetooth, BLE and IoT companion apps, AR, and adding AI features to existing software. </p></td></tr><tr><td class="px-m" style="background-color:#F3F8FD; padding:30px 28px 28px 28px;"><p class="eyebrow-m" style="margin:0; font-family:'42dot Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size:13px; font-weight:700; line-height:14px; letter-spacing:4px; text-transform:uppercase; text-align:center; color:#00AEEA;"> The Model at a Glance </p><h2 class="h2-m" style="margin:6px 0 0 0; font-family:'42dot Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size:28px; font-weight:700; line-height:33px; text-align:center; color:#0B1730;"> Dedicated Team, Clearly Defined. </h2><table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" style="margin-top:20px;"><tr><td style="background-color:#FFFFFF; border-radius:14px; padding:16px 16px 16px 16px;"><table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%"><tr><td valign="middle" width="42%" style="padding:9px 0; font-family:'42dot Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size:9px; font-weight:700; line-height:11px; text-transform:uppercase; color:#00AEEA;">What you get</td><td valign="middle" align="right" style="padding:9px 10px 9px 0; font-family:'42dot Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size:11px; font-weight:700; line-height:13px; text-align:right; color:#0B1730;">Engineers working only for you</td></tr><tr><td colspan="2" height="2" style="height:2px; background-color:#D6E2EE; font-size:0; line-height:0;">&nbsp;</td></tr><tr><td valign="middle" width="42%" style="padding:9px 0; font-family:'42dot Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size:9px; font-weight:700; line-height:11px; text-transform:uppercase; color:#00AEEA;">Who directs the work</td><td valign="middle" align="right" style="padding:9px 10px 9px 0; font-family:'42dot Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size:11px; font-weight:700; line-height:13px; text-align:right; color:#0B1730;">Your managers, your process</td></tr><tr><td colspan="2" height="2" style="height:2px; background-color:#D6E2EE; font-size:0; line-height:0;">&nbsp;</td></tr><tr><td valign="middle" width="42%" style="padding:9px 0; font-family:'42dot Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size:9px; font-weight:700; line-height:11px; text-transform:uppercase; color:#00AEEA;">Team</td><td valign="middle" align="right" style="padding:9px 10px 9px 0; font-family:'42dot Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size:11px; font-weight:700; line-height:13px; text-align:right; color:#0B1730;">Shortlisted by Reubro, selected by you</td></tr><tr><td colspan="2" height="2" style="height:2px; background-color:#D6E2EE; font-size:0; line-height:0;">&nbsp;</td></tr><tr><td valign="middle" width="42%" style="padding:9px 0; font-family:'42dot Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size:9px; font-weight:700; line-height:11px; text-transform:uppercase; color:#00AEEA;">Commercials</td><td valign="middle" align="right" style="padding:9px 10px 9px 0; font-family:'42dot Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size:11px; font-weight:700; line-height:13px; text-align:right; color:#0B1730;">Monthly rate per engineer</td></tr><tr><td colspan="2" height="2" style="height:2px; background-color:#D6E2EE; font-size:0; line-height:0;">&nbsp;</td></tr><tr><td valign="middle" width="42%" style="padding:9px 0; font-family:'42dot Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size:9px; font-weight:700; line-height:11px; text-transform:uppercase; color:#00AEEA;">Typical length</td><td valign="middle" align="right" style="padding:9px 10px 9px 0; font-family:'42dot Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size:11px; font-weight:700; line-height:13px; text-align:right; color:#0B1730;">3 months onward, rolling</td></tr><tr><td colspan="2" height="2" style="height:2px; background-color:#D6E2EE; font-size:0; line-height:0;">&nbsp;</td></tr><tr><td valign="middle" width="42%" style="padding:7px 0 2px 0; font-family:'42dot Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size:9px; font-weight:700; line-height:11px; text-transform:uppercase; color:#00AEEA;">Best for</td><td valign="middle" align="right" style="padding:7px 10px 2px 0; font-family:'42dot Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size:11px; font-weight:700; line-height:13px; text-align:right; color:#0B1730;">Evolving roadmaps and extra capacity</td></tr></table></td></tr></table><table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" style="margin-top:14px;"><tr><td align="center"><p style="margin:0 auto; max-width:476px; font-family:'42dot Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size:11px; font-weight:400; line-height:16px; text-align:center; color:#52667F;"> Need a fixed-scope build instead? We also deliver complete projects &#8212; fixed price or milestones, with Reubro carrying the delivery risk. </p><p style="margin:8px auto 0 auto; max-width:476px; font-family:'42dot Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size:11px; font-weight:400; line-height:16px; text-align:center; color:#52667F;"> Want lasting capability in India? We can set up your own technology centre in Kochi &#8212; starting at 3&#8211;5 people, with the option to take it over later. </p></td></tr></table></td></tr><tr><td style="background-color:#0B1730; padding:0;"><table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%"><tr><td class="stack" valign="top" width="252" style="width:252px; font-size:0; line-height:0;"><img class="img-m" src="https://raw.githubusercontent.com/sarath-reubro/email-assets/refs/heads/main/dedicated_resources_flyer_laptop.png" alt="Laptop showing a tool-tracking dashboard in a workshop" width="252" height="377" style="display:block; border:0; width:252px; height:377px;" /></td><td class="stack px-m" valign="top" style="padding:28px 20px 26px 28px;"><p class="eyebrow-m" style="margin:0; font-family:'42dot Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size:13px; font-weight:700; line-height:14px; letter-spacing:4px; text-transform:uppercase; color:#00AEEA;"> Your Code. Your IP. </p><h2 class="h2-m" style="margin:7px 0 0 0; font-family:'42dot Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size:26px; font-weight:700; line-height:30px; color:#FFFFFF;"> Full Control.<br />Nothing Locked Away. </h2><p style="margin:30px 0 0 0; font-family:'42dot Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size:12px; font-weight:400; line-height:18px; color:#CFE8FB;"> Everything your engineers produce belongs to you from day one. </p><p style="margin:9px 0 0 0; font-family:'42dot Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size:11px; font-weight:400; line-height:17px; color:#CFE8FB;"> &#10003; NDA, master agreement and IP assignment signed before work begins<br /> &#10003; Code lives in your own repository from day one<br /> &#10003; Direct access to your engineers &#8212; no layers of account managers<br /> &#10003; Written status reports and shared boards<br /> &#10003; One accountable point of contact at Reubro </p><p style="margin:9px 0 0 0; font-family:'42dot Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size:10px; font-weight:400; line-height:15px; color:#CFE8FB;"> Senior engineers review all code &#8212; including AI-assisted work &#8212; before it reaches your repository. </p></td></tr></table></td></tr><tr><td class="px-m" style="background-color:#FFFFFF; padding:26px 28px 30px 28px;"><p class="eyebrow-m" style="margin:0; font-family:'42dot Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size:13px; font-weight:700; line-height:14px; letter-spacing:4px; text-transform:uppercase; text-align:center; color:#00AEEA;"> Why Clients Stay </p><h2 class="h2-m" style="margin:2px 0 0 0; font-family:'42dot Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size:28px; font-weight:700; line-height:33px; text-align:center; color:#0B1730;"> Partnerships Measured in Years. </h2><p style="margin:18px 0 0 0; font-family:'42dot Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size:13px; font-weight:400; line-height:20px; text-align:center; color:#52667F;"> Most vendors deliver and disappear. Our engineers become part of the team &#8212; and stay. </p><table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" style="margin-top:14px;"><tr><td style="border:1px solid #D6E2EE; border-radius:14px; padding:17px 16px 15px 16px;"><p style="margin:0; font-family:'42dot Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size:27px; font-weight:700; line-height:30px; color:#0B1730;">12+</p><p style="margin:1px 0 0 0; font-family:'42dot Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size:9px; font-weight:700; line-height:10px; letter-spacing:1px; text-transform:uppercase; color:#00AEEA;">Years</p><p style="margin:1px 0 0 0; font-family:'42dot Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size:11px; font-weight:400; line-height:16px; color:#52667F;">The engineering team behind Jiwok, Paris &#8212; a fitness platform with 300,000 users.</p></td></tr><tr><td height="13" style="height:13px; font-size:0; line-height:0;">&nbsp;</td></tr><tr><td style="border:1px solid #D6E2EE; border-radius:14px; padding:17px 16px 15px 16px;"><p style="margin:0; font-family:'42dot Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size:27px; font-weight:700; line-height:30px; color:#0B1730;">10+</p><p style="margin:1px 0 0 0; font-family:'42dot Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size:9px; font-weight:700; line-height:10px; letter-spacing:1px; text-transform:uppercase; color:#00AEEA;">Years</p><p style="margin:1px 0 0 0; font-family:'42dot Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size:11px; font-weight:400; line-height:16px; color:#52667F;">The mobile team for a US tool manufacturer &#8212; 15+ hardware apps and counting.</p></td></tr><tr><td height="13" style="height:13px; font-size:0; line-height:0;">&nbsp;</td></tr><tr><td style="border:1px solid #D6E2EE; border-radius:14px; padding:17px 16px 15px 16px;"><p style="margin:0; font-family:'42dot Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size:27px; font-weight:700; line-height:30px; color:#0B1730;">2017</p><p style="margin:1px 0 0 0; font-family:'42dot Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size:9px; font-weight:700; line-height:10px; letter-spacing:1px; text-transform:uppercase; color:#00AEEA;">Partner since</p><p style="margin:1px 0 0 0; font-family:'42dot Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size:11px; font-weight:400; line-height:16px; color:#52667F;">Building medical research smartphone apps for SPACS.</p></td></tr></table><p style="margin:15px 0 0 0; font-family:Georgia, 'Times New Roman', serif; font-size:48px; font-weight:700; line-height:45px; text-align:center; color:#DCECF9;">&#8220;</p><p style="margin:0; font-family:'42dot Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size:14px; font-weight:400; line-height:21px; text-align:center; color:#0B1730;"> We have worked closely with Reubro since 2017 on medical research smartphone apps: responsive staff, direct 24/7 access to developers and one-on-one time with the company&#8217;s executives. </p><p class="eyebrow-m" style="margin:8px 0 0 0; font-family:'42dot Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size:12px; font-weight:700; line-height:16px; letter-spacing:3px; text-transform:uppercase; text-align:center; color:#00AEEA;"> Dr Nicholas Noye &#183; Medical Researcher, SPACS </p></td></tr><tr><td class="px-m" style="background-color:#F3F8FD; padding:30px 28px 30px 28px;"><p class="eyebrow-m" style="margin:0; font-family:'42dot Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size:13px; font-weight:700; line-height:14px; letter-spacing:4px; text-transform:uppercase; text-align:center; color:#00AEEA;"> Getting Started </p><h2 class="h2-m" style="margin:8px 0 0 0; font-family:'42dot Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size:28px; font-weight:700; line-height:33px; text-align:center; color:#0B1730;"> From First Call to Kickoff, Fast. </h2><table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" style="margin-top:14px;"><tr><td style="background-color:#FFFFFF; border-radius:14px; padding:15px 15px 15px 15px;"><p style="margin:0; font-family:'42dot Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size:24px; font-weight:700; line-height:27px; color:#0675E8;">01</p><p style="margin:1px 0 0 0; font-family:'42dot Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size:14px; font-weight:700; line-height:19px; color:#0B1730;">Tell Us What You Need</p><p style="margin:0; font-family:'42dot Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size:11px; font-weight:400; line-height:16px; color:#52667F;">Roles, skills, team size and time zone &#8212; in a free, no-obligation call.</p></td></tr><tr><td height="12" style="height:12px; font-size:0; line-height:0;">&nbsp;</td></tr><tr><td style="background-color:#FFFFFF; border-radius:14px; padding:15px 15px 15px 15px;"><p style="margin:0; font-family:'42dot Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size:24px; font-weight:700; line-height:27px; color:#0675E8;">02</p><p style="margin:1px 0 0 0; font-family:'42dot Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size:14px; font-weight:700; line-height:19px; color:#0B1730;">Interview Your Shortlist</p><p style="margin:0; font-family:'42dot Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size:11px; font-weight:400; line-height:16px; color:#52667F;">We send engineer profiles; you interview and choose.</p></td></tr><tr><td height="12" style="height:12px; font-size:0; line-height:0;">&nbsp;</td></tr><tr><td style="background-color:#FFFFFF; border-radius:14px; padding:15px 15px 15px 15px;"><p style="margin:0; font-family:'42dot Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size:24px; font-weight:700; line-height:27px; color:#0675E8;">03</p><p style="margin:1px 0 0 0; font-family:'42dot Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size:14px; font-weight:700; line-height:19px; color:#0B1730;">Proposal in 48 Hours</p><p style="margin:0; font-family:'42dot Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size:11px; font-weight:400; line-height:16px; color:#52667F;">Clear options, team and monthly cost. No obligation.</p></td></tr><tr><td height="12" style="height:12px; font-size:0; line-height:0;">&nbsp;</td></tr><tr><td style="background-color:#FFFFFF; border-radius:14px; padding:15px 15px 15px 15px;"><p style="margin:0; font-family:'42dot Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size:24px; font-weight:700; line-height:27px; color:#0675E8;">04</p><p style="margin:1px 0 0 0; font-family:'42dot Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size:14px; font-weight:700; line-height:19px; color:#0B1730;">Kickoff</p><p style="margin:0; font-family:'42dot Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size:11px; font-weight:400; line-height:16px; color:#52667F;">Contracts signed, engineers in place and working in your sprint.</p></td></tr></table></td></tr><tr><td class="px-m" align="center" style="background-color:#0B1730; padding:34px 28px 35px 28px;"><h2 class="h2-m" style="margin:0; font-family:'42dot Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size:29px; font-weight:700; line-height:34px; text-align:center; color:#FFFFFF;"> Need Engineers on Your Team?<br />Let&#8217;s Talk. </h2><p style="margin:10px 0 0 0; font-family:'42dot Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size:13px; font-weight:400; line-height:20px; text-align:center; color:#CFE8FB;"> Tell us the roles and skills you need &#8212; we&#8217;ll send you engineer profiles to interview, with no obligation. </p><table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" style="margin-top:18px;"><tr><td align="center"><a href="mailto:marketing@reubro.com?subject=Dedicated%20Resources%20Enquiry&amp;body=Hi%20Team%2C%0A%0AWe%E2%80%99d%20like%20to%20add%20engineers%20to%20our%20team.%0A%0ACompany%3A%20%0ARoles%20needed%20%28mobile%20%2F%20web%20%2F%20backend%20%2F%20cloud%20%26%20DevOps%20%2F%20QA%20%2F%20UI%2FUX%20%2F%20project%20manager%29%3A%20%0ATechnologies%3A%20%0ANumber%20of%20engineers%3A%20%0APreferred%20start%20date%3A%20%0AOur%20time%20zone%3A%20%0AContact%20person%3A%20%0A%0ARegards%2C" target="_blank" style="display:inline-block; width:208px; background-color:#0675E8; border-radius:28px; font-family:'42dot Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size:13px; font-weight:700; line-height:44px; text-align:center; color:#FFFFFF; text-decoration:none; -webkit-text-size-adjust:none;">Request Engineer Profiles</a></td></tr></table><p style="margin:12px 0 0 0; font-family:'42dot Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size:11px; font-weight:700; line-height:12px; text-align:center;"><a href="mailto:marketing@reubro.com?subject=Free%20Consultation%20Request%20%E2%80%93%20Dedicated%20Resources&amp;body=Hi%20Team%2C%0A%0AWe%E2%80%99d%20like%20to%20book%20a%20free%20consultation%20about%20adding%20dedicated%20engineers%20to%20our%20team.%0A%0ACompany%3A%20%0AWhat%20we%20need%20help%20with%3A%20%0APreferred%20date%20and%20time%3A%20%0AOur%20time%20zone%3A%20%0AContact%20person%3A%20%0A%0ARegards%2C" target="_blank" style="color:#CFE8FB; text-decoration:none;">Book a free consultation</a></p><p style="margin:7px 0 0 0; font-family:'42dot Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size:10px; font-weight:400; line-height:11px; text-align:center;"><a href="mailto:marketing@reubro.com?subject=Dedicated%20Resources%20%E2%80%93%20Question&amp;body=Hi%20Team%2C%0A%0AI%20read%20your%20Dedicated%20Resources%20email%20and%20have%20a%20question.%0A%0ACompany%3A%20%0AQuestion%3A%20%0AContact%20person%3A%20%0A%0ARegards%2C" target="_blank" style="color:#00AEEA; text-decoration:none;">marketing&#64;reubro.com</a></p><p style="margin:9px 0 0 0; font-family:'42dot Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size:10px; font-weight:400; line-height:11px; text-align:center; color:#CFE8FB;"> Or simply reply to this email. </p></td></tr>`;
 
-              <!-- Fact card -->
-              <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" style="margin-top:20px;">
-                <tr>
-                  <td style="background-color:#FFFFFF; border-radius:14px; padding:16px 16px 16px 16px;">
-                    <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%">
-                      <tr>
-                        <td valign="middle" width="42%" style="padding:9px 0; font-family:'42dot Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size:9px; font-weight:700; line-height:11px; text-transform:uppercase; color:#00AEEA;">What you get</td>
-                        <td valign="middle" align="right" style="padding:9px 10px 9px 0; font-family:'42dot Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size:11px; font-weight:700; line-height:13px; text-align:right; color:#0B1730;">Engineers working only for you</td>
-                      </tr>
-                      <tr><td colspan="2" height="2" style="height:2px; background-color:#D6E2EE; font-size:0; line-height:0;">&nbsp;</td></tr>
-                      <tr>
-                        <td valign="middle" width="42%" style="padding:9px 0; font-family:'42dot Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size:9px; font-weight:700; line-height:11px; text-transform:uppercase; color:#00AEEA;">Who directs the work</td>
-                        <td valign="middle" align="right" style="padding:9px 10px 9px 0; font-family:'42dot Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size:11px; font-weight:700; line-height:13px; text-align:right; color:#0B1730;">Your managers, your process</td>
-                      </tr>
-                      <tr><td colspan="2" height="2" style="height:2px; background-color:#D6E2EE; font-size:0; line-height:0;">&nbsp;</td></tr>
-                      <tr>
-                        <td valign="middle" width="42%" style="padding:9px 0; font-family:'42dot Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size:9px; font-weight:700; line-height:11px; text-transform:uppercase; color:#00AEEA;">Team</td>
-                        <td valign="middle" align="right" style="padding:9px 10px 9px 0; font-family:'42dot Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size:11px; font-weight:700; line-height:13px; text-align:right; color:#0B1730;">Shortlisted by Reubro, selected by you</td>
-                      </tr>
-                      <tr><td colspan="2" height="2" style="height:2px; background-color:#D6E2EE; font-size:0; line-height:0;">&nbsp;</td></tr>
-                      <tr>
-                        <td valign="middle" width="42%" style="padding:9px 0; font-family:'42dot Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size:9px; font-weight:700; line-height:11px; text-transform:uppercase; color:#00AEEA;">Commercials</td>
-                        <td valign="middle" align="right" style="padding:9px 10px 9px 0; font-family:'42dot Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size:11px; font-weight:700; line-height:13px; text-align:right; color:#0B1730;">Monthly rate per engineer</td>
-                      </tr>
-                      <tr><td colspan="2" height="2" style="height:2px; background-color:#D6E2EE; font-size:0; line-height:0;">&nbsp;</td></tr>
-                      <tr>
-                        <td valign="middle" width="42%" style="padding:9px 0; font-family:'42dot Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size:9px; font-weight:700; line-height:11px; text-transform:uppercase; color:#00AEEA;">Typical length</td>
-                        <td valign="middle" align="right" style="padding:9px 10px 9px 0; font-family:'42dot Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size:11px; font-weight:700; line-height:13px; text-align:right; color:#0B1730;">3 months onward, rolling</td>
-                      </tr>
-                      <tr><td colspan="2" height="2" style="height:2px; background-color:#D6E2EE; font-size:0; line-height:0;">&nbsp;</td></tr>
-                      <tr>
-                        <td valign="middle" width="42%" style="padding:7px 0 2px 0; font-family:'42dot Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size:9px; font-weight:700; line-height:11px; text-transform:uppercase; color:#00AEEA;">Best for</td>
-                        <td valign="middle" align="right" style="padding:7px 10px 2px 0; font-family:'42dot Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size:11px; font-weight:700; line-height:13px; text-align:right; color:#0B1730;">Evolving roadmaps and extra capacity</td>
-                      </tr>
-                    </table>
-                  </td>
-                </tr>
-              </table>
+/* ---------- helpers ---------- */
+function esc(s) {
+  return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+function linkify(escaped) {
+  const re = /([\w.+-]+@[\w-]+(?:\.[\w-]+)+)|((?:https?:\/\/[^\s<]+)|(?:www\.)?reubro\.com(?:\/[^\s<]*)?)/gi;
+  return escaped.replace(re, function (m, email, url) {
+    const a = (href, text) => '<a href="' + href + '" target="_blank" style="color:' + BLUE + '; font-weight:700; text-decoration:underline;">' + text + "</a>";
+    if (email) return a("mailto:" + email, email);
+    const trail = (url.match(/[.,;:!?)]+$/) || [""])[0];
+    const core = trail ? url.slice(0, -trail.length) : url;
+    const href = /^https?:/i.test(core) ? core : "https://" + core;
+    return a(href, core) + trail;
+  });
+}
+function fillCompany(text, company) {
+  return text.replace(/\{company\}/gi, company || CFG.companyFallback);
+}
+function getState() {
+  return {
+    greeting: $("f-greeting").value,
+    name: $("f-name").value.trim(),
+    company: $("f-company").value.trim(),
+    message: $("f-message").value,
+    signoff: $("f-signoff").value.trim(),
+    sender: $("f-sender").value.trim(),
+    title: $("f-title").value.trim(),
+  };
+}
+function greetingLine(s) {
+  if (s.name) return s.greeting + " " + s.name + ",";
+  return s.greeting === "Dear" ? "Dear Sir or Madam," : s.greeting + " there,";
+}
+function paragraphs(text) {
+  return text.replace(/\r/g, "").trim().split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
+}
+function p(style, html) {
+  return '<p style="margin:0; font-family:' + FONT + "; " + style + '">' + html + "</p>";
+}
 
-              <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" style="margin-top:14px;">
-                <tr>
-                  <td align="center">
-                    <p style="margin:0 auto; max-width:476px; font-family:'42dot Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size:11px; font-weight:400; line-height:16px; text-align:center; color:#52667F;">
-                      Need a fixed-scope build instead? We also deliver complete projects &#8212; fixed price or milestones, with Reubro carrying the delivery risk.
-                    </p>
-                    <p style="margin:8px auto 0 auto; max-width:476px; font-family:'42dot Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size:11px; font-weight:400; line-height:16px; text-align:center; color:#52667F;">
-                      Want lasting capability in India? We can set up your own technology centre in Kochi &#8212; starting at 3&#8211;5 people, with the option to take it over later.
-                    </p>
-                  </td>
-                </tr>
-              </table>
-            </td>
-          </tr>
+/* ---------- email HTML ---------- */
+function buildEmail(s) {
+  const paras = paragraphs(fillCompany(s.message, s.company));
+  const msgHtml = paras.map((para, i) =>
+    p("margin:" + (i === paras.length - 1 ? "0" : "0 0 14px 0") + "; font-size:15px; font-weight:400; line-height:24px; color:#33445C;",
+      linkify(esc(para)).replace(/\n/g, "<br />"))
+  ).join("");
 
-          <!-- ══════════ YOUR CODE. YOUR IP. (photo + navy) ══════════ -->
-          <tr>
-            <td style="background-color:#0B1730; padding:0;">
-              <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%">
-                <tr>
-                  <td class="stack" valign="top" width="252" style="width:252px; font-size:0; line-height:0;">
-                    <img class="img-m" src="https://raw.githubusercontent.com/sarath-reubro/email-assets/refs/heads/main/dedicated_resources_flyer_laptop.png"
-                         alt="Laptop showing a tool-tracking dashboard in a workshop" width="252" height="377"
-                         style="display:block; border:0; width:252px; height:377px;" />
-                  </td>
-                  <td class="stack px-m" valign="top" style="padding:28px 20px 26px 28px;">
-                    <p class="eyebrow-m" style="margin:0; font-family:'42dot Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size:13px; font-weight:700; line-height:14px; letter-spacing:4px; text-transform:uppercase; color:#00AEEA;">
-                      Your Code. Your IP.
-                    </p>
-                    <h2 class="h2-m" style="margin:7px 0 0 0; font-family:'42dot Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size:26px; font-weight:700; line-height:30px; color:#FFFFFF;">
-                      Full Control.<br />Nothing Locked Away.
-                    </h2>
-                    <p style="margin:30px 0 0 0; font-family:'42dot Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size:12px; font-weight:400; line-height:18px; color:#CFE8FB;">
-                      Everything your engineers produce belongs to you from day one.
-                    </p>
-                    <p style="margin:9px 0 0 0; font-family:'42dot Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size:11px; font-weight:400; line-height:17px; color:#CFE8FB;">
-                      &#10003; NDA, master agreement and IP assignment signed before work begins<br />
-                      &#10003; Code lives in your own repository from day one<br />
-                      &#10003; Direct access to your engineers &#8212; no layers of account managers<br />
-                      &#10003; Written status reports and shared boards<br />
-                      &#10003; One accountable point of contact at Reubro
-                    </p>
-                    <p style="margin:9px 0 0 0; font-family:'42dot Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size:10px; font-weight:400; line-height:15px; color:#CFE8FB;">
-                      Senior engineers review all code &#8212; including AI-assisted work &#8212; before it reaches your repository.
-                    </p>
-                  </td>
-                </tr>
-              </table>
-            </td>
-          </tr>
+  const signature = s.sender
+    ? p("margin:20px 0 0 0; font-size:15px; font-weight:400; line-height:23px; color:#33445C;",
+        (s.signoff ? esc(s.signoff) + "<br />" : "") + '<strong style="font-weight:700; color:' + NAVY + ';">' + esc(s.sender) + "</strong>" +
+        (s.title ? '<br /><span style="font-size:13px; line-height:20px; color:#52667F;">' + esc(s.title) + "</span>" : ""))
+    : "";
 
-          <!-- ══════════ WHY CLIENTS STAY (white) ══════════ -->
-          <tr>
-            <td class="px-m" style="background-color:#FFFFFF; padding:26px 28px 30px 28px;">
-              <p class="eyebrow-m" style="margin:0; font-family:'42dot Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size:13px; font-weight:700; line-height:14px; letter-spacing:4px; text-transform:uppercase; text-align:center; color:#00AEEA;">
-                Why Clients Stay
-              </p>
-              <h2 class="h2-m" style="margin:2px 0 0 0; font-family:'42dot Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size:28px; font-weight:700; line-height:33px; text-align:center; color:#0B1730;">
-                Partnerships Measured in Years.
-              </h2>
-              <p style="margin:18px 0 0 0; font-family:'42dot Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size:13px; font-weight:400; line-height:20px; text-align:center; color:#52667F;">
-                Most vendors deliver and disappear. Our engineers become part of the team &#8212; and stay.
-              </p>
+  const note =
+    '<tr><td align="left" bgcolor="#FFFFFF" style="background-color:#FFFFFF; padding:28px 36px 26px 36px; border-bottom:3px solid #DCE8F3;">' +
+      p("margin:0 0 14px 0; font-size:16px; font-weight:700; line-height:24px; color:" + NAVY + ";", esc(greetingLine(s))) +
+      msgHtml + signature +
+    "</td></tr>";
 
-              <!-- Proof tiles -->
-              <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" style="margin-top:14px;">
-                <tr>
-                  <td style="border:1px solid #D6E2EE; border-radius:14px; padding:17px 16px 15px 16px;">
-                    <p style="margin:0; font-family:'42dot Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size:27px; font-weight:700; line-height:30px; color:#0B1730;">12+</p>
-                    <p style="margin:1px 0 0 0; font-family:'42dot Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size:9px; font-weight:700; line-height:10px; letter-spacing:1px; text-transform:uppercase; color:#00AEEA;">Years</p>
-                    <p style="margin:1px 0 0 0; font-family:'42dot Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size:11px; font-weight:400; line-height:16px; color:#52667F;">The engineering team behind Jiwok, Paris &#8212; a fitness platform with 300,000 users.</p>
-                  </td>
-                </tr>
-                <tr><td height="13" style="height:13px; font-size:0; line-height:0;">&nbsp;</td></tr>
-                <tr>
-                  <td style="border:1px solid #D6E2EE; border-radius:14px; padding:17px 16px 15px 16px;">
-                    <p style="margin:0; font-family:'42dot Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size:27px; font-weight:700; line-height:30px; color:#0B1730;">10+</p>
-                    <p style="margin:1px 0 0 0; font-family:'42dot Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size:9px; font-weight:700; line-height:10px; letter-spacing:1px; text-transform:uppercase; color:#00AEEA;">Years</p>
-                    <p style="margin:1px 0 0 0; font-family:'42dot Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size:11px; font-weight:400; line-height:16px; color:#52667F;">The mobile team for a US tool manufacturer &#8212; 15+ hardware apps and counting.</p>
-                  </td>
-                </tr>
-                <tr><td height="13" style="height:13px; font-size:0; line-height:0;">&nbsp;</td></tr>
-                <tr>
-                  <td style="border:1px solid #D6E2EE; border-radius:14px; padding:17px 16px 15px 16px;">
-                    <p style="margin:0; font-family:'42dot Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size:27px; font-weight:700; line-height:30px; color:#0B1730;">2017</p>
-                    <p style="margin:1px 0 0 0; font-family:'42dot Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size:9px; font-weight:700; line-height:10px; letter-spacing:1px; text-transform:uppercase; color:#00AEEA;">Partner since</p>
-                    <p style="margin:1px 0 0 0; font-family:'42dot Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size:11px; font-weight:400; line-height:16px; color:#52667F;">Building medical research smartphone apps for SPACS.</p>
-                  </td>
-                </tr>
-              </table>
+  const unsub = 'If you would prefer not to receive further emails from us, simply reply with <strong style="font-weight:700; color:#FFFFFF;">UNSUBSCRIBE</strong>.';
+  const footerNote = s.sender
+    ? "You&#8217;re receiving this email from " + esc(s.sender) + " at Reubro International. " + unsub
+    : "You&#8217;re receiving this email from Reubro International. " + unsub;
 
-              <!-- Quote -->
-              <p style="margin:15px 0 0 0; font-family:Georgia, 'Times New Roman', serif; font-size:48px; font-weight:700; line-height:45px; text-align:center; color:#DCECF9;">&#8220;</p>
-              <p style="margin:0; font-family:'42dot Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size:14px; font-weight:400; line-height:21px; text-align:center; color:#0B1730;">
-                We have worked closely with Reubro since 2017 on medical research smartphone apps: responsive staff, direct 24/7 access to developers and one-on-one time with the company&#8217;s executives.
-              </p>
-              <p class="eyebrow-m" style="margin:8px 0 0 0; font-family:'42dot Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size:12px; font-weight:700; line-height:16px; letter-spacing:3px; text-transform:uppercase; text-align:center; color:#00AEEA;">
-                Dr Nicholas Noye &#183; Medical Researcher, SPACS
-              </p>
-            </td>
-          </tr>
+  const footer =
+    '<tr><td align="center" bgcolor="#071021" style="background-color:#071021; padding:26px 22px 28px 22px;">' +
+      p("font-size:9px; font-weight:400; line-height:10px; text-align:center; color:#CFE8FB;", "&#169; 2026 Reubro International") +
+      p("margin:10px auto 0 auto; max-width:460px; font-size:10px; font-weight:400; line-height:16px; text-align:center; color:#8FA6C4;", footerNote) +
+    "</td></tr>";
 
-          <!-- ══════════ GETTING STARTED (tint) ══════════ -->
-          <tr>
-            <td class="px-m" style="background-color:#F3F8FD; padding:30px 28px 30px 28px;">
-              <p class="eyebrow-m" style="margin:0; font-family:'42dot Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size:13px; font-weight:700; line-height:14px; letter-spacing:4px; text-transform:uppercase; text-align:center; color:#00AEEA;">
-                Getting Started
-              </p>
-              <h2 class="h2-m" style="margin:8px 0 0 0; font-family:'42dot Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size:28px; font-weight:700; line-height:33px; text-align:center; color:#0B1730;">
-                From First Call to Kickoff, Fast.
-              </h2>
+  return (
+'<table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" bgcolor="#D4D7DC" style="background-color:#D4D7DC; width:100%;">' +
+'<tr><td align="center" valign="top" style="padding:16px 0;">' +
+'<table role="presentation" border="0" cellpadding="0" cellspacing="0" width="600" bgcolor="#FFFFFF" style="max-width:600px; width:100%; background-color:#FFFFFF;">' +
+  HEADER_ROW + note + BODY_ROWS + footer +
+"</table>" +
+"</td></tr></table>"
+  );
+}
 
-              <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" style="margin-top:14px;">
-                <tr>
-                  <td style="background-color:#FFFFFF; border-radius:14px; padding:15px 15px 15px 15px;">
-                    <p style="margin:0; font-family:'42dot Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size:24px; font-weight:700; line-height:27px; color:#0675E8;">01</p>
-                    <p style="margin:1px 0 0 0; font-family:'42dot Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size:14px; font-weight:700; line-height:19px; color:#0B1730;">Tell Us What You Need</p>
-                    <p style="margin:0; font-family:'42dot Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size:11px; font-weight:400; line-height:16px; color:#52667F;">Roles, skills, team size and time zone &#8212; in a free, no-obligation call.</p>
-                  </td>
-                </tr>
-                <tr><td height="12" style="height:12px; font-size:0; line-height:0;">&nbsp;</td></tr>
-                <tr>
-                  <td style="background-color:#FFFFFF; border-radius:14px; padding:15px 15px 15px 15px;">
-                    <p style="margin:0; font-family:'42dot Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size:24px; font-weight:700; line-height:27px; color:#0675E8;">02</p>
-                    <p style="margin:1px 0 0 0; font-family:'42dot Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size:14px; font-weight:700; line-height:19px; color:#0B1730;">Interview Your Shortlist</p>
-                    <p style="margin:0; font-family:'42dot Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size:11px; font-weight:400; line-height:16px; color:#52667F;">We send engineer profiles; you interview and choose.</p>
-                  </td>
-                </tr>
-                <tr><td height="12" style="height:12px; font-size:0; line-height:0;">&nbsp;</td></tr>
-                <tr>
-                  <td style="background-color:#FFFFFF; border-radius:14px; padding:15px 15px 15px 15px;">
-                    <p style="margin:0; font-family:'42dot Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size:24px; font-weight:700; line-height:27px; color:#0675E8;">03</p>
-                    <p style="margin:1px 0 0 0; font-family:'42dot Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size:14px; font-weight:700; line-height:19px; color:#0B1730;">Proposal in 48 Hours</p>
-                    <p style="margin:0; font-family:'42dot Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size:11px; font-weight:400; line-height:16px; color:#52667F;">Clear options, team and monthly cost. No obligation.</p>
-                  </td>
-                </tr>
-                <tr><td height="12" style="height:12px; font-size:0; line-height:0;">&nbsp;</td></tr>
-                <tr>
-                  <td style="background-color:#FFFFFF; border-radius:14px; padding:15px 15px 15px 15px;">
-                    <p style="margin:0; font-family:'42dot Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size:24px; font-weight:700; line-height:27px; color:#0675E8;">04</p>
-                    <p style="margin:1px 0 0 0; font-family:'42dot Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size:14px; font-weight:700; line-height:19px; color:#0B1730;">Kickoff</p>
-                    <p style="margin:0; font-family:'42dot Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size:11px; font-weight:400; line-height:16px; color:#52667F;">Contracts signed, engineers in place and working in your sprint.</p>
-                  </td>
-                </tr>
-              </table>
-            </td>
-          </tr>
+function buildPlain(s) {
+  const lines = [greetingLine(s), "", paragraphs(fillCompany(s.message, s.company)).join("\n\n")];
+  if (s.sender) lines.push("", (s.signoff ? s.signoff + "\n" : "") + s.sender + (s.title ? "\n" + s.title : ""));
+  lines.push("", "Reubro Dedicated Resources: engineers who work only for you. https://www.reubro.com");
+  lines.push("Request engineer profiles: marketing@reubro.com");
+  lines.push("", "If you would prefer not to receive further emails from us, simply reply with UNSUBSCRIBE.");
+  return lines.join("\n");
+}
 
-          <!-- ══════════ PRIMARY CTA (navy) ══════════ -->
-          <tr>
-            <td class="px-m" align="center" style="background-color:#0B1730; padding:34px 28px 35px 28px;">
-              <h2 class="h2-m" style="margin:0; font-family:'42dot Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size:29px; font-weight:700; line-height:34px; text-align:center; color:#FFFFFF;">
-                Need Engineers on Your Team?<br />Let&#8217;s Talk.
-              </h2>
-              <p style="margin:10px 0 0 0; font-family:'42dot Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size:13px; font-weight:400; line-height:20px; text-align:center; color:#CFE8FB;">
-                Tell us the roles and skills you need &#8212; we&#8217;ll send you engineer profiles to interview, with no obligation.
-              </p>
+/* ---------- UI ---------- */
+function setStatus(msg, kind) {
+  const el = $("status");
+  el.textContent = msg;
+  el.className = "ed-status" + (kind ? " " + kind : "");
+}
+function setStale(v) {
+  stale = v;
+  $("stale").style.display = v ? "inline" : "none";
+}
+function render() {
+  $("flyer").innerHTML = buildEmail(getState());
+  setStale(false);
+}
+function storeSender() {
+  try {
+    localStorage.setItem(SENDER_KEY, $("f-sender").value.trim());
+    localStorage.setItem(TITLE_KEY, $("f-title").value.trim());
+  } catch (e) {}
+}
 
-              <!-- Button -->
-              <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" style="margin-top:18px;">
-                <tr>
-                  <td align="center">
-                    <!--[if mso]>
-                    <v:roundrect xmlns:v="urn:schemas-microsoft-com:vml" xmlns:w="urn:schemas-microsoft-com:office:word" href="mailto:marketing@reubro.com?subject=Dedicated%20Resources%20Enquiry&amp;body=Hi%20Team%2C%0A%0AWe%E2%80%99d%20like%20to%20add%20engineers%20to%20our%20team.%0A%0ACompany%3A%20%0ARoles%20needed%20%28mobile%20%2F%20web%20%2F%20backend%20%2F%20cloud%20%26%20DevOps%20%2F%20QA%20%2F%20UI%2FUX%20%2F%20project%20manager%29%3A%20%0ATechnologies%3A%20%0ANumber%20of%20engineers%3A%20%0APreferred%20start%20date%3A%20%0AOur%20time%20zone%3A%20%0AContact%20person%3A%20%0A%0ARegards%2C" style="height:44px; v-text-anchor:middle; width:208px;" arcsize="64%" stroke="f" fillcolor="#0675E8">
-                      <w:anchorlock/>
-                      <center style="color:#FFFFFF; font-family:Arial, Helvetica, sans-serif; font-size:13px; font-weight:bold;">Request Engineer Profiles</center>
-                    </v:roundrect>
-                    <![endif]-->
-                    <!--[if !mso]><!-->
-                    <a href="mailto:marketing@reubro.com?subject=Dedicated%20Resources%20Enquiry&amp;body=Hi%20Team%2C%0A%0AWe%E2%80%99d%20like%20to%20add%20engineers%20to%20our%20team.%0A%0ACompany%3A%20%0ARoles%20needed%20%28mobile%20%2F%20web%20%2F%20backend%20%2F%20cloud%20%26%20DevOps%20%2F%20QA%20%2F%20UI%2FUX%20%2F%20project%20manager%29%3A%20%0ATechnologies%3A%20%0ANumber%20of%20engineers%3A%20%0APreferred%20start%20date%3A%20%0AOur%20time%20zone%3A%20%0AContact%20person%3A%20%0A%0ARegards%2C"
-                       target="_blank"
-                       style="display:inline-block; width:208px; background-color:#0675E8; border-radius:28px; font-family:'42dot Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size:13px; font-weight:700; line-height:44px; text-align:center; color:#FFFFFF; text-decoration:none; -webkit-text-size-adjust:none;">Request Engineer Profiles</a>
-                    <!--<![endif]-->
-                  </td>
-                </tr>
-              </table>
+async function copyRich(html, plain) {
+  try {
+    if (!window.ClipboardItem || !navigator.clipboard || !navigator.clipboard.write) throw new Error("no rich clipboard");
+    await navigator.clipboard.write([new ClipboardItem({
+      "text/html": new Blob([html], { type: "text/html" }),
+      "text/plain": new Blob([plain], { type: "text/plain" }),
+    })]);
+    return true;
+  } catch (e) {
+    // Fallback: select the rendered preview and copy it.
+    const sel = window.getSelection();
+    const range = document.createRange();
+    range.selectNodeContents($("flyer"));
+    sel.removeAllRanges();
+    sel.addRange(range);
+    let ok = false;
+    try { ok = document.execCommand("copy"); } catch (err) { ok = false; }
+    sel.removeAllRanges();
+    return ok;
+  }
+}
+async function copyText(text) {
+  try { await navigator.clipboard.writeText(text); return true; }
+  catch (e) {
+    const ta = document.createElement("textarea");
+    ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    let ok = false; try { ok = document.execCommand("copy"); } catch (err) {}
+    ta.remove(); return ok;
+  }
+}
 
-              <p style="margin:12px 0 0 0; font-family:'42dot Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size:11px; font-weight:700; line-height:12px; text-align:center;">
-                <a href="mailto:marketing@reubro.com?subject=Free%20Consultation%20Request%20%E2%80%93%20Dedicated%20Resources&amp;body=Hi%20Team%2C%0A%0AWe%E2%80%99d%20like%20to%20book%20a%20free%20consultation%20about%20adding%20dedicated%20engineers%20to%20our%20team.%0A%0ACompany%3A%20%0AWhat%20we%20need%20help%20with%3A%20%0APreferred%20date%20and%20time%3A%20%0AOur%20time%20zone%3A%20%0AContact%20person%3A%20%0A%0ARegards%2C" target="_blank" style="color:#CFE8FB; text-decoration:none;">Book a free consultation</a>
-              </p>
-              <p style="margin:7px 0 0 0; font-family:'42dot Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size:10px; font-weight:400; line-height:11px; text-align:center;">
-                <a href="mailto:marketing@reubro.com?subject=Dedicated%20Resources%20%E2%80%93%20Question&amp;body=Hi%20Team%2C%0A%0AI%20read%20your%20Dedicated%20Resources%20email%20and%20have%20a%20question.%0A%0ACompany%3A%20%0AQuestion%3A%20%0AContact%20person%3A%20%0A%0ARegards%2C" target="_blank" style="color:#00AEEA; text-decoration:none;">marketing&#64;reubro.com</a>
-              </p>
-              <p style="margin:9px 0 0 0; font-family:'42dot Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size:10px; font-weight:400; line-height:11px; text-align:center; color:#CFE8FB;">
-                Or simply reply to this email.
-              </p>
-            </td>
-          </tr>
+function init() {
+  document.title = CFG.pageTitle;
+  $("ed-title").textContent = CFG.pageTitle;
+  $("ed-intro").textContent = CFG.intro;
+  $("f-subject").value = CFG.subject;
+  $("f-greeting").value = CFG.greeting;
+  $("f-name").placeholder = CFG.namePlaceholder;
+  $("hint-name").textContent = CFG.nameHint;
+  $("f-signoff").value = CFG.signoff;
 
-          <!-- ══════════ FOOTER (dark navy) ══════════ -->
-          <tr>
-            <td class="px-m" align="center" style="background-color:#071021; padding:30px 22px 30px 22px;">
-              <p style="margin:0; font-family:'42dot Sans', 'Segoe UI', Arial, Helvetica, sans-serif; font-size:9px; font-weight:400; line-height:10px; text-align:center; color:#CFE8FB;">
-                &#169; 2026 Reubro International
-              </p>
-            </td>
-          </tr>
+  CFG.messages.forEach((m, i) => {
+    const o = document.createElement("option");
+    o.value = String(i); o.textContent = m.label;
+    $("f-preset").appendChild(o);
+  });
+  $("f-message").value = CFG.messages[0].text;
 
-        </table>
-        <!-- /Main container -->
-        <!--[if mso]></td></tr></table><![endif]-->
+  try {
+    const saved = localStorage.getItem(SENDER_KEY); if (saved) $("f-sender").value = saved;
+    const savedTitle = localStorage.getItem(TITLE_KEY); if (savedTitle) $("f-title").value = savedTitle;
+  } catch (e) {}
 
-      </td>
-    </tr>
-  </table>
-  <!-- /Outer wrapper -->
+  $("f-preset").addEventListener("change", (e) => {
+    $("f-message").value = CFG.messages[Number(e.target.value)].text;
+    setStale(true);
+  });
+  ["f-greeting", "f-name", "f-company", "f-message", "f-signoff", "f-sender", "f-title"].forEach((id) =>
+    $(id).addEventListener("input", () => { setStale(true); setStatus(""); })
+  );
+  $("f-sender").addEventListener("change", storeSender);
+  $("f-title").addEventListener("change", storeSender);
 
+  $("btn-generate").addEventListener("click", () => {
+    render(); storeSender();
+    setStatus("Flyer updated.", "ok");
+  });
+
+  $("btn-copy").addEventListener("click", async () => {
+    render(); storeSender();
+    const s = getState();
+    if (!paragraphs(s.message).length) { setStatus("The message is empty. Add a message first.", "warn"); return; }
+    const ok = await copyRich($("flyer").innerHTML, buildPlain(s));
+    if (!ok) { setStatus("Copy didn't work in this browser. Select the preview below and press Ctrl+C.", "warn"); return; }
+    const tips = [];
+    if (!s.name) tips.push("no recipient name");
+    if (!s.sender) tips.push("no sender name");
+    setStatus(tips.length ? "Copied, but note: " + tips.join(" and ") + "." : "Copied! Paste it into the Gmail message body.", tips.length ? "warn" : "ok");
+  });
+
+  $("btn-subject").addEventListener("click", async () => {
+    const ok = await copyText(fillCompany($("f-subject").value, $("f-company").value.trim()));
+    setStatus(ok ? "Subject copied." : "Couldn't copy the subject. Select it and press Ctrl+C.", ok ? "ok" : "warn");
+  });
+
+  render();
+}
+init();
+</script>
 </body>
 </html>
