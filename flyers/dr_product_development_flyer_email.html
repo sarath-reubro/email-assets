@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Product Development: Personal Email</title>
+<link href="https://fonts.googleapis.com/css2?family=42dot+Sans:wght@400;500;700&amp;family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet" type="text/css" />
+<style>
+  :root {
+    --ed-bg: #E9ECEF; --ed-panel: #FFFFFF; --ed-text: #1F2733; --ed-muted: #5F6B7A;
+    --ed-line: #D5DBE3; --ed-focus: #248ED8; --ed-primary: #248ED8; --ed-dark: #102B46; --ed-ok: #1E7B45; --ed-warn: #A15C00;
+  }
+  * { box-sizing: border-box; }
+  body.ed-body { margin: 0; background: var(--ed-bg); color: var(--ed-text);
+    font-family: 'Segoe UI', system-ui, -apple-system, Arial, sans-serif; font-size: 14px; }
+  .ed-wrap { max-width: 760px; margin: 0 auto; padding: 24px 16px 8px; }
+  .ed-panel { background: var(--ed-panel); border: 1px solid var(--ed-line); border-radius: 12px; padding: 20px 22px 18px; }
+  .ed-kicker { margin: 0; font-size: 11px; font-weight: 700; letter-spacing: 1.4px; color: var(--ed-primary); text-transform: uppercase; }
+  .ed-title { margin: 4px 0 2px; font-size: 21px; line-height: 1.25; }
+  .ed-intro { margin: 0 0 16px; color: var(--ed-muted); line-height: 1.5; }
+  .ed-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 14px; }
+  .ed-full { grid-column: 1 / -1; }
+  .ed-field label { display: block; font-size: 12px; font-weight: 600; color: var(--ed-muted); margin-bottom: 5px; }
+  .ed-field input, .ed-field select, .ed-field textarea {
+    width: 100%; font: inherit; color: var(--ed-text); background: #FFF; border: 1px solid var(--ed-line);
+    border-radius: 8px; padding: 9px 11px; }
+  .ed-field textarea { min-height: 190px; resize: vertical; line-height: 1.5; }
+  .ed-field input:focus, .ed-field select:focus, .ed-field textarea:focus { outline: 2px solid var(--ed-focus); outline-offset: -1px; border-color: var(--ed-focus); }
+  .ed-row { display: flex; gap: 8px; }
+  .ed-row > input { flex: 1; min-width: 0; }
+  .ed-greet { display: grid; grid-template-columns: 110px 1fr; gap: 8px; }
+  .ed-hint { margin: 5px 0 0; font-size: 12px; color: var(--ed-muted); }
+  .ed-hint code { font-family: inherit; font-weight: 700; color: var(--ed-text); background: #EEF3F9; border-radius: 4px; padding: 0 4px; }
+  .ed-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--ed-line); }
+  .ed-btn { font: inherit; font-weight: 600; border-radius: 8px; padding: 10px 16px; cursor: pointer; border: 1px solid var(--ed-line); background: #FFF; color: var(--ed-text); }
+  .ed-btn:hover { background: #F4F6F8; }
+  .ed-btn-primary { background: var(--ed-primary); border-color: var(--ed-primary); color: #FFF; }
+  .ed-btn-primary:hover { background: var(--ed-primary); filter: brightness(1.08); }
+  .ed-btn-dark { background: var(--ed-dark); border-color: var(--ed-dark); color: #FFF; }
+  .ed-btn-dark:hover { background: var(--ed-dark); filter: brightness(1.3); }
+  .ed-btn-small { padding: 8px 12px; font-size: 13px; white-space: nowrap; }
+  .ed-status { font-size: 13px; color: var(--ed-muted); min-height: 18px; }
+  .ed-status.ok { color: var(--ed-ok); } .ed-status.warn { color: var(--ed-warn); }
+  .ed-howto { margin: 12px 0 0; font-size: 12.5px; color: var(--ed-muted); line-height: 1.5; }
+  .ed-howto kbd { font-family: inherit; font-size: 11.5px; border: 1px solid var(--ed-line); border-bottom-width: 2px; border-radius: 4px; padding: 0 5px; background: #FFF; }
+  .ed-preview-head { max-width: 760px; margin: 0 auto; padding: 18px 16px 8px; display: flex; justify-content: space-between; align-items: baseline; }
+  .ed-preview-head h2 { margin: 0; font-size: 13px; letter-spacing: 1.2px; text-transform: uppercase; color: var(--ed-muted); }
+  .ed-stale { font-size: 12.5px; color: var(--ed-warn); display: none; }
+  .ed-flyer { max-width: 680px; margin: 0 auto 40px; padding: 0 16px; }
+  @media (max-width: 560px) {
+    .ed-grid { grid-template-columns: 1fr; }
+    .ed-panel { padding: 16px; }
+  }
+  /* Narrow-screen layout for the preview only (Gmail ignores these when pasted). */
+  @media only screen and (max-width: 620px) {
+    .ed-flyer { padding: 0; }
+    .ed-flyer .px-m { padding-left: 20px !important; padding-right: 20px !important; }
+    .ed-flyer .stack { display: block !important; width: 100% !important; box-sizing: border-box !important; }
+    .ed-flyer .gap-v { display: block !important; width: 100% !important; height: 12px !important; }
+    .ed-flyer .hide-m { display: none !important; }
+    .ed-flyer .center-m { text-align: center !important; }
+    .ed-flyer .center-m img { margin: 0 auto !important; }
+    .ed-flyer .pt-m { padding-top: 14px !important; }
+    .ed-flyer .pb-m { padding-bottom: 26px !important; }
+    .ed-flyer .hero-img-m { padding: 0 20px 26px 20px !important; }
+    .ed-flyer .feat-m { padding: 12px 4px 12px 4px !important; }
+    .ed-flyer .stat-m { display: block !important; width: 100% !important; box-sizing: border-box !important; border-left: 0 !important; padding: 8px 0 !important; }
+    .ed-flyer .apps-m { display: block !important; width: 100% !important; }
+    .ed-flyer .app-gap-m { display: block !important; width: 100% !important; height: 16px !important; }
+    .ed-flyer .svc { display: inline-block !important; width: 50% !important; box-sizing: border-box !important; padding: 0 6px 26px 6px !important; }
+    .ed-flyer .gap-row { display: none !important; }
+    .ed-flyer .img-m { width: 100% !important; height: auto !important; }
+    .ed-flyer .h1-m { font-size: 30px !important; line-height: 35px !important; }
+    .ed-flyer .h2-m { font-size: 21px !important; line-height: 27px !important; }
+    .ed-flyer .foot-m { display: block !important; width: 100% !important; text-align: center !important; padding: 4px 0 !important; }
+  }
+</style>
+</head>
+<body class="ed-body">
+
+<!--
+  Personalised Product Development flyer, leading with Reubro Solutions.
+  Built from the Heavy Equipment Rental, Field Pro and Reubro Cranes flyers (copies in _source_flyers).
+-->
+
+<div class="ed-wrap">
+  <div class="ed-panel">
+    <p class="ed-kicker" id="ed-kicker"></p>
+    <h1 class="ed-title" id="ed-title"></h1>
+    <p class="ed-intro" id="ed-intro"></p>
+
+    <div class="ed-grid">
+      <div class="ed-field ed-full">
+        <label for="f-subject">Email subject</label>
+        <div class="ed-row">
+          <input id="f-subject" type="text" />
+          <button class="ed-btn ed-btn-small" id="btn-subject" type="button">Copy subject</button>
+        </div>
+      </div>
+
+      <div class="ed-field">
+        <label for="f-name">Recipient name</label>
+        <div class="ed-greet">
+          <select id="f-greeting" aria-label="Greeting">
+            <option>Hi</option><option>Hello</option><option>Dear</option>
+          </select>
+          <input id="f-name" type="text" />
+        </div>
+        <p class="ed-hint" id="hint-name"></p>
+      </div>
+
+      <div class="ed-field">
+        <label for="f-company">Recipient company (optional)</label>
+        <input id="f-company" type="text" placeholder="e.g. Acme Corp" />
+        <p class="ed-hint">Fills in <code>{company}</code> in the message and subject. Left blank, it reads &ldquo;your team&rdquo;.</p>
+      </div>
+
+      <div class="ed-field ed-full" id="focus-wrap">
+        <label for="f-focus" id="focus-label"></label>
+        <select id="f-focus"></select>
+        <p class="ed-hint" id="focus-hint"></p>
+      </div>
+
+      <div class="ed-field ed-full">
+        <label for="f-preset">Starting message</label>
+        <select id="f-preset"></select>
+        <p class="ed-hint">Choosing one replaces the text in the message box.</p>
+      </div>
+
+      <div class="ed-field ed-full">
+        <label for="f-message">Message (edit freely; leave a blank line between paragraphs)</label>
+        <textarea id="f-message"></textarea>
+      </div>
+
+      <div class="ed-field">
+        <label for="f-signoff">Sign-off</label>
+        <input id="f-signoff" type="text" list="signoff-list" />
+        <datalist id="signoff-list">
+          <option value="Best regards,"></option>
+          <option value="Kind regards,"></option>
+          <option value="Warm regards,"></option>
+          <option value="Regards,"></option>
+          <option value="Thanks,"></option>
+        </datalist>
+      </div>
+
+      <div class="ed-field">
+        <label for="f-sender">Your name</label>
+        <input id="f-sender" type="text" placeholder="e.g. Philip Abraham" />
+        <p class="ed-hint">Remembered on this computer for next time.</p>
+      </div>
+
+      <div class="ed-field ed-full">
+        <label for="f-title">Your title / company (optional)</label>
+        <input id="f-title" type="text" />
+        <p class="ed-hint">Shown on a line under your name. Leave blank to skip it.</p>
+      </div>
+    </div>
+
+    <div class="ed-actions">
+      <button class="ed-btn ed-btn-primary" id="btn-generate" type="button">Generate flyer</button>
+      <button class="ed-btn ed-btn-dark" id="btn-copy" type="button">Copy flyer for Gmail</button>
+      <span class="ed-status" id="status" role="status" aria-live="polite"></span>
+    </div>
+    <p class="ed-howto">In Gmail, click <strong>Compose</strong>, paste the subject, then click in the message body and press <kbd>Ctrl</kbd>+<kbd>V</kbd> (<kbd>&#8984;</kbd>+<kbd>V</kbd> on a Mac). Send yourself a test first to see how it looks.</p>
+  </div>
+</div>
+
+<div class="ed-preview-head">
+  <h2>Flyer preview</h2>
+  <span class="ed-stale" id="stale">You have unsaved edits. Click Generate to update the preview.</span>
+</div>
+<div class="ed-flyer" id="flyer"></div>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const EMOJI = "'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif";
+const SENDER_KEY = "reubro_dr_sender";   // shared by all Reubro flyer editors on this computer
+const TITLE_KEY = "reubro_dr_title";
+
+/* ================================================================== *
+ *  Shared flyer blocks. Every flyer passes its own palette (P):       *
+ *  font, text, muted, navy, accent, soft, tint, eyebrow, onDark,      *
+ *  onDark2, border.                                                   *
+ * ================================================================== */
+function ticks(items) {
+  return items.map((t) => `&#10003;&nbsp; ${t}`).join("<br />");
+}
+function eyebrowP(P, text, margin) {
+  return `<p style="margin:${margin || "0"}; font-family:${P.font}; font-size:9px; font-weight:700; line-height:13px; letter-spacing:3px; text-transform:uppercase; text-align:center; color:${P.eyebrow};">${text}</p>`;
+}
+function h2P(P, text, margin, size) {
+  const s = size || 21;
+  return `<h2 class="h2-m" style="margin:${margin}; font-family:${P.font}; font-size:${s}px; font-weight:700; line-height:${s + 5}px; letter-spacing:-0.3px; text-align:center; color:${P.text};">${text}</h2>`;
+}
+function iconP(emoji, bg, size) {
+  const d = size || 32;
+  return `<table role="presentation" border="0" cellpadding="0" cellspacing="0"><tr><td align="center" valign="middle" width="${d}" height="${d}" style="width:${d}px; height:${d}px; background-color:${bg}; border-radius:50%; font-family:${EMOJI}; font-size:${Math.round(d * 0.47)}px; line-height:${d}px;">${emoji}</td></tr></table>`;
+}
+function featureP(P, emoji, bg, title, text, width) {
+  return `<td class="stack feat-m" valign="top" width="${width}" style="width:${width}px; padding:10px 8px 10px 8px;">${iconP(emoji, bg)}<h3 style="margin:9px 0 0 0; font-family:${P.font}; font-size:12px; font-weight:700; line-height:16px; color:${P.text};">${title}</h3><p style="margin:4px 0 0 0; font-family:${P.font}; font-size:10px; font-weight:400; line-height:15px; color:${P.muted};">${text}</p></td>`;
+}
+function badgeP(P, text, bg, color) {
+  return `<table role="presentation" border="0" cellpadding="0" cellspacing="0"><tr><td style="background-color:${bg}; border-radius:10px; padding:3px 9px; font-family:${P.font}; font-size:8px; font-weight:700; line-height:12px; letter-spacing:1px; text-transform:uppercase; color:${color};">${text}</td></tr></table>`;
+}
+
+/* Two ways to work with us: dedicated (recommended) and project. */
+function modelsRow(P, o) {
+  const card = (dark, badge, title, desc, items) =>
+    `<td class="stack" valign="top" width="272" style="width:272px; background-color:${dark ? P.navy : "#FFFFFF"}; ${dark ? "" : `border:1px solid ${P.border}; `}border-radius:10px; padding:16px 16px 16px 16px;">` +
+      badgeP(P, badge, dark ? P.accent : P.soft, dark ? "#FFFFFF" : P.accent) +
+      `<h3 style="margin:10px 0 0 0; font-family:${P.font}; font-size:16px; font-weight:700; line-height:20px; color:${dark ? "#FFFFFF" : P.text};">${title}</h3>` +
+      `<p style="margin:4px 0 0 0; font-family:${P.font}; font-size:11px; font-weight:400; line-height:16px; color:${dark ? P.onDark : P.muted};">${desc}</p>` +
+      `<p style="margin:10px 0 0 0; font-family:${P.font}; font-size:10px; font-weight:400; line-height:18px; color:${dark ? P.onDark2 : P.text};">${ticks(items)}</p></td>`;
+  return `<tr><td class="px-m" style="background-color:${o.bg || P.tint}; padding:24px 22px 24px 22px;">` +
+    eyebrowP(P, o.eyebrow || "Two Ways to Work With Us") + h2P(P, o.title, "7px 0 6px 0") +
+    `<p style="margin:0 0 16px 0; font-family:${P.font}; font-size:11px; font-weight:400; line-height:17px; text-align:center; color:${P.muted};">${o.sub}</p>` +
+    `<table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%"><tr>` +
+      card(true, "Recommended", o.ded.title, o.ded.desc, o.ded.items) +
+      `<td class="gap-v" width="10" style="width:10px; font-size:0; line-height:0;">&nbsp;</td>` +
+      card(false, "Also Available", o.proj.title, o.proj.desc, o.proj.items) +
+    `</tr></table></td></tr>`;
+}
+
+/* Why we recommend a dedicated team: 2 rows of 3, plus a roles line. */
+function whyRow(P, o) {
+  const it = o.items;
+  const row = (a) => `<tr>${featureP(P, a[0][0], P.soft, a[0][1], a[0][2], 185)}${featureP(P, a[1][0], P.soft, a[1][1], a[1][2], 185)}${featureP(P, a[2][0], P.soft, a[2][1], a[2][2], 186)}</tr>`;
+  return `<tr><td class="px-m" style="background-color:${o.bg || "#FFFFFF"}; padding:22px 22px 20px 22px;">` +
+    eyebrowP(P, "The Dedicated Advantage") + h2P(P, o.title || "Why We Recommend a Dedicated Team", "7px 0 8px 0") +
+    `<table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%">${row(it.slice(0, 3))}${row(it.slice(3, 6))}</table>` +
+    (o.roles ? `<p style="margin:12px 0 0 0; font-family:${P.font}; font-size:10px; font-weight:700; line-height:16px; text-align:center; color:${P.text};"><span style="color:${P.eyebrow}; letter-spacing:1.5px; text-transform:uppercase;">Roles you can add:</span>&nbsp; ${o.roles.map((r) => `<span style="white-space:nowrap;">${r}</span>`).join(" &#183; ")}</p>` : "") +
+    `</td></tr>`;
+}
+
+/* Other Services Offered: the same card in every flyer, minus its own service. */
+const SERVICES = {
+  mobile:  { emoji: "&#128241;", title: "Mobile App Development", text: "Android, iOS, Flutter and React Native apps, from first build to store launch and long-term support." },
+  web:     { emoji: "&#127760;", title: "Web Development", text: "Business platforms, customer portals, e&#8209;commerce and websites that get found." },
+  design:  { emoji: "&#127912;", title: "UI/UX &amp; Graphic Design", text: "App and website UI/UX, plus brand, print and packaging design." },
+  product: { emoji: "&#129513;", title: "Product Development", text: "New software products from idea to launch, or a proven Reubro Solutions platform tailored to you." },
+};
+function otherServicesCard(P, exclude, bg) {
+  const keys = Object.keys(SERVICES).filter((k) => k !== exclude);
+  const rows = keys.map((k, i) => {
+    const s = SERVICES[k];
+    return `<tr><td valign="top" width="44" style="width:44px; padding:${i ? "12px" : "4px"} 0 0 0;">${iconP(s.emoji, P.soft, 34)}</td><td valign="top" style="padding:${i ? "12px" : "4px"} 0 0 10px;"><p style="margin:0; font-family:${P.font}; font-size:13px; font-weight:700; line-height:18px; color:${P.text};">${s.title}</p><p style="margin:2px 0 0 0; font-family:${P.font}; font-size:11px; font-weight:400; line-height:16px; color:${P.muted};">${s.text}</p></td></tr>`;
+  }).join("");
+  return `<tr><td class="px-m" style="background-color:${bg || "#FFFFFF"}; padding:24px 22px 24px 22px;"><table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%"><tr><td style="background-color:#FFFFFF; border:1px solid ${P.border}; border-top:3px solid ${P.accent}; border-radius:10px; padding:18px 20px 18px 20px;">` +
+    `<p style="margin:0; font-family:${P.font}; font-size:9px; font-weight:700; line-height:13px; letter-spacing:3px; text-transform:uppercase; color:${P.eyebrow};">Other Services Offered</p>` +
+    `<h3 style="margin:5px 0 10px 0; font-family:${P.font}; font-size:17px; font-weight:700; line-height:22px; color:${P.text};">One Partner for Your Whole Product</h3>` +
+    `<table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%">${rows}</table>` +
+    `<table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" style="margin-top:16px;"><tr><td style="background-color:${P.tint}; border-radius:8px; padding:10px 12px; font-family:${P.font}; font-size:11px; font-weight:700; line-height:17px; text-align:center; color:${P.text};">Each available on a <span style="color:${P.accent};">project basis</span> or as <span style="color:${P.accent};">dedicated resources</span> who work only for you.</td></tr></table>` +
+    `</td></tr></table></td></tr>`;
+}
+
+/* Reubro Field Pro card (used by the mobile and product flyers). */
+const FIELDPRO_PLAY = "https://play.google.com/store/apps/details?id=com.reubro.fieldpro";
+const FIELDPRO_APPLE = "https://apps.apple.com/in/app/reubro-field-pro/id6833791984";
+function storeButtonP(P, href, label, filled) {
+  return `<td valign="middle" style="background-color:${filled ? P.accent : "#FFFFFF"}; border:1px solid ${P.accent}; border-radius:18px;"><a href="${href}" target="_blank" style="display:inline-block; padding:0 14px; font-family:${P.font}; font-size:11px; font-weight:700; line-height:30px; color:${filled ? "#FFFFFF" : P.accent}; text-decoration:none; white-space:nowrap;">${label}</a></td>`;
+}
+function fieldProCard(P) {
+  return `<table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%"><tr><td style="background-color:${P.tint}; border:1px solid ${P.border}; border-top:3px solid ${P.accent}; border-radius:10px;"><table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%"><tr><td valign="top" width="134" style="width:134px; padding:16px 0 16px 16px; font-size:0; line-height:0;"><a href="${FIELDPRO_PLAY}" target="_blank" style="text-decoration:none;"><img src="https://raw.githubusercontent.com/sarath-reubro/email-assets/refs/heads/main/fieldpro.png" alt="The Reubro Field Pro app home screen showing a technician&#8217;s assigned work orders" width="118" height="256" style="display:block; border:1px solid ${P.border}; width:118px; height:256px; border-radius:14px;" /></a></td><td valign="top" style="padding:18px 18px 16px 18px;">${badgeP(P, "&#9679;&nbsp; Now on Google Play &amp; App Store", "#DCFCE7", "#166534")}<h3 style="margin:10px 0 0 0; font-family:${P.font}; font-size:18px; font-weight:700; line-height:22px; color:${P.text};">Reubro Field Pro</h3><p style="margin:2px 0 0 0; font-family:${P.font}; font-size:11px; font-weight:700; line-height:16px; color:${P.eyebrow};">Work Orders for Field Service Teams</p><p style="margin:8px 0 0 0; font-family:${P.font}; font-size:11px; font-weight:400; line-height:17px; color:${P.muted};">Technicians know what to do next and record their work on their phone. Supervisors assign jobs, review and sign off, wherever they are.</p><p style="margin:8px 0 0 0; font-family:${P.font}; font-size:10.5px; font-weight:400; line-height:19px; color:${P.text};">${ticks(["Every job tracked by stage, from inspection to sign-off", "Guided forms that check readings before submitting", "Approve, or return with a remark for correction", "Certificates, full job history and instant alerts"])}</p><table role="presentation" border="0" cellpadding="0" cellspacing="0" style="margin-top:14px;"><tr>${storeButtonP(P, FIELDPRO_PLAY, "Google&nbsp;Play", true)}<td width="8" style="width:8px; font-size:0; line-height:0;">&nbsp;</td>${storeButtonP(P, FIELDPRO_APPLE, "App&nbsp;Store", false)}</tr></table></td></tr></table></td></tr></table>`;
+}
+
+function mailto(subject, body) {
+  return "mailto:marketing@reubro.com?subject=" + encodeURIComponent(subject) + "&amp;body=" + encodeURIComponent(body);
+}
+
+/* ================================================================== *
+ *  Flyer-specific content: settings, messages, palette and sections.  *
+ * ================================================================== */
+/* Editable content: subject, starting messages, defaults.
+   {company} is filled in from the form. */
+const CFG = {
+  pageTitle: "Product Development: Personal Email",
+  kicker: "Reubro Solutions · Product Development",
+  intro: "For the team to send to equipment, fleet and field-service businesses, product companies, past clients and prospects from your own Gmail. Fill in the fields, click Generate, then Copy and paste into Gmail.",
+  subject: "Software products for {company}: ready-made or built for you | Reubro Solutions",
+  greeting: "Hi",
+  namePlaceholder: "e.g. John",
+  nameHint: "Leave blank to say “Hi there,”",
+  signoff: "Best regards,",
+  titlePlaceholder: "e.g. Product Manager, Reubro Solutions",
+  companyFallback: "your team",
+  focus: null,
+  messages: [
+    {
+      label: "Reubro Solutions & product development (default)",
+      text: "I’m writing from Reubro International, a software company in Kochi, India, building software for clients in the US, Europe and Asia since 1996.\n\nThrough Reubro Solutions, we offer proven platforms that we tailor to each business: the Reubro Asset Management System, already live across 2,000+ locations, and Reubro Field Pro, our field service app on Google Play and the App Store. We also build new software products from idea to launch, usually with a dedicated team that works only for you.\n\nA short overview is below. If it’s useful for {company}, I’d be glad to arrange a short demo."
+    },
+    {
+      label: "Equipment, fleet & field-service businesses",
+      text: "If {company} runs equipment, a rental fleet or field technicians, keeping track of it all on spreadsheets, paper job cards and phone calls gets harder as you grow.\n\nThe Reubro Asset Management System shows where every asset is, who has it and when it is next due for service, on one screen. Reubro Field Pro puts each job on your technician’s phone, gets it approved and updates the office straight away. We set both up to match your process, or connect them to the software you already use.\n\nWould a short demo be useful?"
+    },
+    {
+      label: "Building a new product",
+      text: "If {company} is planning a new software product, or has one that needs more hands, we can help.\n\nWe usually recommend a dedicated product team: engineers, designers and QA who work only on your product, follow your roadmap and scale as it grows. If you prefer, we can also deliver a fixed-scope build from idea to launch. Either way, the code and IP are yours.\n\nA short overview is below. Just reply if you’d like to talk it through."
+    },
+    {
+      label: "Follow-up after a call or meeting",
+      text: "Thank you for your time when we spoke recently. As promised, here is an overview of Reubro Solutions and how we can support {company}.\n\nWe can tailor one of our proven platforms to your business, or build your product with a dedicated team. Whenever you’re ready, we can set up a demo or come back with a proposal within 48 hours."
+    },
+    {
+      label: "Short & simple",
+      text: "A quick note to share Reubro Solutions: proven asset management and field service software we tailor to your business, plus dedicated teams to build new products.\n\nIf that could help {company}, simply reply to this email."
+    }
+  ],
+  plainTail: [
+    "Reubro Solutions: the Reubro Asset Management System, Reubro Field Pro and Reubro Cranes, tailored to your business, plus dedicated teams to build new products. https://www.reubrosolutions.com",
+    "Reubro Field Pro on Google Play: https://play.google.com/store/apps/details?id=com.reubro.fieldpro",
+    "Reubro Field Pro on the App Store: https://apps.apple.com/in/app/reubro-field-pro/id6833791984",
+    "We also offer mobile app development, web development, and UI/UX and design, as projects or dedicated resources.",
+    "Book a free demo or ask about a dedicated team: marketing@reubro.com"
+  ]
+};
+
+const F = "'Inter', 'Segoe UI', Arial, Helvetica, sans-serif";
+const NAVY = "#102B46";
+const BLUE = "#248ED8";
+const MUTED = "#637789";
+const TINT = "#F1F7FB";
+const LIGHT = "#B9E4FF";
+const P = { font: F, text: NAVY, muted: MUTED, navy: NAVY, accent: BLUE, soft: "#E3EDF5", tint: TINT, eyebrow: BLUE, onDark: LIGHT, onDark2: "#E2E8F0", border: "#DCE6EF" };
+const THEME = { font: F, body: "#3A4D60", heading: NAVY, muted: MUTED, link: BLUE, noteRule: "#E3EDF5", footerBg: NAVY, footerRule: "#24476B", footerText: "#9DB3C8" };
+const ASSET = "https://raw.githubusercontent.com/sarath-reubro/email-assets/main/";
+
+/* ---------- small builders for this flyer ---------- */
+function stat(num, label, width, divider) {
+  return `<td class="stat-m" align="center" valign="middle" width="${width}" style="width:${width}px; padding:4px 0;${divider ? " border-left:1px solid #24476B;" : ""}"><table role="presentation" border="0" cellpadding="0" cellspacing="0" align="center"><tr><td valign="middle" style="font-family:${F}; font-size:24px; font-weight:800; line-height:28px; color:#FFFFFF;">${num}</td><td valign="middle" style="padding-left:10px; font-family:${F}; font-size:8px; font-weight:700; line-height:12px; letter-spacing:0.5px; text-transform:uppercase; color:${LIGHT};">${label}</td></tr></table></td>`;
+}
+function pill(text, filled) {
+  return `<td valign="middle" style="background-color:${filled ? BLUE : P.soft}; border-radius:14px; padding:5px 11px; font-family:${F}; font-size:10px; font-weight:700; line-height:14px; color:${filled ? "#FFFFFF" : NAVY}; white-space:nowrap;">&#10003;&nbsp; ${text}</td>`;
+}
+function fitCol(title, text) {
+  return `<td class="stack" valign="top" width="267" style="width:267px; background-color:#1A3A5C; border-radius:12px; padding:16px 16px 16px 16px;"><p style="margin:0; font-family:${F}; font-size:14px; font-weight:700; line-height:19px; color:#FFFFFF;">${title}</p><p style="margin:5px 0 0 0; font-family:${F}; font-size:11px; font-weight:400; line-height:17px; color:${LIGHT};">${text}</p></td>`;
+}
+const GAP10 = `<td class="gap-v" width="10" style="width:10px; font-size:0; line-height:0;">&nbsp;</td>`;
+const SPACER = `<table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%"><tr><td height="14" style="height:14px; font-size:0; line-height:0;">&nbsp;</td></tr></table>`;
+
+/* ---------- mailto links ---------- */
+const MAIL_DEMO = mailto("Reubro Solutions – Free Demo Request",
+  "Hi Reubro team,\n\nWe’d like a free demo of Reubro Solutions.\n\nCompany: \nWhat we’d like to see (Asset Management System / Reubro Field Pro / Reubro Cranes): \nWhat we manage (equipment, fleet, field teams, other): \nRoughly how many assets or technicians: \nSoftware we use today (if any): \nPreferred date and time: \nOur time zone: \nContact person: \n\nRegards,");
+const MAIL_TEAM = mailto("Dedicated Product Team Enquiry",
+  "Hi Reubro team,\n\nWe’d like to talk about building a software product with a dedicated team.\n\nCompany: \nWhat we want to build: \nStage (idea / prototype / live product): \nRoles needed (engineers / UI/UX / QA / project manager): \nPreferred start date: \nOur time zone: \nContact person: \n\nRegards,");
+const MAIL_GENERAL = mailto("Reubro Solutions – Question",
+  "Hi Reubro team,\n\nI read your Reubro Solutions email and have a question.\n\nCompany: \nQuestion: \nContact person: \n\nRegards,");
+
+/* ---------- flyer sections ---------- */
+const HEADER_ROW = `<tr><td class="px-m" style="background-color:#FFFFFF; padding:13px 25px 0 25px;"><table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" style="border-bottom:3px solid ${BLUE};"><tr><td valign="middle" width="128" style="width:128px; padding:0 0 11px 0; font-size:0; line-height:0;"><a href="https://www.reubrosolutions.com" target="_blank" style="text-decoration:none;"><img src="${ASSET}cmms_reubro_solutions_logo.png" alt="Reubro Solutions" width="128" height="40" style="display:block; border:0; width:128px; height:40px;" /></a></td><td valign="middle" align="right" style="padding:0 0 11px 0; font-family:${F}; font-size:10px; font-weight:700; line-height:15px; letter-spacing:0.6px; text-transform:uppercase; text-align:right; color:${MUTED};">Product Development<br /><span style="color:${BLUE};">&amp; Ready-Made Platforms</span></td></tr></table></td></tr>`;
+
+const HERO_ROWS = `<tr><td style="background-color:#FFFFFF;"><table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%"><tr><td class="stack px-m" valign="middle" width="340" style="width:340px; padding:24px 0 24px 25px;"><p style="margin:0; font-family:${F}; font-size:10px; font-weight:700; line-height:14px; letter-spacing:1.6px; text-transform:uppercase; color:${BLUE};">Reubro Solutions</p><h1 class="h1-m" style="margin:10px 0 0 0; font-family:${F}; font-size:31px; font-weight:800; line-height:36px; letter-spacing:-0.6px; color:${NAVY};">Your Product, Built.<br /><span style="color:${BLUE};">Or Ready to Go.</span></h1><p style="margin:12px 0 0 0; font-family:${F}; font-size:13px; font-weight:400; line-height:21px; color:${MUTED};">Start from a proven Reubro Solutions platform tailored to your business, or have a dedicated team build your new product from idea to launch.</p><table role="presentation" border="0" cellpadding="0" cellspacing="0" style="margin-top:14px;"><tr>${pill("Proven Platforms", true)}<td width="6" style="width:6px; font-size:0; line-height:0;">&nbsp;</td>${pill("Dedicated Product Teams", false)}</tr></table></td><td class="stack hero-img-m" align="center" valign="middle" width="260" style="width:260px; padding:14px 25px 14px 15px;"><img src="${ASSET}heavy_equipment_rental_flyer_hero.png" alt="The Reubro Asset Management dashboard on a laptop and phone at an equipment yard" width="220" height="184" style="display:block; border:0; width:220px; max-width:100%; height:auto; border-radius:12px; margin:0 auto;" /></td></tr></table></td></tr>
+<tr><td class="px-m" style="background-color:${NAVY}; padding:17px 20px 17px 20px;"><table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%"><tr>${stat("30+", "Years in<br />software", 186, false)}${stat("2,000+", "Locations on<br />our platform", 187, true)}${stat("03", "Ready-made<br />platforms", 187, true)}</tr></table></td></tr>`;
+
+/* Reubro Solutions platforms: the main event. */
+const ASSET_CARD = `<table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%"><tr><td style="background-color:#FFFFFF; border:1px solid ${P.border}; border-top:3px solid ${BLUE}; border-radius:10px; padding:18px 20px 18px 20px;">${badgeP(P, "Live across 2,000+ locations", P.soft, BLUE)}<h3 style="margin:10px 0 0 0; font-family:${F}; font-size:18px; font-weight:700; line-height:22px; color:${NAVY};">Reubro Asset Management System</h3><p style="margin:2px 0 0 0; font-family:${F}; font-size:11px; font-weight:700; line-height:16px; color:${BLUE};">Every asset, every rental, every service &#8212; on one screen</p><p style="margin:8px 0 0 0; font-family:${F}; font-size:11px; font-weight:400; line-height:17px; color:${MUTED};">Know where each machine or asset is, who has it, when it is due back and when it is next due for service or inspection. No more spreadsheets, paper job cards and calls to the depot.</p><table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" style="margin-top:8px;"><tr><td class="stack" valign="top" width="50%" style="width:50%; font-family:${F}; font-size:10.5px; font-weight:400; line-height:19px; color:${NAVY};">${ticks(["Live fleet and asset view", "Rental and lease tracking", "Service and inspection schedules"])}</td><td class="stack" valign="top" width="50%" style="width:50%; font-family:${F}; font-size:10.5px; font-weight:400; line-height:19px; color:${NAVY};">${ticks(["Digital certificates and records", "Role-based access", "Management reports, ready to export"])}</td></tr></table></td></tr></table>`;
+
+const CRANES_CARD = `<table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%"><tr><td style="background-color:#FFFFFF; border:1px solid ${P.border}; border-top:3px solid #F59E0B; border-radius:10px;"><table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%"><tr><td class="stack" valign="middle" width="210" style="width:210px; padding:16px 0 16px 16px; font-size:0; line-height:0;"><img src="https://raw.githubusercontent.com/sarath-reubro/email-assets/refs/heads/main/reubro_crane_flyer_hero_laptop.png" alt="The Reubro Cranes dashboard on a laptop and phone" width="194" height="130" style="display:block; border:0; width:194px; max-width:100%; height:auto; margin:0 auto;" /></td><td class="stack" valign="top" style="padding:18px 18px 16px 16px;">${badgeP(P, "Industry edition", "#FFFBEB", "#B45309")}<h3 style="margin:10px 0 0 0; font-family:${F}; font-size:17px; font-weight:700; line-height:21px; color:${NAVY};">Reubro Cranes</h3><p style="margin:6px 0 0 0; font-family:${F}; font-size:11px; font-weight:400; line-height:17px; color:${MUTED};">Rental, sale and service management for crane companies: fleet, contracts, inspections, repairs and invoicing in one place.</p><p style="margin:8px 0 0 0; font-family:${F}; font-size:10.5px; font-weight:400; line-height:19px; color:${NAVY};">${ticks(["Service orders raised 14 days before due", "Online rental and purchase requests", "One invoice list, with pro-rata extensions"])}</p></td></tr></table></td></tr></table>`;
+
+const PLATFORMS_ROW = `<tr><td class="px-m" style="background-color:${TINT}; padding:24px 22px 24px 22px;">${eyebrowP(P, "Reubro Solutions")}${h2P(P, "Proven Platforms, Tailored to You.", "7px 0 6px 0", 22)}<p style="margin:0 0 16px 0; font-family:${F}; font-size:11px; font-weight:400; line-height:17px; text-align:center; color:${MUTED};">Ready-made software for businesses that run equipment, fleets and field teams &#8212; adapted to the way you work.</p>${ASSET_CARD}${SPACER}${fieldProCard(Object.assign({}, P, { tint: "#FFFFFF" }))}${SPACER}${CRANES_CARD}<p style="margin:14px 0 0 0; font-family:${F}; font-size:11px; font-weight:400; line-height:17px; text-align:center; color:${MUTED};">Also suits heavy equipment rental, gas supply, electrical and appliance service, lifts and HVAC, calibration and testing, and other teams that work on site.</p><p style="margin:8px 0 0 0; font-family:${F}; font-size:11px; font-weight:700; line-height:14px; text-align:center;"><a href="https://www.reubrosolutions.com" target="_blank" style="color:${BLUE}; text-decoration:none;">See our case studies at reubrosolutions.com &#8594;</a></p></td></tr>`;
+
+const FIT_ROW = `<tr><td class="px-m" style="background-color:${NAVY}; padding:26px 22px 26px 22px;"><h2 class="h2-m" style="margin:0 0 16px 0; font-family:${F}; font-size:22px; font-weight:700; line-height:28px; text-align:center; color:#FFFFFF;">Made to Fit the Way You Work.</h2><table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%"><tr>${fitCol("Already Have Software?", "We adapt our apps to work with the system you already use.")}${GAP10}${fitCol("No Software Yet?", "We provide the complete platform, set up with your stages, forms and roles.")}</tr></table></td></tr>`;
+
+const MODELS_ROW = modelsRow(P, {
+  bg: "#FFFFFF",
+  eyebrow: "Building Something New?",
+  title: "Your Product, Built Your Way.",
+  sub: "Have an idea for a new product, or one that needs more hands? Two ways we can build it.",
+  ded: { title: "Dedicated Product Team", desc: "Engineers, designers and QA who work only on your product.",
+    items: ["You interview &amp; approve each member", "Your roadmap, your priorities", "Monthly rate per engineer", "Scale as the product grows"] },
+  proj: { title: "Fixed-Scope Product Build", desc: "We take it from idea to launch.",
+    items: ["Discovery, design, build and launch", "Fixed price or milestones", "Reubro carries the delivery risk", "Support and new features after launch"] }
+});
+
+const WHY_ROW = whyRow(P, {
+  bg: TINT,
+  items: [
+    ["&#129309;", "You Choose the Team", "We shortlist the profiles; you interview and approve."],
+    ["&#127919;", "Works Only for You", "Full-time on your product &#8212; never shared with other clients."],
+    ["&#128736;&#65039;", "Your Tools, Your Process", "Your sprints, repos, boards and chat."],
+    ["&#128200;", "Grows With the Product", "Add or release people as your roadmap changes."],
+    ["&#9201;&#65039;", "No Hiring Delay", "Recruitment, leave cover and continuity handled by Reubro."],
+    ["&#128274;", "Your Code, Your IP", "NDA and IP assignment signed before work begins."]
+  ],
+  roles: ["Full-stack &amp; mobile engineers", "UI/UX designers", "QA engineers", "DevOps", "Project managers"]
+});
+
+const OTHER_ROW = otherServicesCard(P, "product");
+
+const CTA_ROW = `<tr><td class="px-m" align="center" style="background-color:${BLUE}; padding:32px 28px 30px 28px;"><h2 class="h2-m" style="margin:0; font-family:${F}; font-size:25px; font-weight:800; line-height:31px; text-align:center; color:#FFFFFF;">Ready to See It in Action?</h2><p style="margin:10px 0 0 0; font-family:${F}; font-size:13px; font-weight:500; line-height:21px; text-align:center; color:#FFFFFF;">Book a free, no-obligation demo of Reubro Solutions &#8212; or tell us about the product you want to build.</p><table role="presentation" border="0" cellpadding="0" cellspacing="0" align="center" style="margin:20px auto 0 auto;"><tr><td align="center"><a href="${MAIL_DEMO}" target="_blank" style="display:inline-block; width:210px; background-color:${NAVY}; border-radius:23px; font-family:${F}; font-size:14px; font-weight:700; line-height:44px; text-align:center; color:#FFFFFF; text-decoration:none; -webkit-text-size-adjust:none;">Book a Free Demo &#8594;</a></td></tr></table><p style="margin:14px 0 0 0; font-family:${F}; font-size:12px; font-weight:600; line-height:18px; text-align:center;"><a href="${MAIL_TEAM}" target="_blank" style="color:#FFFFFF; text-decoration:underline;">Or ask about a dedicated product team</a></p><p style="margin:8px 0 0 0; font-family:${F}; font-size:11px; font-weight:400; line-height:16px; text-align:center; color:#E3F2FD;">Or simply reply to this email.</p></td></tr>`;
+
+const CONTACT_ROW = `<tr><td class="px-m" align="center" style="background-color:${NAVY}; padding:22px 20px 6px 20px;"><img src="${ASSET}cmms_reubro_solutions_logo_white.png" alt="Reubro Solutions" width="100" height="31" style="display:block; border:0; width:100px; height:31px; margin:0 auto;" /><p style="margin:10px 0 0 0; font-family:${F}; font-size:11px; font-weight:500; line-height:20px; text-align:center; color:#FFFFFF;"><a href="${MAIL_GENERAL}" target="_blank" style="color:#FFFFFF; text-decoration:none; white-space:nowrap;">marketing&#64;reubro.com</a> <span style="padding:0 8px; color:#5B7A99;">|</span> <a href="https://www.reubrosolutions.com" target="_blank" style="color:#FFFFFF; text-decoration:none; white-space:nowrap;">www.reubrosolutions.com</a> <span style="padding:0 8px; color:#5B7A99;">|</span> <span style="white-space:nowrap;">+91 98470 39733</span> <span style="padding:0 8px; color:#5B7A99;">|</span> <span style="white-space:nowrap;">&#169; 2026 Reubro Solutions</span></p></td></tr>`;
+
+const BODY_ROWS = HERO_ROWS + PLATFORMS_ROW + FIT_ROW + MODELS_ROW + WHY_ROW + OTHER_ROW + CTA_ROW + CONTACT_ROW;
+
+/* ================================================================== *
+ *  Email assembly and editor (same in every flyer).                   *
+ * ================================================================== */
+let stale = false;
+
+function esc(s) {
+  return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+function linkify(escaped) {
+  const re = /([\w.+-]+@[\w-]+(?:\.[\w-]+)+)|((?:https?:\/\/[^\s<]+)|(?:www\.)?reubro(?:solutions)?\.com(?:\/[^\s<]*)?)/gi;
+  return escaped.replace(re, function (m, email, url) {
+    const a = (href, text) => '<a href="' + href + '" target="_blank" style="color:' + THEME.link + '; font-weight:700; text-decoration:underline;">' + text + "</a>";
+    if (email) return a("mailto:" + email, email);
+    const trail = (url.match(/[.,;:!?)]+$/) || [""])[0];
+    const core = trail ? url.slice(0, -trail.length) : url;
+    const href = /^https?:/i.test(core) ? core : "https://" + core;
+    return a(href, core) + trail;
+  });
+}
+function fillVars(text, s) {
+  let out = text.replace(/\{company\}/gi, s.company || CFG.companyFallback);
+  if (CFG.focus) out = out.replace(new RegExp("\\{" + CFG.focus.token + "\\}", "gi"), s.focus || CFG.focus.options[0].value);
+  return out;
+}
+function getState() {
+  return {
+    greeting: $("f-greeting").value,
+    name: $("f-name").value.trim(),
+    company: $("f-company").value.trim(),
+    focus: CFG.focus ? $("f-focus").value : "",
+    message: $("f-message").value,
+    signoff: $("f-signoff").value.trim(),
+    sender: $("f-sender").value.trim(),
+    title: $("f-title").value.trim(),
+  };
+}
+function greetingLine(s) {
+  if (s.name) return s.greeting + " " + s.name + ",";
+  return s.greeting === "Dear" ? "Dear Sir or Madam," : s.greeting + " there,";
+}
+function paragraphs(text) {
+  return text.replace(/\r/g, "").trim().split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
+}
+function p(style, html) {
+  return '<p style="margin:0; font-family:' + THEME.font + "; " + style + '">' + html + "</p>";
+}
+
+function buildEmail(s) {
+  const paras = paragraphs(fillVars(s.message, s));
+  const msgHtml = paras.map((para, i) =>
+    p("margin:" + (i === paras.length - 1 ? "0" : "0 0 14px 0") + "; font-size:15px; font-weight:400; line-height:24px; color:" + THEME.body + ";",
+      linkify(esc(para)).replace(/\n/g, "<br />"))
+  ).join("");
+
+  const signature = s.sender
+    ? p("margin:20px 0 0 0; font-size:15px; font-weight:400; line-height:23px; color:" + THEME.body + ";",
+        (s.signoff ? esc(s.signoff) + "<br />" : "") + '<strong style="font-weight:700; color:' + THEME.heading + ';">' + esc(s.sender) + "</strong>" +
+        (s.title ? '<br /><span style="font-size:13px; line-height:20px; color:' + THEME.muted + ';">' + esc(s.title) + "</span>" : ""))
+    : "";
+
+  const note =
+    '<tr><td align="left" bgcolor="#FFFFFF" style="background-color:#FFFFFF; padding:26px 30px 24px 30px; border-bottom:3px solid ' + THEME.noteRule + ';">' +
+      p("margin:0 0 14px 0; font-size:16px; font-weight:700; line-height:24px; color:" + THEME.heading + ";", esc(greetingLine(s))) +
+      msgHtml + signature +
+    "</td></tr>";
+
+  const unsub = 'If you would prefer not to receive further emails from us, simply reply with <strong style="font-weight:700; color:#FFFFFF;">UNSUBSCRIBE</strong>.';
+  const footerNote = s.sender
+    ? "You&#8217;re receiving this email from " + esc(s.sender) + " at Reubro International. " + unsub
+    : "You&#8217;re receiving this email from Reubro International. " + unsub;
+
+  const footer =
+    '<tr><td align="center" bgcolor="' + THEME.footerBg + '" style="background-color:' + THEME.footerBg + '; padding:10px 22px 22px 22px;">' +
+      p("margin:0 auto; max-width:460px; padding-top:12px; border-top:1px solid " + THEME.footerRule + "; font-size:10px; font-weight:400; line-height:16px; text-align:center; color:" + THEME.footerText + ";", footerNote) +
+    "</td></tr>";
+
+  return (
+'<table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" bgcolor="#D4D7DC" style="background-color:#D4D7DC; width:100%;">' +
+'<tr><td align="center" valign="top" style="padding:16px 0;">' +
+'<table role="presentation" border="0" cellpadding="0" cellspacing="0" width="600" bgcolor="#FFFFFF" style="max-width:600px; width:100%; background-color:#FFFFFF;">' +
+  HEADER_ROW + note + BODY_ROWS + footer +
+"</table>" +
+"</td></tr></table>"
+  );
+}
+
+function buildPlain(s) {
+  const lines = [greetingLine(s), "", paragraphs(fillVars(s.message, s)).join("\n\n")];
+  if (s.sender) lines.push("", (s.signoff ? s.signoff + "\n" : "") + s.sender + (s.title ? "\n" + s.title : ""));
+  lines.push("", ...CFG.plainTail);
+  lines.push("", "If you would prefer not to receive further emails from us, simply reply with UNSUBSCRIBE.");
+  return lines.join("\n");
+}
+
+function setStatus(msg, kind) {
+  const el = $("status");
+  el.textContent = msg;
+  el.className = "ed-status" + (kind ? " " + kind : "");
+}
+function setStale(v) {
+  stale = v;
+  $("stale").style.display = v ? "inline" : "none";
+}
+function render() {
+  $("flyer").innerHTML = buildEmail(getState());
+  setStale(false);
+}
+function storeSender() {
+  try {
+    localStorage.setItem(SENDER_KEY, $("f-sender").value.trim());
+    localStorage.setItem(TITLE_KEY, $("f-title").value.trim());
+    if (CFG.focus) localStorage.setItem(CFG.focus.storageKey, $("f-focus").value);
+  } catch (e) {}
+}
+
+async function copyRich(html, plain) {
+  try {
+    if (!window.ClipboardItem || !navigator.clipboard || !navigator.clipboard.write) throw new Error("no rich clipboard");
+    await navigator.clipboard.write([new ClipboardItem({
+      "text/html": new Blob([html], { type: "text/html" }),
+      "text/plain": new Blob([plain], { type: "text/plain" }),
+    })]);
+    return true;
+  } catch (e) {
+    // Fallback: select the rendered preview and copy it.
+    const sel = window.getSelection();
+    const range = document.createRange();
+    range.selectNodeContents($("flyer"));
+    sel.removeAllRanges();
+    sel.addRange(range);
+    let ok = false;
+    try { ok = document.execCommand("copy"); } catch (err) { ok = false; }
+    sel.removeAllRanges();
+    return ok;
+  }
+}
+async function copyText(text) {
+  try { await navigator.clipboard.writeText(text); return true; }
+  catch (e) {
+    const ta = document.createElement("textarea");
+    ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    let ok = false; try { ok = document.execCommand("copy"); } catch (err) {}
+    ta.remove(); return ok;
+  }
+}
+
+function init() {
+  document.title = CFG.pageTitle;
+  $("ed-kicker").textContent = CFG.kicker;
+  $("ed-title").textContent = CFG.pageTitle;
+  $("ed-intro").textContent = CFG.intro;
+  $("f-subject").value = CFG.subject;
+  $("f-greeting").value = CFG.greeting;
+  $("f-name").placeholder = CFG.namePlaceholder;
+  $("hint-name").textContent = CFG.nameHint;
+  $("f-signoff").value = CFG.signoff;
+  $("f-title").placeholder = CFG.titlePlaceholder;
+
+  if (CFG.focus) {
+    $("focus-label").textContent = CFG.focus.label;
+    $("focus-hint").innerHTML = CFG.focus.hint;
+    CFG.focus.options.forEach((opt) => {
+      const o = document.createElement("option");
+      o.value = opt.value; o.textContent = opt.label;
+      $("f-focus").appendChild(o);
+    });
+  } else {
+    $("focus-wrap").style.display = "none";
+  }
+  CFG.messages.forEach((m, i) => {
+    const o = document.createElement("option");
+    o.value = String(i); o.textContent = m.label;
+    $("f-preset").appendChild(o);
+  });
+  $("f-message").value = CFG.messages[0].text;
+
+  try {
+    const saved = localStorage.getItem(SENDER_KEY); if (saved) $("f-sender").value = saved;
+    const savedTitle = localStorage.getItem(TITLE_KEY); if (savedTitle) $("f-title").value = savedTitle;
+    if (CFG.focus) {
+      const savedFocus = localStorage.getItem(CFG.focus.storageKey);
+      if (savedFocus && CFG.focus.options.some((o) => o.value === savedFocus)) $("f-focus").value = savedFocus;
+    }
+  } catch (e) {}
+
+  $("f-preset").addEventListener("change", (e) => {
+    $("f-message").value = CFG.messages[Number(e.target.value)].text;
+    setStale(true);
+  });
+  ["f-greeting", "f-name", "f-company", "f-focus", "f-message", "f-signoff", "f-sender", "f-title"].forEach((id) =>
+    $(id).addEventListener("input", () => { setStale(true); setStatus(""); })
+  );
+  ["f-sender", "f-title", "f-focus"].forEach((id) => $(id).addEventListener("change", storeSender));
+
+  $("btn-generate").addEventListener("click", () => {
+    render(); storeSender();
+    setStatus("Flyer updated.", "ok");
+  });
+
+  $("btn-copy").addEventListener("click", async () => {
+    render(); storeSender();
+    const s = getState();
+    if (!paragraphs(s.message).length) { setStatus("The message is empty. Add a message first.", "warn"); return; }
+    const ok = await copyRich($("flyer").innerHTML, buildPlain(s));
+    if (!ok) { setStatus("Copy didn't work in this browser. Select the preview below and press Ctrl+C.", "warn"); return; }
+    const tips = [];
+    if (!s.name) tips.push("no recipient name");
+    if (!s.sender) tips.push("no sender name");
+    setStatus(tips.length ? "Copied, but note: " + tips.join(" and ") + "." : "Copied! Paste it into the Gmail message body.", tips.length ? "warn" : "ok");
+  });
+
+  $("btn-subject").addEventListener("click", async () => {
+    const ok = await copyText(fillVars($("f-subject").value, getState()));
+    setStatus(ok ? "Subject copied." : "Couldn't copy the subject. Select it and press Ctrl+C.", ok ? "ok" : "warn");
+  });
+
+  render();
+}
+init();
+</script>
+</body>
+</html>
