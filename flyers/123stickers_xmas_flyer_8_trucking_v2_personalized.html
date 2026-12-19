@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Flyer 8 (v2): Trucking &amp; Transport Companies</title>
+<style>
+  :root {
+    --ed-bg: #E6E8EB; --ed-panel: #FFFFFF; --ed-text: #111A24; --ed-muted: #5B6573;
+    --ed-line: #D5DBE3; --ed-focus: #1769D2; --ed-primary: #1769D2; --ed-ok: #16804A; --ed-warn: #A15C00;
+  }
+  * { box-sizing: border-box; }
+  body.ed-body { margin: 0; background: var(--ed-bg); color: var(--ed-text);
+    font-family: 'Segoe UI', system-ui, -apple-system, Arial, sans-serif; font-size: 14px; }
+  .ed-wrap { max-width: 760px; margin: 0 auto; padding: 24px 16px 8px; }
+  .ed-panel { background: var(--ed-panel); border: 1px solid var(--ed-line); border-radius: 12px; padding: 20px 22px 18px; }
+  .ed-kicker { margin: 0; font-size: 11px; font-weight: 700; letter-spacing: 1.4px; color: #8A6A00; text-transform: uppercase; }
+  .ed-title { margin: 4px 0 2px; font-size: 21px; line-height: 1.25; }
+  .ed-intro { margin: 0 0 16px; color: var(--ed-muted); line-height: 1.5; }
+  .ed-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 14px; }
+  .ed-full { grid-column: 1 / -1; }
+  .ed-field label { display: block; font-size: 12px; font-weight: 600; color: var(--ed-muted); margin-bottom: 5px; }
+  .ed-field input, .ed-field select, .ed-field textarea {
+    width: 100%; font: inherit; color: var(--ed-text); background: #FFF; border: 1px solid var(--ed-line);
+    border-radius: 8px; padding: 9px 11px; }
+  .ed-field textarea { min-height: 170px; resize: vertical; line-height: 1.5; }
+  .ed-field input:focus, .ed-field select:focus, .ed-field textarea:focus { outline: 2px solid var(--ed-focus); outline-offset: -1px; border-color: var(--ed-focus); }
+  .ed-row { display: flex; gap: 8px; }
+  .ed-row > input { flex: 1; min-width: 0; }
+  .ed-greet { display: grid; grid-template-columns: 110px 1fr; gap: 8px; }
+  .ed-hint { margin: 5px 0 0; font-size: 12px; color: var(--ed-muted); }
+  .ed-field input.ed-invalid { border-color: var(--ed-warn); background: #FFF6E5; }
+  .ed-hint.warn { color: var(--ed-warn); font-weight: 600; }
+  .ed-pills { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 7px; }
+  .ed-pills-label { font-size: 11.5px; color: var(--ed-muted); }
+  .ed-pill { font: inherit; font-size: 11.5px; color: #123B72; background: #F1F4F8; border: 1px solid var(--ed-line);
+    border-radius: 999px; padding: 3px 10px; cursor: pointer; text-align: left; }
+  .ed-pill:hover { background: #E4EBF4; border-color: #B8C4D4; }
+  .ed-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--ed-line); }
+  .ed-btn { font: inherit; font-weight: 600; border-radius: 8px; padding: 10px 16px; cursor: pointer; border: 1px solid var(--ed-line); background: #FFF; color: var(--ed-text); }
+  .ed-btn:hover { background: #F4F6F8; }
+  .ed-btn-primary { background: var(--ed-primary); border-color: var(--ed-primary); color: #FFF; }
+  .ed-btn-primary:hover { background: var(--ed-primary); filter: brightness(1.08); }
+  .ed-btn-dark { background: #111A24; border-color: #111A24; color: #FFF; }
+  .ed-btn-dark:hover { background: #1F2D3D; }
+  .ed-btn-small { padding: 8px 12px; font-size: 13px; white-space: nowrap; }
+  .ed-status { font-size: 13px; color: var(--ed-muted); min-height: 18px; }
+  .ed-status.ok { color: var(--ed-ok); } .ed-status.warn { color: var(--ed-warn); }
+  .ed-notice { margin: 12px 0 0; padding: 9px 12px; border-radius: 8px; background: #FFF6E5; color: var(--ed-warn); font-size: 12.5px; line-height: 1.45; display: none; }
+  .ed-howto { margin: 12px 0 0; font-size: 12.5px; color: var(--ed-muted); line-height: 1.5; }
+  .ed-howto kbd { font-family: inherit; font-size: 11.5px; border: 1px solid var(--ed-line); border-bottom-width: 2px; border-radius: 4px; padding: 0 5px; background: #FFF; }
+  .ed-preview-head { max-width: 760px; margin: 0 auto; padding: 18px 16px 8px; display: flex; justify-content: space-between; align-items: baseline; }
+  .ed-preview-head h2 { margin: 0; font-size: 13px; letter-spacing: 1.2px; text-transform: uppercase; color: var(--ed-muted); }
+  .ed-stale { font-size: 12.5px; color: var(--ed-warn); display: none; }
+  .ed-flyer { max-width: 680px; margin: 0 auto 40px; padding: 0 16px; }
+  @media (max-width: 560px) {
+    .ed-grid { grid-template-columns: 1fr; }
+    .ed-panel { padding: 16px; }
+  }
+</style>
+</head>
+<body class="ed-body">
+
+<div class="ed-wrap">
+  <div class="ed-panel">
+    <p class="ed-kicker">123stickers &middot; Christmas 2026 &middot; Flyer 8 (v2)</p>
+    <h1 class="ed-title" id="ed-title"></h1>
+    <p class="ed-intro" id="ed-intro"></p>
+
+    <div class="ed-grid">
+      <div class="ed-field ed-full">
+        <label for="f-subject">Email subject</label>
+        <div class="ed-row">
+          <input id="f-subject" type="text" />
+          <button class="ed-btn ed-btn-small" id="btn-subject" type="button">Copy subject</button>
+        </div>
+        <div class="ed-pills" id="subject-pills">
+          <span class="ed-pills-label">Suggested:</span>
+        </div>
+      </div>
+
+      <div class="ed-field">
+        <label for="f-name">Recipient name</label>
+        <div class="ed-greet">
+          <select id="f-greeting" aria-label="Greeting">
+            <option>Hi</option><option>Hello</option><option>Dear</option>
+          </select>
+          <input id="f-name" type="text" />
+        </div>
+        <p class="ed-hint" id="hint-name"></p>
+      </div>
+
+      <div class="ed-field">
+        <label for="f-enddate">Campaign end date</label>
+        <input id="f-enddate" type="date" value="2026-12-20" />
+        <p class="ed-hint" id="hint-enddate">Defaults to 20 December 2026. Updates flyer &amp; message dates.</p>
+      </div>
+
+      <div class="ed-field ed-full">
+        <label for="f-preset">Starting message</label>
+        <select id="f-preset"></select>
+        <p class="ed-hint">Choosing one replaces the text in the message box.</p>
+      </div>
+
+      <div class="ed-field ed-full">
+        <label for="f-message">Message (edit freely; leave a blank line between paragraphs)</label>
+        <textarea id="f-message"></textarea>
+      </div>
+
+      <div class="ed-field">
+        <label for="f-signoff">Sign-off</label>
+        <input id="f-signoff" type="text" list="signoff-list" />
+        <datalist id="signoff-list">
+          <option value="Best regards,"></option>
+          <option value="Warm regards,"></option>
+          <option value="Regards,"></option>
+          <option value="With warm Christmas wishes,"></option>
+          <option value="Merry Christmas,"></option>
+          <option value="Drive safely &amp; Merry Christmas,"></option>
+        </datalist>
+      </div>
+
+      <div class="ed-field">
+        <label for="f-sender">Your name</label>
+        <input id="f-sender" type="text" placeholder="e.g. Philip Abraham" />
+        <p class="ed-hint">Remembered on this computer for next time.</p>
+      </div>
+
+      <div class="ed-field ed-full">
+        <label for="f-title">Your title / company (optional)</label>
+        <input id="f-title" type="text" placeholder="e.g. CEO, Reubro International" />
+      </div>
+
+      <div class="ed-field">
+        <label for="f-web1">Website 1 (optional)</label>
+        <input id="f-web1" type="text" placeholder="e.g. www.reubro.com" />
+      </div>
+
+      <div class="ed-field">
+        <label for="f-web2">Website 2 (optional)</label>
+        <input id="f-web2" type="text" placeholder="e.g. www.123stickers.com" />
+      </div>
+
+      <div class="ed-field">
+        <label for="f-phone">Mobile / WhatsApp (optional)</label>
+        <input id="f-phone" type="text" placeholder="e.g. +1 555 123 4567" />
+      </div>
+
+      <div class="ed-field">
+        <label for="f-email">Email (optional)</label>
+        <input id="f-email" type="email" placeholder="e.g. philip@reubro.com" />
+      </div>
+
+      <p class="ed-hint ed-full" style="margin-top:-6px;">Each filled-in detail is shown on its own line under your name; blank ones are left out. All are remembered on this computer.</p>
+    </div>
+
+    <div class="ed-actions">
+      <button class="ed-btn ed-btn-primary" id="btn-generate" type="button">Generate flyer</button>
+      <button class="ed-btn ed-btn-dark" id="btn-copy" type="button">Copy flyer for Gmail</button>
+      <span class="ed-status" id="status" role="status" aria-live="polite"></span>
+    </div>
+    <p class="ed-notice" id="hero-notice"></p>
+    <p class="ed-howto">In Gmail, click <strong>Compose</strong>, paste the subject, then click in the message body and press <kbd>Ctrl</kbd>+<kbd>V</kbd> (<kbd>&#8984;</kbd>+<kbd>V</kbd> on a Mac). Send yourself a test first to see how it looks.</p>
+  </div>
+</div>
+
+<div class="ed-preview-head">
+  <h2>Flyer preview</h2>
+  <span class="ed-stale" id="stale">You have unsaved edits. Click Generate to update the preview.</span>
+</div>
+<div class="ed-flyer" id="flyer"></div>
+
+<script>
+const DEFAULT_END_DATE = "2026-12-20";
+const MONTHS = [
+  "January", "February", "March", "April", "May", "June",
+  "July", "August", "September", "October", "November", "December"
+];
+
+const CFG = {
+  "pageTitle": "Flyer 8 (v2): Trucking & Transport Companies",
+  "intro": "For trucking fleets, logistics carriers, and owner-operators. Customize the personal message, sender signature, and campaign end date, click Generate, then Copy and paste into Gmail.",
+  "subjects": [
+    "Your trucks drive thousands of miles. Is your name on them?",
+    "10% off truck lettering, USDOT numbers and fleet decals",
+    "Turn your trailers into hiring ads, now 10% off"
+  ],
+  "greeting": "Hi",
+  "namePlaceholder": "e.g. Mr. Carter, or the dispatch team",
+  "signoff": "Best regards,",
+  "messages": [
+    {
+      "label": "Truck lettering & fleet decals (default)",
+      "text": "Your trucks drive past thousands of people every day, and putting your name on every mile is one of the easiest ways to build visibility on the road. www.123stickers.com makes custom cut-vinyl truck door lettering, USDOT & MC numbers, and fleet decals sized to fit your trucks.\n\nNew customers get 10% off their entire order until {END_DATE}, with no upper limit—so whether you’re lettering one cab or an entire fleet, the bigger the order, the more you save."
+    },
+    {
+      "label": "Driver recruiting on trailers",
+      "text": "Looking for a simple way to turn your trailers into recruiting ads on the highway? www.123stickers.com prints bold “Now Hiring Drivers” decals and custom QR code stickers so drivers can scan to apply straight from the road or truck stop.\n\nRight now new customers get 10% off their entire order until {END_DATE}, with no upper limit, including a free art proof before printing."
+    },
+    {
+      "label": "Night visibility & yard organization",
+      "text": "When your trucks run early mornings, late nights, or winter routes, reflective decals keep your name and logo visible in headlights—while crisp fleet and trailer unit numbers make every rig easy to spot in the yard. www.123stickers.com prints them all in the USA with a free art proof before we print.\n\nThey’re offering 10% off every order for new customers until {END_DATE}, with no upper limit."
+    },
+    {
+      "label": "Leased trucks & owner-operators",
+      "text": "Running leased trucks or working with owner-operators? www.123stickers.com offers removable vinyl lettering and USDOT decals that look sharp on the highway and peel off cleanly when a lease ends or a truck is sold.\n\nNew customers get 10% off their entire order until {END_DATE}, with no upper limit."
+    },
+    {
+      "label": "Short introduction",
+      "text": "Season’s greetings! I’d like to introduce www.123stickers.com: custom truck door lettering, USDOT & MC numbers, reflective decals and trailer graphics, made in the USA with a free art proof before printing.\n\nFor Christmas, new customers get 10% off every order, with no upper limit, until {END_DATE}."
+    }
+  ],
+  "heroUrl": "https://raw.githubusercontent.com/sarath-reubro/email-assets/main/123_f8_hero_truck.jpg",
+  "heroAlt": "A white semi truck at a snowy depot with company name, phone and USDOT number lettered on the cab door and a Now Hiring Drivers decal on the trailer",
+  "cards": [
+    ["01", "Truck Door Lettering", "Your company name, logo and phone number in cut vinyl"],
+    ["02", "USDOT &amp; MC Numbers", "Bold, easy-to-read numbers for both sides of the cab"],
+    ["03", "&#8220;Now Hiring Drivers&#8221; Decals", "Turn every trailer into a recruiting ad on the highway"],
+    ["04", "Fleet &amp; Trailer Numbers", "Unit numbers that make every truck easy to spot in the yard"],
+    ["05", "Reflective Decals", "Your name and logo stay visible on the road at night"],
+    ["06", "QR Code Stickers", "Scan to apply for a job, get a quote or visit your website"]
+  ]
+};
+
+const FALLBACK_HERO = "https://raw.githubusercontent.com/sarath-reubro/email-assets/main/123_f5_hero.png";
+const LOGO = "https://raw.githubusercontent.com/sarath-reubro/email-assets/main/123_f5_logo.png";
+const SITE = "https://www.123stickers.com/";
+const FONT = "Arial, Helvetica, sans-serif";
+const HEAVY_FONT = "'Arial Black', 'Arial Bold', Arial, Helvetica, sans-serif";
+const EMOJI_FONT = "'Segoe UI Emoji', 'Apple Color Emoji', Arial, sans-serif";
+const $ = (id) => document.getElementById(id);
+const SAVED_FIELDS = {
+  "f-sender": "123stickers_xmas_sender",
+  "f-title": "123stickers_xmas_title",
+  "f-web1": "123stickers_xmas_web1",
+  "f-web2": "123stickers_xmas_web2",
+  "f-phone": "123stickers_xmas_phone",
+  "f-email": "123stickers_xmas_email",
+};
+
+let heroSrc = CFG.heroUrl;
+let stale = false;
+let currentEndDate = formatEndDate(DEFAULT_END_DATE);
+
+/* ---------- helpers ---------- */
+function esc(s) {
+  return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+function escapeRegex(s) {
+  return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+function formatEndDate(iso) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec((iso || "").trim());
+  let valid = false;
+  let y = 2026, mo = 11, d = 20;
+  if (m) {
+    y = Number(m[1]);
+    mo = Number(m[2]) - 1;
+    d = Number(m[3]);
+    const dt = new Date(y, mo, d);
+    valid = dt.getFullYear() === y && dt.getMonth() === mo && dt.getDate() === d;
+  }
+  const year = valid ? y : 2026;
+  const month = valid ? MONTHS[mo] : "December";
+  const day = valid ? d : 20;
+  const short = day + " " + month;
+  const long = short + " " + year;
+  return {
+    iso: valid ? m[0] : DEFAULT_END_DATE,
+    short,
+    long,
+    upper: short.toUpperCase()
+  };
+}
+function applyTemplateDate(tmpl, dateInfo) {
+  return tmpl.replace(/\{END_DATE\}/g, dateInfo.short);
+}
+function linkify(escaped) {
+  return escaped.replace(/(?:https?:\/\/)?(?:www\.)?123stickers\.com(?:\/[^\s<]*)?/gi, function (m) {
+    const href = /^https?:/i.test(m) ? m : "https://" + m.replace(/^www\./i, "www.");
+    return '<a href="' + href + '" target="_blank" style="color:#1769D2; font-weight:700; text-decoration:underline;">' + m + "</a>";
+  });
+}
+function getState() {
+  return {
+    greeting: $("f-greeting").value,
+    name: $("f-name").value.trim(),
+    endDate: formatEndDate($("f-enddate").value),
+    message: $("f-message").value,
+    signoff: $("f-signoff").value.trim(),
+    sender: $("f-sender").value.trim(),
+    title: $("f-title").value.trim(),
+    web1: $("f-web1").value.trim(),
+    web2: $("f-web2").value.trim(),
+    phone: $("f-phone").value.trim(),
+    email: $("f-email").value.trim(),
+  };
+}
+function greetingLine(s) {
+  if (s.name) return s.greeting + " " + s.name + ",";
+  return s.greeting === "Dear" ? "Dear [Name]," : s.greeting + ",";
+}
+function nameHint() {
+  const g = $("f-greeting").value;
+  return g === "Dear" ? "A name is required with \u201CDear\u201D." : "Leave blank to say just \u201C" + g + ",\u201D";
+}
+function updateNameHint() {
+  $("hint-name").textContent = nameHint();
+}
+function checkName() {
+  const missing = $("f-greeting").value === "Dear" && !$("f-name").value.trim();
+  $("f-name").classList.toggle("ed-invalid", missing);
+  $("hint-name").classList.toggle("warn", missing);
+  if (missing) {
+    setStatus("Please enter the recipient\u2019s name. It\u2019s required when the greeting is \u201CDear\u201D (or choose Hi or Hello).", "warn");
+    $("f-name").focus();
+  }
+  return !missing;
+}
+function webHref(w) {
+  return /^https?:\/\//i.test(w) ? w : "https://" + w;
+}
+function phoneHref(ph) {
+  return "tel:" + ph.replace(/[^\d+]/g, "");
+}
+function signatureDetails(s) {
+  const out = [];
+  if (s.title) out.push({ text: s.title });
+  if (s.web1) out.push({ text: s.web1, href: webHref(s.web1) });
+  if (s.web2) out.push({ text: s.web2, href: webHref(s.web2) });
+  if (s.phone) out.push({ text: s.phone, href: phoneHref(s.phone), label: "Mobile / WhatsApp: " });
+  if (s.email) out.push({ text: s.email, href: "mailto:" + s.email, label: "Email: " });
+  return out;
+}
+function paragraphs(text) {
+  return text.replace(/\r/g, "").trim().split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
+}
+function p(style, html, font) {
+  return '<p style="margin:0; font-family:' + (font || FONT) + "; " + style + '">' + html + "</p>";
+}
+
+/* ---------- email HTML ---------- */
+function buildEmail(s) {
+  const d = s.endDate;
+  const paras = paragraphs(s.message);
+  const msgHtml = paras.map((para, i) =>
+    p("margin:" + (i === paras.length - 1 ? "0" : "0 0 14px 0") + "; font-size:15px; font-weight:400; line-height:24px; color:#3A4556;",
+      linkify(esc(para)).replace(/\n/g, "<br />"))
+  ).join("");
+
+  const details = signatureDetails(s);
+  const sigLines = [];
+  if (s.sender) sigLines.push('<strong style="font-weight:700; color:#111A24;">' + esc(s.sender) + "</strong>");
+  details.forEach((item) => {
+    const val = item.href
+      ? '<a href="' + esc(item.href) + '" target="_blank" style="color:#1769D2; text-decoration:none;">' + esc(item.text) + "</a>"
+      : esc(item.text);
+    sigLines.push('<span style="font-size:13px; line-height:20px; color:#5B6573;">' + (item.label ? esc(item.label) : "") + val + "</span>");
+  });
+  const signature = sigLines.length
+    ? p("margin:20px 0 0 0; font-size:15px; font-weight:400; line-height:23px; color:#3A4556;",
+        (s.signoff ? esc(s.signoff) + "<br />" : "") + sigLines.join("<br />"))
+    : "";
+
+  const roadDash =
+    '<td width="44" height="5" bgcolor="#FFC629" style="width:44px; height:5px; background-color:#FFC629; font-size:0; line-height:0;">&#160;</td>';
+  const roadGap =
+    '<td width="16" style="width:16px; font-size:0; line-height:0;">&#160;</td>';
+  const roadStripe = roadDash + roadGap + roadDash + roadGap + roadDash + roadGap + roadDash + roadGap + roadDash;
+
+  const steps = [
+    ["1", "Sign up free", "Create your account in a minute"],
+    ["2", "Get your coupon", "Your 10% OFF code is unlocked"],
+    ["3", "Save at checkout", "Flat 10% off, no upper limit"],
+  ].map(([n, t, desc]) =>
+    '<td width="33%" align="center" valign="top" style="width:33%; padding:6px 4px 10px 4px;">' +
+      '<table role="presentation" border="0" cellpadding="0" cellspacing="0" align="center"><tr>' +
+        '<td width="34" height="34" align="center" valign="middle" bgcolor="#FFC629" style="width:34px; height:34px; background-color:#FFC629; border-radius:6px; font-family:' + HEAVY_FONT + '; font-size:16px; font-weight:900; line-height:34px; color:#111A24;">' + n + "</td>" +
+      "</tr></table>" +
+      p("margin:10px 0 0 0; font-size:14px; font-weight:700; line-height:18px; color:#FFFFFF;", t) +
+      p("margin:3px 0 0 0; font-size:12px; font-weight:400; line-height:16px; color:#9AA6B5;", desc) +
+    "</td>"
+  ).join("");
+
+  const cardCell = (c, pad) =>
+    '<td width="50%" valign="top" style="width:50%; padding:' + pad + ';">' +
+      '<table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%"><tr>' +
+        '<td height="104" valign="top" bgcolor="#FFFFFF" style="height:104px; background-color:#FFFFFF; border-left:5px solid #FFC629; padding:16px 16px 14px 16px;">' +
+          p("font-size:12px; font-weight:900; line-height:14px; letter-spacing:1px; color:#B8B8B8;", c[0], HEAVY_FONT) +
+          '<h3 style="margin:6px 0 0 0; font-family:' + FONT + '; font-size:16px; font-weight:700; line-height:20px; color:#111A24;">' + c[1] + "</h3>" +
+          p("margin:5px 0 0 0; font-size:13px; font-weight:400; line-height:19px; color:#5B6573;", c[2]) +
+        "</td>" +
+      "</tr></table>" +
+    "</td>";
+  let cardRows = "";
+  for (let i = 0; i < CFG.cards.length; i += 2) {
+    cardRows += "<tr>" +
+      cardCell(CFG.cards[i], "0 6px 12px 0") +
+      (CFG.cards[i + 1] ? cardCell(CFG.cards[i + 1], "0 0 12px 6px") : "<td></td>") +
+      "</tr>";
+  }
+
+  const trust = [
+    ["SINCE 1998", "Quality custom printing", false],
+    ["MADE IN USA", "Medford, Oregon", true],
+    ["FREE ART PROOF", "Approve before we print", true],
+    ["4.5&#9733; RATING", "From 8,500+ happy customers", true],
+  ].map(([t, desc, border]) =>
+    '<td width="25%" align="center" valign="top" style="width:25%; padding:0 4px;' + (border ? " border-left:1px solid #E1E5EA;" : "") + '">' +
+      p("font-size:14px; font-weight:900; line-height:18px; color:#111A24;", t, HEAVY_FONT) +
+      p("margin:4px 0 0 0; font-size:11px; font-weight:400; line-height:15px; color:#5B6573;", desc) +
+    "</td>"
+  ).join("");
+
+  const unsub = 'If you would prefer not to receive further emails from us, simply reply with <strong style="font-weight:700; color:#FFC629;">UNSUBSCRIBE</strong>.';
+  const footerNote = s.sender
+    ? "You&#8217;re receiving this email from " + esc(s.sender) + ". " + unsub
+    : 'You&#8217;re receiving this email because we think custom decals from <a href="' + SITE + '" target="_blank" style="color:#8B96A5; text-decoration:none;">123stickers.com</a> could help your business. ' + unsub;
+
+  const mailto = "mailto:sales@123stickers.com?subject=Truck%20Decal%20Enquiry&amp;body=Hi%20123stickers%20team%2C%0A%0AI%27d%20like%20a%20quote%20for%20decals%20for%20our%20trucks.%0A%0AWhat%20we%20need%20%28e.g.%20door%20lettering%2C%20USDOT%20numbers%29%3A%20%0ANumber%20of%20trucks%3A%20%0ASize%3A%20%0A%0AThanks%2C%0A%5BYour%20name%5D";
+
+  return (
+'<table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" bgcolor="#E6E8EB" style="background-color:#E6E8EB; width:100%;">' +
+'<tr><td align="center" valign="top" style="padding:16px 0;">' +
+'<table role="presentation" border="0" cellpadding="0" cellspacing="0" width="600" bgcolor="#FFFFFF" style="max-width:600px; width:100%; background-color:#FFFFFF;">' +
+
+  /* Top bar */
+  '<tr><td bgcolor="#0B121A" style="background-color:#0B121A; padding:16px 32px;">' +
+    '<table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%"><tr>' +
+      '<td align="left" valign="middle" width="115" style="width:115px;">' +
+        '<a href="' + SITE + '" target="_blank" style="text-decoration:none;"><img src="' + LOGO + '" alt="123stickers.com" width="115" height="38" style="display:block; border:0; width:115px; height:38px;" /></a>' +
+      "</td>" +
+      '<td align="right" valign="middle" style="font-family:' + FONT + '; font-size:11px; font-weight:700; line-height:15px; letter-spacing:2px; color:#FFC629;">&#10052; CHRISTMAS SALE</td>' +
+    "</tr></table>" +
+  "</td></tr>" +
+
+  /* Personal note */
+  '<tr><td align="left" bgcolor="#FFFFFF" style="background-color:#FFFFFF; padding:28px 36px 26px 36px; border-bottom:4px solid #FFC629;">' +
+    p("margin:0 0 14px 0; font-size:16px; font-weight:700; line-height:24px; color:#111A24;", esc(greetingLine(s))) +
+    msgHtml + signature +
+  "</td></tr>" +
+
+  /* Hero text */
+  '<tr><td align="left" bgcolor="#111A24" style="background-color:#111A24; padding:36px 32px 0 32px;">' +
+    '<table role="presentation" border="0" cellpadding="0" cellspacing="0"><tr>' +
+      '<td style="border-left:4px solid #FFC629; padding:1px 0 1px 10px; font-family:' + FONT + '; font-size:12px; font-weight:700; line-height:15px; letter-spacing:2.5px; color:#FFC629;">FOR TRUCKING &amp; TRANSPORT</td>' +
+    "</tr></table>" +
+    '<h1 style="margin:16px 0 0 0; font-family:' + HEAVY_FONT + '; font-size:44px; font-weight:900; line-height:48px; letter-spacing:-0.5px; color:#FFFFFF; text-transform:uppercase;">Put Your Name<br />on <span style="color:#FFC629;">Every Mile.</span></h1>' +
+    p("margin:14px 0 0 0; max-width:470px; font-size:16px; font-weight:400; line-height:25px; color:#C9D1DC;", "Custom truck lettering, USDOT numbers and fleet decals, now 10% off for new customers.") +
+    '<table role="presentation" border="0" cellpadding="0" cellspacing="0" style="margin:28px 0 0 0;"><tr>' + roadStripe + "</tr></table>" +
+    '<div style="height:28px; line-height:28px; font-size:0;">&#160;</div>' +
+  "</td></tr>" +
+
+  /* Hero image, full width */
+  '<tr><td bgcolor="#111A24" style="background-color:#111A24; font-size:0; line-height:0;">' +
+    '<a href="' + SITE + '" target="_blank" style="text-decoration:none;">' +
+      '<img src="' + heroSrc + '" alt="' + CFG.heroAlt + '" width="600" style="display:block; border:0; width:100%; max-width:600px; height:auto;" />' +
+    "</a>" +
+  "</td></tr>" +
+
+  /* Offer band */
+  '<tr><td bgcolor="#FFC629" style="background-color:#FFC629; padding:22px 32px;">' +
+    '<table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%"><tr>' +
+      '<td width="165" valign="middle" style="width:165px;">' +
+        p("font-size:62px; font-weight:900; line-height:64px; letter-spacing:-2px; color:#111A24;", "10%", HEAVY_FONT) +
+      "</td>" +
+      '<td valign="middle" style="border-left:3px solid #111A24; padding:4px 0 4px 20px;">' +
+        p("font-size:22px; font-weight:900; line-height:26px; color:#111A24; text-transform:uppercase;", "Flat Off", HEAVY_FONT) +
+        p("margin:4px 0 0 0; font-size:13px; font-weight:700; line-height:18px; letter-spacing:1.5px; color:#111A24;", "NO UPPER LIMIT &#183; FOR NEW CUSTOMERS") +
+      "</td>" +
+    "</tr></table>" +
+  "</td></tr>" +
+
+  /* Statement */
+  '<tr><td align="center" bgcolor="#FFFFFF" style="background-color:#FFFFFF; padding:38px 36px 8px 36px;">' +
+    '<h2 style="margin:0; font-family:' + HEAVY_FONT + '; font-size:23px; font-weight:900; line-height:30px; color:#111A24; text-transform:uppercase;">Your trucks drive past thousands of people every day</h2>' +
+    p("margin:10px 0 0 0; font-size:16px; font-weight:400; line-height:24px; color:#5B6573;", "Make sure every one of them knows who you are.") +
+  "</td></tr>" +
+
+  /* Sign-up offer */
+  '<tr><td align="center" bgcolor="#FFFFFF" style="background-color:#FFFFFF; padding:26px 32px 40px 32px;">' +
+    '<table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" style="width:100%;"><tr>' +
+      '<td align="center" bgcolor="#111A24" style="background-color:#111A24; border:2px dashed #FFC629; border-radius:14px; padding:30px 22px 26px 22px;">' +
+        p("font-size:12px; font-weight:700; line-height:16px; letter-spacing:2.5px; color:#FFC629;", "NEW TO 123STICKERS?") +
+        p("margin:10px 0 0 0; font-size:26px; font-weight:700; line-height:32px; color:#FFFFFF;", "Sign Up &amp; Get Your 10% OFF Coupon") +
+        p("margin:12px auto 0 auto; max-width:450px; font-size:14px; font-weight:400; line-height:22px; color:#C9D1DC;",
+          'Create your free account on <a href="' + SITE + '" target="_blank" style="color:#C9D1DC; text-decoration:none;">123stickers.com</a> to unlock your Christmas coupon: a <strong style="font-weight:700; color:#FFFFFF;">flat 10% off</strong> your order, with <strong style="font-weight:700; color:#FFFFFF;">no upper limit</strong>. Lettering the whole fleet? The bigger the order, the more you save. <span style="white-space:nowrap;">Valid until ' + esc(d.long) + ".</span>") +
+        '<table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" style="margin-top:22px; table-layout:fixed;"><tr>' + steps + "</tr></table>" +
+        '<table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" style="margin-top:18px;"><tr><td align="center">' +
+          '<a href="' + SITE + '" target="_blank" style="display:inline-block; width:290px; max-width:100%; background-color:#FFC629; border-radius:8px; font-family:' + FONT + '; font-size:16px; font-weight:700; line-height:54px; text-align:center; color:#111A24; text-decoration:none;">Sign Up &amp; Get My Coupon &#8594;</a>' +
+        "</td></tr></table>" +
+        p("margin:16px 0 0 0; font-size:12px; font-weight:700; line-height:17px; letter-spacing:1.2px; color:#FFC629;", "10% OFF FOR NEW CUSTOMERS &#183; VALID UNTIL " + esc(d.upper)) +
+      "</td>" +
+    "</tr></table>" +
+  "</td></tr>" +
+
+  /* Products */
+  '<tr><td align="left" bgcolor="#F1F3F5" style="background-color:#F1F3F5; padding:38px 32px 34px 32px;">' +
+    '<table role="presentation" border="0" cellpadding="0" cellspacing="0"><tr>' +
+      '<td style="border-left:4px solid #FFC629; padding:1px 0 1px 10px; font-family:' + FONT + '; font-size:12px; font-weight:700; line-height:15px; letter-spacing:2.5px; color:#8A6A00;">WHAT WE MAKE</td>' +
+    "</tr></table>" +
+    '<h2 style="margin:12px 0 0 0; font-family:' + HEAVY_FONT + '; font-size:26px; font-weight:900; line-height:31px; color:#111A24;">What Can We Make for Your Fleet?</h2>' +
+    p("margin:6px 0 0 0; font-size:15px; font-weight:400; line-height:22px; color:#5B6573;", "From the cab door to the back of the trailer, made to fit your trucks.") +
+    '<table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" style="margin-top:20px; table-layout:fixed;">' + cardRows + "</table>" +
+    '<table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" style="margin-top:6px;"><tr>' +
+      '<td bgcolor="#111A24" style="background-color:#111A24; border-radius:10px; padding:18px 20px;">' +
+        '<p style="margin:0; font-family:' + FONT + '; font-size:15px; font-weight:700; line-height:21px; color:#FFC629;"><span style="font-family:' + EMOJI_FONT + ';">&#9851;&#65039;</span> Leased trucks or owner-operators?</p>' +
+        p("margin:4px 0 0 0; font-size:13px; font-weight:400; line-height:20px; color:#D5DBE3;", 'Choose <strong style="font-weight:700; color:#FFFFFF;">removable vinyl</strong>. It peels off cleanly when a lease ends or a truck is sold.') +
+      "</td>" +
+    "</tr></table>" +
+  "</td></tr>" +
+
+  /* Trust row */
+  '<tr><td align="center" bgcolor="#FFFFFF" style="background-color:#FFFFFF; padding:26px 16px; border-top:4px solid #FFC629;">' +
+    '<table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" style="table-layout:fixed;"><tr>' + trust + "</tr></table>" +
+  "</td></tr>" +
+
+  /* Footer */
+  '<tr><td align="center" bgcolor="#0B121A" style="background-color:#0B121A; padding:28px 32px 32px 32px;">' +
+    p("font-size:11px; font-weight:400; line-height:17px; color:#8B96A5;",
+      'Offer valid until ' + esc(d.long) + ' for new customers who sign up at <a href="' + SITE + '" target="_blank" style="color:#8B96A5; text-decoration:none;">123stickers.com</a>. One use per customer, on one order. No maximum discount: 10% off your entire order, whatever its size.') +
+    '<table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" style="margin:22px 0 0 0;"><tr><td height="1" bgcolor="#243140" style="height:1px; background-color:#243140; font-size:0; line-height:0;">&#160;</td></tr></table>' +
+    '<a href="' + SITE + '" target="_blank" style="text-decoration:none;"><img src="' + LOGO + '" alt="123stickers.com" width="115" height="38" style="display:block; border:0; width:115px; height:38px; margin:22px auto 0 auto;" /></a>' +
+    p("margin:12px 0 0 0; font-size:11px; font-weight:400; line-height:17px; color:#8B96A5;",
+      '<a href="' + SITE + '" target="_blank" style="color:#8B96A5; text-decoration:none;">123stickers.com</a> &#183; Charles Ridgeway, 642 Thomasville Dr, Medford, Oregon 97504') +
+    p("margin:8px 0 0 0; font-size:11px; font-weight:400; line-height:17px; color:#8B96A5;",
+      '<span style="white-space:nowrap;">Phone: <a href="tel:+18777784253" style="color:#8B96A5; text-decoration:none;">877-778-4253</a></span> &#183; <a href="' + mailto + '" style="color:#FFC629; text-decoration:underline;">sales@123stickers.com</a>') +
+    p("margin:12px 0 0 0; font-size:11px; font-weight:400; line-height:17px; color:#8B96A5;", footerNote) +
+  "</td></tr>" +
+
+"</table>" +
+"</td></tr></table>"
+  );
+}
+
+function buildPlain(s) {
+  const lines = [greetingLine(s), "", paragraphs(s.message).join("\n\n")];
+  const sig = (s.sender ? [s.sender] : []).concat(signatureDetails(s).map((d) => (d.label || "") + d.text));
+  if (sig.length) lines.push("", (s.signoff ? s.signoff + "\n" : "") + sig.join("\n"));
+  lines.push("", "10% off truck lettering, USDOT numbers & fleet decals (valid until " + s.endDate.long + "): https://www.123stickers.com/");
+  lines.push("", "If you would prefer not to receive further emails from us, simply reply with UNSUBSCRIBE.");
+  return lines.join("\n");
+}
+
+/* ---------- UI ---------- */
+function setStatus(msg, kind) {
+  const el = $("status");
+  el.textContent = msg;
+  el.className = "ed-status" + (kind ? " " + kind : "");
+}
+function setStale(v) {
+  stale = v;
+  $("stale").style.display = v ? "inline" : "none";
+}
+function render() {
+  $("flyer").innerHTML = buildEmail(getState());
+  setStale(false);
+}
+function storeSender() {
+  try {
+    Object.keys(SAVED_FIELDS).forEach((id) => localStorage.setItem(SAVED_FIELDS[id], $(id).value.trim()));
+  } catch (e) {}
+}
+
+async function copyRich(html, plain) {
+  try {
+    if (!window.ClipboardItem || !navigator.clipboard || !navigator.clipboard.write) throw new Error("no rich clipboard");
+    await navigator.clipboard.write([new ClipboardItem({
+      "text/html": new Blob([html], { type: "text/html" }),
+      "text/plain": new Blob([plain], { type: "text/plain" }),
+    })]);
+    return true;
+  } catch (e) {
+    const sel = window.getSelection();
+    const range = document.createRange();
+    range.selectNodeContents($("flyer"));
+    sel.removeAllRanges();
+    sel.addRange(range);
+    let ok = false;
+    try { ok = document.execCommand("copy"); } catch (err) { ok = false; }
+    sel.removeAllRanges();
+    return ok;
+  }
+}
+async function copyText(text) {
+  try { await navigator.clipboard.writeText(text); return true; }
+  catch (e) {
+    const ta = document.createElement("textarea");
+    ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    let ok = false; try { ok = document.execCommand("copy"); } catch (err) {}
+    ta.remove(); return ok;
+  }
+}
+
+function syncEndDate(isFinal) {
+  const raw = $("f-enddate").value;
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(raw)) {
+    if (!isFinal) return;
+    $("f-enddate").value = DEFAULT_END_DATE;
+  }
+  const next = formatEndDate($("f-enddate").value);
+  if (isFinal && $("f-enddate").value !== next.iso) $("f-enddate").value = next.iso;
+  const msgEl = $("f-message");
+  let txt = msgEl.value;
+  if (currentEndDate.long !== next.long) {
+    txt = txt.replace(new RegExp(escapeRegex(currentEndDate.long), "g"), next.long);
+  }
+  if (currentEndDate.short !== next.short) {
+    txt = txt.replace(new RegExp(escapeRegex(currentEndDate.short), "g"), next.short);
+  }
+  msgEl.value = txt;
+  currentEndDate = next;
+  $("hint-enddate").textContent = "Showing: Valid until " + next.long + " (defaults to 20 December 2026).";
+  setStale(true);
+  setStatus("");
+}
+
+function init() {
+  document.title = CFG.pageTitle;
+  $("ed-title").textContent = CFG.pageTitle;
+  $("ed-intro").textContent = CFG.intro;
+  $("f-subject").value = CFG.subjects[0];
+  $("f-greeting").value = CFG.greeting;
+  $("f-name").placeholder = CFG.namePlaceholder;
+  updateNameHint();
+  $("f-signoff").value = CFG.signoff;
+  $("f-enddate").value = DEFAULT_END_DATE;
+  currentEndDate = formatEndDate(DEFAULT_END_DATE);
+
+  CFG.subjects.forEach((subj) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "ed-pill";
+    btn.textContent = subj;
+    btn.addEventListener("click", () => {
+      $("f-subject").value = subj;
+      setStatus("Subject updated.", "ok");
+    });
+    $("subject-pills").appendChild(btn);
+  });
+
+  CFG.messages.forEach((m, i) => {
+    const o = document.createElement("option");
+    o.value = String(i);
+    o.textContent = m.label;
+    $("f-preset").appendChild(o);
+  });
+  $("f-message").value = applyTemplateDate(CFG.messages[0].text, currentEndDate);
+
+  try {
+    Object.keys(SAVED_FIELDS).forEach((id) => {
+      const v = localStorage.getItem(SAVED_FIELDS[id]);
+      if (v) $(id).value = v;
+    });
+  } catch (e) {}
+
+  $("f-preset").addEventListener("change", (e) => {
+    currentEndDate = formatEndDate($("f-enddate").value);
+    $("f-message").value = applyTemplateDate(CFG.messages[Number(e.target.value)].text, currentEndDate);
+    setStale(true);
+    setStatus("");
+  });
+  $("f-enddate").addEventListener("input", () => syncEndDate(false));
+  $("f-enddate").addEventListener("change", () => syncEndDate(true));
+
+  ["f-greeting", "f-name", "f-message", "f-signoff"].concat(Object.keys(SAVED_FIELDS)).forEach((id) =>
+    $(id).addEventListener("input", () => { setStale(true); setStatus(""); })
+  );
+  Object.keys(SAVED_FIELDS).forEach((id) => $(id).addEventListener("change", storeSender));
+  $("f-greeting").addEventListener("change", () => {
+    updateNameHint();
+    $("f-name").classList.remove("ed-invalid");
+    $("hint-name").classList.remove("warn");
+  });
+  $("f-name").addEventListener("input", () => {
+    $("f-name").classList.remove("ed-invalid");
+    $("hint-name").classList.remove("warn");
+  });
+
+  $("btn-generate").addEventListener("click", () => {
+    if (!checkName()) return;
+    render();
+    storeSender();
+    setStatus("Flyer updated.", "ok");
+  });
+
+  $("btn-copy").addEventListener("click", async () => {
+    if (!checkName()) return;
+    render();
+    storeSender();
+    const s = getState();
+    if (!paragraphs(s.message).length) { setStatus("The message is empty. Add a message first.", "warn"); return; }
+    const ok = await copyRich($("flyer").innerHTML, buildPlain(s));
+    if (!ok) { setStatus("Copy didn't work in this browser. Select the preview below and press Ctrl+C.", "warn"); return; }
+    const tips = [];
+    if (!s.name) tips.push("no recipient name");
+    if (!s.sender) tips.push("no sender name");
+    setStatus(tips.length ? "Copied, but note: " + tips.join(" and ") + "." : "Copied! Paste it into the Gmail message body.", tips.length ? "warn" : "ok");
+  });
+
+  $("btn-subject").addEventListener("click", async () => {
+    const ok = await copyText($("f-subject").value);
+    setStatus(ok ? "Subject copied." : "Couldn't copy the subject. Select it and press Ctrl+C.", ok ? "ok" : "warn");
+  });
+
+  render();
+
+  const probe = new Image();
+  probe.onerror = () => {
+    heroSrc = FALLBACK_HERO;
+    const n = $("hero-notice");
+    n.textContent = "This flyer's own hero image isn't online yet (" + CFG.heroUrl.split("/").pop() + "), so the generic Christmas image is shown and will be copied for now.";
+    n.style.display = "block";
+    const wasStale = stale; render(); setStale(wasStale);
+  };
+  probe.src = CFG.heroUrl;
+}
+init();
+</script>
+</body>
+</html>
