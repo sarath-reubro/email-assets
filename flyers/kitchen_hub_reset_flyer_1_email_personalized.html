@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Kitchen Hub &middot; The Kitchen Reset &middot; Flyer 1 (personalized)</title>
+<style>
+  :root {
+    --ed-bg: #EAF1F0; --ed-panel: #FFFFFF; --ed-text: #075653; --ed-muted: #547070;
+    --ed-line: #D3E3E1; --ed-focus: #087F7B; --ed-primary: #087F7B; --ed-ok: #16804A; --ed-warn: #A15C00;
+  }
+  * { box-sizing: border-box; }
+  body.ed-body { margin: 0; background: var(--ed-bg); color: var(--ed-text);
+    font-family: 'Segoe UI', system-ui, -apple-system, Arial, sans-serif; font-size: 14px; }
+  .ed-wrap { max-width: 760px; margin: 0 auto; padding: 24px 16px 8px; }
+  .ed-panel { background: var(--ed-panel); border: 1px solid var(--ed-line); border-radius: 12px; padding: 20px 22px 18px; }
+  .ed-kicker { margin: 0; font-size: 11px; font-weight: 700; letter-spacing: 1.4px; color: #087F7B; text-transform: uppercase; }
+  .ed-title { margin: 4px 0 2px; font-size: 21px; line-height: 1.25; color: #075653; }
+  .ed-intro { margin: 0 0 16px; color: var(--ed-muted); line-height: 1.5; }
+  .ed-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 14px; }
+  .ed-full { grid-column: 1 / -1; }
+  .ed-field label { display: block; font-size: 12px; font-weight: 600; color: var(--ed-muted); margin-bottom: 5px; }
+  .ed-field input, .ed-field select, .ed-field textarea {
+    width: 100%; font: inherit; color: #1F2733; background: #FFF; border: 1px solid var(--ed-line);
+    border-radius: 8px; padding: 9px 11px; }
+  .ed-field textarea { min-height: 170px; resize: vertical; line-height: 1.5; }
+  .ed-field input:focus, .ed-field select:focus, .ed-field textarea:focus { outline: 2px solid var(--ed-focus); outline-offset: -1px; border-color: var(--ed-focus); }
+  .ed-row { display: flex; gap: 8px; }
+  .ed-row > input { flex: 1; min-width: 0; }
+  .ed-greet { display: grid; grid-template-columns: 110px 1fr; gap: 8px; }
+  .ed-hint { margin: 5px 0 0; font-size: 12px; color: var(--ed-muted); }
+  .ed-field input.ed-invalid { border-color: var(--ed-warn); background: #FFF6E5; }
+  .ed-hint.warn { color: var(--ed-warn); font-weight: 600; }
+  .ed-pills { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 7px; }
+  .ed-pills-label { font-size: 11.5px; color: var(--ed-muted); }
+  .ed-pill { font: inherit; font-size: 11.5px; color: #075653; background: #EEF7F6; border: 1px solid var(--ed-line);
+    border-radius: 999px; padding: 3px 10px; cursor: pointer; text-align: left; }
+  .ed-pill:hover { background: #DFF0EE; border-color: #B3D3D0; }
+  .ed-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--ed-line); }
+  .ed-btn { font: inherit; font-weight: 600; border-radius: 8px; padding: 10px 16px; cursor: pointer; border: 1px solid var(--ed-line); background: #FFF; color: #1F2733; }
+  .ed-btn:hover { background: #F4F7F7; }
+  .ed-btn-primary { background: var(--ed-primary); border-color: var(--ed-primary); color: #FFF; }
+  .ed-btn-primary:hover { background: var(--ed-primary); filter: brightness(1.08); }
+  .ed-btn-dark { background: #075653; border-color: #075653; color: #FFF; }
+  .ed-btn-dark:hover { background: #0A6F6A; }
+  .ed-btn-small { padding: 8px 12px; font-size: 13px; white-space: nowrap; }
+  .ed-status { font-size: 13px; color: var(--ed-muted); min-height: 18px; }
+  .ed-status.ok { color: var(--ed-ok); } .ed-status.warn { color: var(--ed-warn); }
+  .ed-howto { margin: 12px 0 0; font-size: 12.5px; color: var(--ed-muted); line-height: 1.5; }
+  .ed-howto kbd { font-family: inherit; font-size: 11.5px; border: 1px solid var(--ed-line); border-bottom-width: 2px; border-radius: 4px; padding: 0 5px; background: #FFF; }
+  .ed-preview-head { max-width: 760px; margin: 0 auto; padding: 18px 16px 8px; display: flex; justify-content: space-between; align-items: baseline; }
+  .ed-preview-head h2 { margin: 0; font-size: 13px; letter-spacing: 1.2px; text-transform: uppercase; color: var(--ed-muted); }
+  .ed-stale { font-size: 12.5px; color: var(--ed-warn); display: none; }
+  .ed-flyer { max-width: 680px; margin: 0 auto 40px; padding: 0 16px; }
+  @media (max-width: 560px) { .ed-grid { grid-template-columns: 1fr; } .ed-panel { padding: 16px; } }
+</style>
+</head>
+<body class="ed-body">
+
+<div class="ed-wrap">
+  <div class="ed-panel">
+    <p class="ed-kicker" id="ed-kicker"></p>
+    <h1 class="ed-title" id="ed-title"></h1>
+    <p class="ed-intro" id="ed-intro"></p>
+
+    <div class="ed-grid">
+      <div class="ed-field ed-full">
+        <label for="f-subject">Email subject</label>
+        <div class="ed-row">
+          <input id="f-subject" type="text" />
+          <button class="ed-btn ed-btn-small" id="btn-subject" type="button">Copy subject</button>
+        </div>
+        <div class="ed-pills" id="subject-pills"><span class="ed-pills-label">Suggested:</span></div>
+      </div>
+
+      <div class="ed-field">
+        <label for="f-name">Recipient name</label>
+        <div class="ed-greet">
+          <select id="f-greeting" aria-label="Greeting"><option>Hi</option><option>Hello</option><option>Dear</option></select>
+          <input id="f-name" type="text" />
+        </div>
+        <p class="ed-hint" id="hint-name"></p>
+      </div>
+
+      <div class="ed-field">
+        <label for="f-preset">Starting message</label>
+        <select id="f-preset"></select>
+        <p class="ed-hint">Choosing one replaces the text in the message box.</p>
+      </div>
+
+      <div class="ed-field ed-full">
+        <label for="f-message">Message (edit freely; leave a blank line between paragraphs)</label>
+        <textarea id="f-message"></textarea>
+      </div>
+
+      <div class="ed-field">
+        <label for="f-signoff">Sign-off</label>
+        <input id="f-signoff" type="text" list="signoff-list" />
+        <datalist id="signoff-list">
+          <option value="Best regards,"></option><option value="Warm regards,"></option><option value="Regards,"></option>
+          <option value="With warm wishes,"></option><option value="Happy New Year,"></option><option value="Merry Christmas,"></option>
+        </datalist>
+      </div>
+
+      <div class="ed-field">
+        <label for="f-sender">Your name</label>
+        <input id="f-sender" type="text" placeholder="e.g. Philip Abraham" />
+        <p class="ed-hint">Remembered on this computer for next time.</p>
+      </div>
+
+      <div class="ed-field ed-full">
+        <label for="f-title">Your title / company (optional)</label>
+        <input id="f-title" type="text" placeholder="e.g. CEO, Reubro International" />
+      </div>
+
+      <div class="ed-field">
+        <label for="f-web1">Website (optional)</label>
+        <input id="f-web1" type="text" placeholder="e.g. www.reubro.com" />
+      </div>
+      <div class="ed-field">
+        <label for="f-phone">Mobile / WhatsApp (optional)</label>
+        <input id="f-phone" type="text" placeholder="e.g. +91 98765 43210" />
+      </div>
+      <div class="ed-field ed-full">
+        <label for="f-email">Email (optional)</label>
+        <input id="f-email" type="email" placeholder="e.g. philip@reubro.com" />
+      </div>
+      <p class="ed-hint ed-full" style="margin-top:-6px;">Each filled-in detail appears on its own line under your name; blank ones are left out. <strong>SendGrid merge tags:</strong> you can type <code>{{first_name}}</code> in the recipient name box and copy the HTML for SendGrid; SendGrid fills it in for each contact.</p>
+    </div>
+
+    <div class="ed-actions">
+      <button class="ed-btn ed-btn-primary" id="btn-generate" type="button">Generate flyer</button>
+      <button class="ed-btn ed-btn-dark" id="btn-copy" type="button">Copy flyer for Gmail</button>
+      <button class="ed-btn ed-btn-dark" id="btn-html" type="button">Copy HTML for SendGrid</button>
+      <button class="ed-btn" id="btn-download" type="button">Download .html</button>
+      <span class="ed-status" id="status" role="status" aria-live="polite"></span>
+    </div>
+    <p class="ed-howto"><strong>Gmail:</strong> click Compose, paste the subject, click in the message body and press <kbd>Ctrl</kbd>+<kbd>V</kbd> (<kbd>&#8984;</kbd>+<kbd>V</kbd> on a Mac). The footer then says &ldquo;reply UNSUBSCRIBE&rdquo;.<br />
+    <strong>SendGrid:</strong> click &ldquo;Copy HTML for SendGrid&rdquo; (or Download), then paste into the Code Editor of a Single Send or Dynamic Template. The footer then uses SendGrid&rsquo;s <code>{{{unsubscribe}}}</code> link. Send a test to yourself first.</p>
+  </div>
+</div>
+
+<div class="ed-preview-head">
+  <h2>Flyer preview</h2>
+  <span class="ed-stale" id="stale">You have unsaved edits. Click Generate to update the preview.</span>
+</div>
+<div class="ed-flyer" id="flyer"></div>
+
+<script>
+const CFG = {"pageTitle": "Kitchen Hub · The Kitchen Reset · Flyer 1 (personalized)", "kicker": "Kitchen Hub · The Kitchen Reset · Flyer 1 of 3", "intro": "Flyer 1 of 3: Declutter your kitchen cabinets. Features: storage locations, categories, multi-batch tracking, offline. Add a personal note, click Generate, then copy for Gmail or copy the HTML for SendGrid.", "subjects": ["What’s hiding at the back of your kitchen cabinet?", "Declutter your kitchen cabinets, starting tonight", "Your pantry called. It wants a clear-out."], "greeting": "Hi", "namePlaceholder": "e.g. Anita, or leave blank", "signoff": "Warm regards,", "messages": [{"label": "Warm intro (default)", "text": "With the festive season here, there’s a good chance your kitchen cabinets are about to be busier than ever. So now is the perfect moment to find out what’s really hiding in them.\n\nKitchen Hub is a free app that helps you digitise your kitchen and pantry, so you always know what you have, where it is and what’s about to expire. Ring out the old and bring in the new, starting with your cabinets."}, {"label": "Short and friendly", "text": "Quick question: do you know what’s at the very back of your kitchen cabinet? Most of us don’t.\n\nKitchen Hub is a free app that keeps a tidy record of your fridge, freezer and pantry. Have a look below, and see how a decluttered kitchen can start tonight."}, {"label": "Hosting-season angle", "text": "Guests, festive cooking, lots of extra shopping: it’s the time of year when kitchens get most crowded, and when it’s easiest to buy something you already have.\n\nKitchen Hub gives your kitchen a memory, so you can declutter now and shop smart all season."}, {"label": "Family angle", "text": "Whoever runs the kitchen at home knows the feeling: the cabinet that nobody wants to open. Kitchen Hub is a free app that turns that cabinet into a simple list on your phone, so the whole family can stop asking “do we have it?”\n\nI thought it might be useful for your home, so I’m sharing it with you."}], "docTitle": "Declutter Your Kitchen Cabinets | Kitchen Hub", "preheader": "Ring out the old and bring in the new: digitise your kitchen and pantry with Kitchen Hub. Free on Android &amp; iPhone.", "storageKey": "kh_reset"};
+const PARTS = {"HEADER": "<tr><td bgcolor=\"#FFFFFF\" class=\"kh-px\" style=\"background-color:#FFFFFF; padding:14px 28px; border-bottom:4px solid #087F7B;\"><table role=\"presentation\" border=\"0\" cellpadding=\"0\" cellspacing=\"0\" width=\"100%\"><tr><td valign=\"middle\" width=\"56\" style=\"width:56px;\"><a href=\"https://kitchenhubapp.com/?utm_source=sendgrid&amp;utm_medium=email&amp;utm_campaign=kitchen_reset_2026&amp;utm_content=logo\" target=\"_blank\" style=\"text-decoration:none;\"><img src=\"https://raw.githubusercontent.com/sarath-reubro/email-assets/main/kitchen_hub_logo.png\" alt=\"Kitchen Hub\" width=\"52\" height=\"52\" style=\"display:block; border:0; width:52px; height:52px;\" /><\/a><\/td><td valign=\"middle\" style=\"padding-left:10px;\"><p style=\"margin:0; font-family:'Segoe UI', Helvetica, Arial, sans-serif; font-size:17px; font-weight:800; line-height:21px; letter-spacing:1.2px; color:#087F7B; white-space:nowrap;\">KITCHEN HUB<\/p><p style=\"margin:0; font-family:'Segoe UI', Helvetica, Arial, sans-serif; font-size:12px; font-weight:600; line-height:16px; color:#547070; white-space:nowrap;\">Smart Pantry<\/p><\/td><td valign=\"middle\" align=\"right\"><table role=\"presentation\" border=\"0\" cellpadding=\"0\" cellspacing=\"0\" align=\"right\"><tr><td bgcolor=\"#075653\" style=\"background-color:#075653; border-radius:10px; padding:8px 12px;\"><a href=\"https://www.reubro.com/\" target=\"_blank\" style=\"text-decoration:none;\"><img src=\"https://raw.githubusercontent.com/sarath-reubro/email-assets/main/reubro_logo_color.png\" alt=\"Reubro International\" width=\"92\" height=\"37\" style=\"display:block; border:0; width:92px; height:37px;\" /><\/a><\/td><\/tr><\/table><\/td><\/tr><\/table><\/td><\/tr>", "ROWS": "<tr><td class=\"kh-px\" align=\"center\" bgcolor=\"#087F7B\" style=\"background-color:#087F7B; padding:40px 28px 40px 28px;\"><p style=\"margin:0; font-family:'Segoe UI', Helvetica, Arial, sans-serif; font-size:12px; font-weight:800; line-height:16px; letter-spacing:2.2px; text-transform:uppercase; color:#FFD76A; text-align:center;\">The Kitchen Reset<\/p><h1 class=\"kh-h1\" style=\"margin:14px 0 0 0; font-family:'Segoe UI', Helvetica, Arial, sans-serif; font-size:46px; font-weight:800; line-height:50px; letter-spacing:-1.5px; color:#FFFFFF;\">Declutter Your<br />Kitchen Cabinets.<\/h1><p style=\"margin:0; font-family:'Segoe UI', Helvetica, Arial, sans-serif; margin:16px auto 0 auto; max-width:470px; font-size:18px; line-height:28px; color:#E8FFFC;\">Ring out the old and bring in the new, starting with the cabinet you&#8217;ve been avoiding.<\/p><table role=\"presentation\" border=\"0\" cellpadding=\"0\" cellspacing=\"0\" width=\"100%\" style=\"margin-top:28px;\"><tr><td width=\"50%\" valign=\"top\" style=\"width:50%; padding:0 6px 0 0;\"><table role=\"presentation\" border=\"0\" cellpadding=\"0\" cellspacing=\"0\" align=\"center\" style=\"margin-bottom:10px;\"><tr><td bgcolor=\"#C62F2F\" style=\"background-color:#C62F2F; border-radius:16px; padding:5px 14px; font-family:'Segoe UI', Helvetica, Arial, sans-serif; font-size:11px; font-weight:800; line-height:14px; letter-spacing:1.6px; color:#FFFFFF;\">BEFORE<\/td><\/tr><\/table><img src=\"https://raw.githubusercontent.com/sarath-reubro/email-assets/main/kh_ny_f1_before.jpg\" alt=\"A crowded, messy kitchen cabinet with toppled jars, spilled spices and torn bags\" width=\"264\" style=\"display:block; border:0; width:100%; max-width:264px; height:auto; margin:0 auto; border-radius:16px;\" /><\/td><td width=\"50%\" valign=\"top\" style=\"width:50%; padding:0 0 0 6px;\"><table role=\"presentation\" border=\"0\" cellpadding=\"0\" cellspacing=\"0\" align=\"center\" style=\"margin-bottom:10px;\"><tr><td bgcolor=\"#FFC83D\" style=\"background-color:#FFC83D; border-radius:16px; padding:5px 14px; font-family:'Segoe UI', Helvetica, Arial, sans-serif; font-size:11px; font-weight:800; line-height:14px; letter-spacing:1.6px; color:#043F3C;\">AFTER<\/td><\/tr><\/table><img src=\"https://raw.githubusercontent.com/sarath-reubro/email-assets/main/kh_ny_f1_after.jpg\" alt=\"The same cabinet tidy and organised, with matching jars of lentils, grains and spices in neat rows\" width=\"264\" style=\"display:block; border:0; width:100%; max-width:264px; height:auto; margin:0 auto; border-radius:16px;\" /><\/td><\/tr><\/table><div style=\"height:30px; line-height:30px; font-size:0;\">&#160;<\/div><table role=\"presentation\" border=\"0\" cellpadding=\"0\" cellspacing=\"0\" align=\"center\"><tr><td align=\"center\" bgcolor=\"#FFC83D\" style=\"background-color:#FFC83D; border-radius:32px; padding:0;\"><a class=\"kh-cta\" href=\"https://kitchenhubapp.com/?utm_source=sendgrid&amp;utm_medium=email&amp;utm_campaign=kitchen_reset_2026&amp;utm_content=f1_hero\" target=\"_blank\" style=\"display:block; padding:17px 38px; font-family:'Segoe UI', Helvetica, Arial, sans-serif; font-size:17px; font-weight:800; line-height:20px; color:#043F3C; text-decoration:none; border-radius:32px;\">Start My Kitchen Reset &#8212; Free &#8594;<\/a><\/td><\/tr><\/table><p style=\"margin:0; font-family:'Segoe UI', Helvetica, Arial, sans-serif; margin:12px 0 0 0; font-size:12.5px; line-height:18px; color:#BFEAE5;\">Free on Android &amp; iPhone<\/p><\/td><\/tr><tr><td class=\"kh-px\" align=\"left\" bgcolor=\"#FFFFFF\" style=\"background-color:#FFFFFF; padding:40px 22px 34px 22px;\"><div style=\"padding:0 6px;\"><p style=\"margin:0; font-family:'Segoe UI', Helvetica, Arial, sans-serif; font-size:12px; font-weight:800; line-height:16px; letter-spacing:2.2px; text-transform:uppercase; color:#087F7B; text-align:left;\">Be honest<\/p><h2 class=\"kh-h2\" style=\"margin:8px 0 0 0; font-family:'Segoe UI', Helvetica, Arial, sans-serif; font-size:28px; font-weight:800; line-height:33px; letter-spacing:-0.5px; color:#075653; text-align:left;\">How many of these are hiding in your kitchen?<\/h2><p style=\"margin:0; font-family:'Segoe UI', Helvetica, Arial, sans-serif; margin:10px 0 0 0; font-size:15px; line-height:23px; color:#547070; text-align:left;\">Every kitchen has a few. Tick as many as you dare.<\/p><\/div><div style=\"height:12px; line-height:12px; font-size:0;\">&#160;<\/div><table role=\"presentation\" border=\"0\" cellpadding=\"0\" cellspacing=\"0\" width=\"100%\"><tr><td class=\"kh-stack\" width=\"50%\" valign=\"top\" style=\"width:50%; padding:6px;\"><table role=\"presentation\" border=\"0\" cellpadding=\"0\" cellspacing=\"0\" width=\"100%\"><tr><td bgcolor=\"#FFFFFF\" style=\"background-color:#FFFFFF; border:1px solid #DDEBEA; border-radius:14px; padding:14px 16px;\"><table role=\"presentation\" border=\"0\" cellpadding=\"0\" cellspacing=\"0\" width=\"100%\"><tr><td width=\"30\" valign=\"top\" style=\"width:30px; font-family:'Segoe UI', Helvetica, Arial, sans-serif; font-size:20px; line-height:24px; color:#087F7B;\">&#9744;<\/td><td valign=\"top\" style=\"font-family:'Segoe UI', Helvetica, Arial, sans-serif; font-size:14px; line-height:21px; color:#123B3B; padding-left:6px;\">Three half-used packets of the <strong>same<\/strong> masala<\/td><\/tr><\/table><\/td><\/tr><\/table><\/td><td class=\"kh-stack\" width=\"50%\" valign=\"top\" style=\"width:50%; padding:6px;\"><table role=\"presentation\" border=\"0\" cellpadding=\"0\" cellspacing=\"0\" width=\"100%\"><tr><td bgcolor=\"#FFFFFF\" style=\"background-color:#FFFFFF; border:1px solid #DDEBEA; border-radius:14px; padding:14px 16px;\"><table role=\"presentation\" border=\"0\" cellpadding=\"0\" cellspacing=\"0\" width=\"100%\"><tr><td width=\"30\" valign=\"top\" style=\"width:30px; font-family:'Segoe UI', Helvetica, Arial, sans-serif; font-size:20px; line-height:24px; color:#087F7B;\">&#9744;<\/td><td valign=\"top\" style=\"font-family:'Segoe UI', Helvetica, Arial, sans-serif; font-size:14px; line-height:21px; color:#123B3B; padding-left:6px;\">A sauce bottle with a date you&#8217;d rather not read<\/td><\/tr><\/table><\/td><\/tr><\/table><\/td><\/tr><tr><td class=\"kh-stack\" width=\"50%\" valign=\"top\" style=\"width:50%; padding:6px;\"><table role=\"presentation\" border=\"0\" cellpadding=\"0\" cellspacing=\"0\" width=\"100%\"><tr><td bgcolor=\"#FFFFFF\" style=\"background-color:#FFFFFF; border:1px solid #DDEBEA; border-radius:14px; padding:14px 16px;\"><table role=\"presentation\" border=\"0\" cellpadding=\"0\" cellspacing=\"0\" width=\"100%\"><tr><td width=\"30\" valign=\"top\" style=\"width:30px; font-family:'Segoe UI', Helvetica, Arial, sans-serif; font-size:20px; line-height:24px; color:#087F7B;\">&#9744;<\/td><td valign=\"top\" style=\"font-family:'Segoe UI', Helvetica, Arial, sans-serif; font-size:14px; line-height:21px; color:#123B3B; padding-left:6px;\">Rice, dal and flour you forgot you&#8217;d already bought<\/td><\/tr><\/table><\/td><\/tr><\/table><\/td><td class=\"kh-stack\" width=\"50%\" valign=\"top\" style=\"width:50%; padding:6px;\"><table role=\"presentation\" border=\"0\" cellpadding=\"0\" cellspacing=\"0\" width=\"100%\"><tr><td bgcolor=\"#FFFFFF\" style=\"background-color:#FFFFFF; border:1px solid #DDEBEA; border-radius:14px; padding:14px 16px;\"><table role=\"presentation\" border=\"0\" cellpadding=\"0\" cellspacing=\"0\" width=\"100%\"><tr><td width=\"30\" valign=\"top\" style=\"width:30px; font-family:'Segoe UI', Helvetica, Arial, sans-serif; font-size:20px; line-height:24px; color:#087F7B;\">&#9744;<\/td><td valign=\"top\" style=\"font-family:'Segoe UI', Helvetica, Arial, sans-serif; font-size:14px; line-height:21px; color:#123B3B; padding-left:6px;\">An &#8220;emergency&#8221; snack that is long past its emergency<\/td><\/tr><\/table><\/td><\/tr><\/table><\/td><\/tr><tr><td class=\"kh-stack\" width=\"50%\" valign=\"top\" style=\"width:50%; padding:6px;\"><table role=\"presentation\" border=\"0\" cellpadding=\"0\" cellspacing=\"0\" width=\"100%\"><tr><td bgcolor=\"#FFFFFF\" style=\"background-color:#FFFFFF; border:1px solid #DDEBEA; border-radius:14px; padding:14px 16px;\"><table role=\"presentation\" border=\"0\" cellpadding=\"0\" cellspacing=\"0\" width=\"100%\"><tr><td width=\"30\" valign=\"top\" style=\"width:30px; font-family:'Segoe UI', Helvetica, Arial, sans-serif; font-size:20px; line-height:24px; color:#087F7B;\">&#9744;<\/td><td valign=\"top\" style=\"font-family:'Segoe UI', Helvetica, Arial, sans-serif; font-size:14px; line-height:21px; color:#123B3B; padding-left:6px;\">Something at the very back that nobody dares touch<\/td><\/tr><\/table><\/td><\/tr><\/table><\/td><td class=\"kh-stack\" width=\"50%\" valign=\"top\" style=\"width:50%; padding:6px;\"><table role=\"presentation\" border=\"0\" cellpadding=\"0\" cellspacing=\"0\" width=\"100%\"><tr><td bgcolor=\"#FFFFFF\" style=\"background-color:#FFFFFF; border:1px solid #DDEBEA; border-radius:14px; padding:14px 16px;\"><table role=\"presentation\" border=\"0\" cellpadding=\"0\" cellspacing=\"0\" width=\"100%\"><tr><td width=\"30\" valign=\"top\" style=\"width:30px; font-family:'Segoe UI', Helvetica, Arial, sans-serif; font-size:20px; line-height:24px; color:#087F7B;\">&#9744;<\/td><td valign=\"top\" style=\"font-family:'Segoe UI', Helvetica, Arial, sans-serif; font-size:14px; line-height:21px; color:#123B3B; padding-left:6px;\">A shopping trip that missed the <strong>one<\/strong> thing you needed<\/td><\/tr><\/table><\/td><\/tr><\/table><\/td><\/tr><\/table><p style=\"margin:0; font-family:'Segoe UI', Helvetica, Arial, sans-serif; margin:16px 6px 0 6px; font-size:15px; font-weight:700; line-height:23px; color:#075653;\">Good news: Kitchen Hub finds them for you, and keeps them from coming back.<\/p><\/td><\/tr><tr><td class=\"kh-px\" align=\"left\" bgcolor=\"#075653\" style=\"background-color:#075653; padding:40px 28px 0 28px;\"><table role=\"presentation\" border=\"0\" cellpadding=\"0\" cellspacing=\"0\" width=\"100%\"><tr><td class=\"kh-stack\" valign=\"top\" width=\"58%\" style=\"width:58%; padding-bottom:36px;\"><p style=\"margin:0; font-family:'Segoe UI', Helvetica, Arial, sans-serif; font-size:12px; font-weight:800; line-height:16px; letter-spacing:2.2px; text-transform:uppercase; color:#FFD76A; text-align:left;\">Digitise your kitchen &amp; pantry<\/p><h2 class=\"kh-h2\" style=\"margin:8px 0 0 0; font-family:'Segoe UI', Helvetica, Arial, sans-serif; font-size:28px; font-weight:800; line-height:33px; letter-spacing:-0.5px; color:#FFFFFF;\">Every shelf. One screen.<\/h2><p style=\"margin:0; font-family:'Segoe UI', Helvetica, Arial, sans-serif; margin:12px 0 0 0; font-size:15px; line-height:24px; color:#D5F2EF;\">Add what you have once, with its storage place, quantity and expiry date. From then on, your whole kitchen is in your pocket, even at the supermarket.<\/p><table role=\"presentation\" border=\"0\" cellpadding=\"0\" cellspacing=\"0\" style=\"margin-top:18px;\"><tr><td valign=\"top\" width=\"24\" style=\"width:24px; font-family:'Segoe UI', Helvetica, Arial, sans-serif; font-size:15px; line-height:24px; color:#FFD76A;\">&#10003;<\/td><td style=\"font-family:'Segoe UI', Helvetica, Arial, sans-serif; font-size:14px; line-height:24px; color:#FFFFFF; padding-bottom:4px;\">Fridge, freezer, pantry, spice shelf<\/td><\/tr><tr><td valign=\"top\" width=\"24\" style=\"width:24px; font-family:'Segoe UI', Helvetica, Arial, sans-serif; font-size:15px; line-height:24px; color:#FFD76A;\">&#10003;<\/td><td style=\"font-family:'Segoe UI', Helvetica, Arial, sans-serif; font-size:14px; line-height:24px; color:#FFFFFF; padding-bottom:4px;\">Filter by place in one tap<\/td><\/tr><tr><td valign=\"top\" width=\"24\" style=\"width:24px; font-family:'Segoe UI', Helvetica, Arial, sans-serif; font-size:15px; line-height:24px; color:#FFD76A;\">&#10003;<\/td><td style=\"font-family:'Segoe UI', Helvetica, Arial, sans-serif; font-size:14px; line-height:24px; color:#FFFFFF; padding-bottom:4px;\">Works offline, even in a signal-less cupboard<\/td><\/tr><\/table><\/td><td class=\"kh-stack kh-center\" valign=\"bottom\" align=\"right\" width=\"42%\" style=\"width:42%; font-size:0; line-height:0;\"><img class=\"kh-phone\" src=\"https://raw.githubusercontent.com/sarath-reubro/email-assets/main/kitchenhub_screnshot2.png\" alt=\"Kitchen Hub inventory screen with filter chips for Freezer, Fridge and Pantry and batch tracking\" width=\"238\" style=\"display:block; border:0; width:100%; max-width:238px; height:auto; margin:0 0 0 auto;\" /><\/td><\/tr><\/table><\/td><\/tr><tr><td class=\"kh-px\" align=\"left\" bgcolor=\"#DFF4F1\" style=\"background-color:#DFF4F1; padding:40px 28px 38px 28px;\"><p style=\"margin:0; font-family:'Segoe UI', Helvetica, Arial, sans-serif; font-size:12px; font-weight:800; line-height:16px; letter-spacing:2.2px; text-transform:uppercase; color:#087F7B; text-align:center;\">The method<\/p><h2 class=\"kh-h2\" style=\"margin:8px 0 0 0; font-family:'Segoe UI', Helvetica, Arial, sans-serif; font-size:28px; font-weight:800; line-height:33px; letter-spacing:-0.5px; color:#075653; text-align:center;\">Three moves to a decluttered kitchen<\/h2><p style=\"margin:0; font-family:'Segoe UI', Helvetica, Arial, sans-serif; margin:10px 0 0 0; font-size:15px; line-height:23px; color:#547070; text-align:center;\">No spreadsheets, no labels, no weekend lost.<\/p><div style=\"height:24px; line-height:24px; font-size:0;\">&#160;<\/div><table role=\"presentation\" border=\"0\" cellpadding=\"0\" cellspacing=\"0\" width=\"100%\"><tr><td class=\"kh-stack kh-step\" width=\"33%\" valign=\"top\" style=\"width:33%; padding:0 8px;\"><table role=\"presentation\" border=\"0\" cellpadding=\"0\" cellspacing=\"0\"><tr><td align=\"center\" valign=\"middle\" width=\"40\" height=\"40\" bgcolor=\"#087F7B\" style=\"width:40px; height:40px; background-color:#087F7B; border-radius:20px; font-family:'Segoe UI', Helvetica, Arial, sans-serif; font-size:17px; font-weight:800; line-height:40px; color:#FFFFFF;\">1<\/td><\/tr><\/table><p style=\"margin:0; font-family:'Segoe UI', Helvetica, Arial, sans-serif; margin:12px 0 0 0; font-size:17px; font-weight:800; line-height:22px; color:#075653;\">Give everything a home<\/p><p style=\"margin:0; font-family:'Segoe UI', Helvetica, Arial, sans-serif; margin:6px 0 0 0; font-size:13.5px; line-height:21px; color:#547070;\">Fridge, freezer, pantry, spice shelf, or add your own, like &#8220;Garage Freezer&#8221;.<\/p><\/td><td class=\"kh-stack kh-step\" width=\"33%\" valign=\"top\" style=\"width:33%; padding:0 8px;\"><table role=\"presentation\" border=\"0\" cellpadding=\"0\" cellspacing=\"0\"><tr><td align=\"center\" valign=\"middle\" width=\"40\" height=\"40\" bgcolor=\"#087F7B\" style=\"width:40px; height:40px; background-color:#087F7B; border-radius:20px; font-family:'Segoe UI', Helvetica, Arial, sans-serif; font-size:17px; font-weight:800; line-height:40px; color:#FFFFFF;\">2<\/td><\/tr><\/table><p style=\"margin:0; font-family:'Segoe UI', Helvetica, Arial, sans-serif; margin:12px 0 0 0; font-size:17px; font-weight:800; line-height:22px; color:#075653;\">Log it once<\/p><p style=\"margin:0; font-family:'Segoe UI', Helvetica, Arial, sans-serif; margin:6px 0 0 0; font-size:13.5px; line-height:21px; color:#547070;\">Name, quantity, unit and expiry date. Bought a second pack? Add it as another batch.<\/p><\/td><td class=\"kh-stack kh-step\" width=\"33%\" valign=\"top\" style=\"width:33%; padding:0 8px;\"><table role=\"presentation\" border=\"0\" cellpadding=\"0\" cellspacing=\"0\"><tr><td align=\"center\" valign=\"middle\" width=\"40\" height=\"40\" bgcolor=\"#087F7B\" style=\"width:40px; height:40px; background-color:#087F7B; border-radius:20px; font-family:'Segoe UI', Helvetica, Arial, sans-serif; font-size:17px; font-weight:800; line-height:40px; color:#FFFFFF;\">3<\/td><\/tr><\/table><p style=\"margin:0; font-family:'Segoe UI', Helvetica, Arial, sans-serif; margin:12px 0 0 0; font-size:17px; font-weight:800; line-height:22px; color:#075653;\">See it all at a glance<\/p><p style=\"margin:0; font-family:'Segoe UI', Helvetica, Arial, sans-serif; margin:6px 0 0 0; font-size:13.5px; line-height:21px; color:#547070;\">Open the app and know what you have, where it is and what&#8217;s about to expire.<\/p><\/td><\/tr><\/table><\/td><\/tr><tr><td class=\"\" align=\"left\" bgcolor=\"#087F7B\" style=\"background-color:#087F7B; padding:0 0 0 0;\"><table role=\"presentation\" border=\"0\" cellpadding=\"0\" cellspacing=\"0\" width=\"100%\"><tr><td class=\"kh-px\" style=\"padding:38px 28px 22px 28px;\"><p style=\"margin:0; font-family:'Segoe UI', Helvetica, Arial, sans-serif; font-size:12px; font-weight:800; line-height:16px; letter-spacing:2.2px; text-transform:uppercase; color:#FFD76A; text-align:left;\">Built for real kitchens<\/p><h2 class=\"kh-h2\" style=\"margin:8px 0 0 0; font-family:'Segoe UI', Helvetica, Arial, sans-serif; font-size:28px; font-weight:800; line-height:33px; letter-spacing:-0.5px; color:#FFFFFF; text-align:left;\">Four small things that make a big difference<\/h2><\/td><\/tr><tr><td class=\"kh-px\" style=\"padding:0 16px 34px 16px;\"><table role=\"presentation\" border=\"0\" cellpadding=\"0\" cellspacing=\"0\" width=\"100%\"><tr><td class=\"kh-stack\" width=\"50%\" valign=\"top\" bgcolor=\"#FFFFFF\" style=\"width:50%; background-color:#FFFFFF; padding:24px 22px;\"><p style=\"margin:0; font-family:'Segoe UI Emoji', 'Apple Color Emoji', 'Noto Color Emoji', sans-serif; font-size:26px; line-height:30px;\">&#128205;<\/p><p style=\"margin:0; font-family:'Segoe UI', Helvetica, Arial, sans-serif; margin:8px 0 0 0; font-size:17px; font-weight:800; line-height:22px; color:#087F7B;\">Every shelf, mapped<\/p><p style=\"margin:0; font-family:'Segoe UI', Helvetica, Arial, sans-serif; margin:6px 0 0 0; font-size:13.5px; line-height:21px; color:#547070;\">Use the default places or create your own. Delete one and its items safely move to &#8220;Other&#8221;.<\/p><\/td><td class=\"kh-stack\" width=\"50%\" valign=\"top\" bgcolor=\"#DFF4F1\" style=\"width:50%; background-color:#DFF4F1; padding:24px 22px;\"><p style=\"margin:0; font-family:'Segoe UI Emoji', 'Apple Color Emoji', 'Noto Color Emoji', sans-serif; font-size:26px; line-height:30px;\">&#129371;<\/p><p style=\"margin:0; font-family:'Segoe UI', Helvetica, Arial, sans-serif; margin:8px 0 0 0; font-size:17px; font-weight:800; line-height:22px; color:#087F7B;\">Same item, many dates<\/p><p style=\"margin:0; font-family:'Segoe UI', Helvetica, Arial, sans-serif; margin:6px 0 0 0; font-size:13.5px; line-height:21px; color:#547070;\">Two cartons of milk with different expiry dates? One entry, each batch with its own date.<\/p><\/td><\/tr><tr><td class=\"kh-stack\" width=\"50%\" valign=\"top\" bgcolor=\"#DFF4F1\" style=\"width:50%; background-color:#DFF4F1; padding:24px 22px;\"><p style=\"margin:0; font-family:'Segoe UI Emoji', 'Apple Color Emoji', 'Noto Color Emoji', sans-serif; font-size:26px; line-height:30px;\">&#127991;&#65039;<\/p><p style=\"margin:0; font-family:'Segoe UI', Helvetica, Arial, sans-serif; margin:8px 0 0 0; font-size:17px; font-weight:800; line-height:22px; color:#087F7B;\">Your categories, your way<\/p><p style=\"margin:0; font-family:'Segoe UI', Helvetica, Arial, sans-serif; margin:6px 0 0 0; font-size:13.5px; line-height:21px; color:#547070;\">Dairy, Bakery, Pet Food: add and rename categories with your own icons.<\/p><\/td><td class=\"kh-stack\" width=\"50%\" valign=\"top\" bgcolor=\"#FFFFFF\" style=\"width:50%; background-color:#FFFFFF; padding:24px 22px;\"><p style=\"margin:0; font-family:'Segoe UI Emoji', 'Apple Color Emoji', 'Noto Color Emoji', sans-serif; font-size:26px; line-height:30px;\">&#128246;<\/p><p style=\"margin:0; font-family:'Segoe UI', Helvetica, Arial, sans-serif; margin:8px 0 0 0; font-size:17px; font-weight:800; line-height:22px; color:#087F7B;\">Works offline<\/p><p style=\"margin:0; font-family:'Segoe UI', Helvetica, Arial, sans-serif; margin:6px 0 0 0; font-size:13.5px; line-height:21px; color:#547070;\">Your list lives on your phone first and syncs when you&#8217;re back online.<\/p><\/td><\/tr><\/table><\/td><\/tr><\/table><\/td><\/tr><tr><td class=\"\" align=\"left\" bgcolor=\"#DFF4F1\" style=\"background-color:#DFF4F1; padding:38px 20px 38px 20px;\"><table role=\"presentation\" border=\"0\" cellpadding=\"0\" cellspacing=\"0\" width=\"100%\"><tr><td bgcolor=\"#FFFFFF\" style=\"background-color:#FFFFFF; border:1px solid #CFE3E1; border-top:5px solid #087F7B; border-radius:18px; padding:26px 14px 16px 14px;\"><p style=\"margin:0; font-family:'Segoe UI', Helvetica, Arial, sans-serif; font-size:12px; font-weight:800; line-height:16px; letter-spacing:2.2px; text-transform:uppercase; color:#087F7B; text-align:center;\">Core key features<\/p><h2 class=\"kh-h2\" style=\"margin:8px 0 0 0; font-family:'Segoe UI', Helvetica, Arial, sans-serif; font-size:28px; font-weight:800; line-height:33px; letter-spacing:-0.5px; color:#075653; text-align:center;\">Everything Kitchen Hub does for you<\/h2><div style=\"height:12px; line-height:12px; font-size:0;\">&#160;<\/div><table role=\"presentation\" border=\"0\" cellpadding=\"0\" cellspacing=\"0\" width=\"100%\"><tr><td class=\"kh-stack\" width=\"50%\" valign=\"top\" style=\"width:50%; padding:10px 8px;\"><table role=\"presentation\" border=\"0\" cellpadding=\"0\" cellspacing=\"0\" width=\"100%\"><tr><td width=\"40\" valign=\"top\" style=\"width:40px; font-family:'Segoe UI Emoji', 'Apple Color Emoji', 'Noto Color Emoji', sans-serif; font-size:24px; line-height:28px;\">&#128230;<\/td><td valign=\"top\"><p style=\"margin:0; font-family:'Segoe UI', Helvetica, Arial, sans-serif; font-size:15px; font-weight:800; line-height:20px; color:#075653;\">Your whole kitchen, tracked<\/p><p style=\"margin:0; font-family:'Segoe UI', Helvetica, Arial, sans-serif; margin:3px 0 0 0; font-size:13px; line-height:19px; color:#547070;\">Fridge, freezer, pantry and your own storage places.<\/p><\/td><\/tr><\/table><\/td><td class=\"kh-stack\" width=\"50%\" valign=\"top\" style=\"width:50%; padding:10px 8px;\"><table role=\"presentation\" border=\"0\" cellpadding=\"0\" cellspacing=\"0\" width=\"100%\"><tr><td width=\"40\" valign=\"top\" style=\"width:40px; font-family:'Segoe UI Emoji', 'Apple Color Emoji', 'Noto Color Emoji', sans-serif; font-size:24px; line-height:28px;\">&#9200;<\/td><td valign=\"top\"><p style=\"margin:0; font-family:'Segoe UI', Helvetica, Arial, sans-serif; font-size:15px; font-weight:800; line-height:20px; color:#075653;\">Colour-coded expiry alerts<\/p><p style=\"margin:0; font-family:'Segoe UI', Helvetica, Arial, sans-serif; margin:3px 0 0 0; font-size:13px; line-height:19px; color:#547070;\">Safe, Expiring or Expired, with reminders before food goes off.<\/p><\/td><\/tr><\/table><\/td><\/tr><tr><td class=\"kh-stack\" width=\"50%\" valign=\"top\" style=\"width:50%; padding:10px 8px;\"><table role=\"presentation\" border=\"0\" cellpadding=\"0\" cellspacing=\"0\" width=\"100%\"><tr><td width=\"40\" valign=\"top\" style=\"width:40px; font-family:'Segoe UI Emoji', 'Apple Color Emoji', 'Noto Color Emoji', sans-serif; font-size:24px; line-height:28px;\">&#128722;<\/td><td valign=\"top\"><p style=\"margin:0; font-family:'Segoe UI', Helvetica, Arial, sans-serif; font-size:15px; font-weight:800; line-height:20px; color:#075653;\">Auto shopping list<\/p><p style=\"margin:0; font-family:'Segoe UI', Helvetica, Arial, sans-serif; margin:3px 0 0 0; font-size:13px; line-height:19px; color:#547070;\">Running low? It&#8217;s added with the quantity to buy.<\/p><\/td><\/tr><\/table><\/td><td class=\"kh-stack\" width=\"50%\" valign=\"top\" style=\"width:50%; padding:10px 8px;\"><table role=\"presentation\" border=\"0\" cellpadding=\"0\" cellspacing=\"0\" width=\"100%\"><tr><td width=\"40\" valign=\"top\" style=\"width:40px; font-family:'Segoe UI Emoji', 'Apple Color Emoji', 'Noto Color Emoji', sans-serif; font-size:24px; line-height:28px;\">&#128242;<\/td><td valign=\"top\"><p style=\"margin:0; font-family:'Segoe UI', Helvetica, Arial, sans-serif; font-size:15px; font-weight:800; line-height:20px; color:#075653;\">Share your list<\/p><p style=\"margin:0; font-family:'Segoe UI', Helvetica, Arial, sans-serif; margin:3px 0 0 0; font-size:13px; line-height:19px; color:#547070;\">Send it by WhatsApp or Messages, copy as text or export a PDF.<\/p><\/td><\/tr><\/table><\/td><\/tr><tr><td class=\"kh-stack\" width=\"50%\" valign=\"top\" style=\"width:50%; padding:10px 8px;\"><table role=\"presentation\" border=\"0\" cellpadding=\"0\" cellspacing=\"0\" width=\"100%\"><tr><td width=\"40\" valign=\"top\" style=\"width:40px; font-family:'Segoe UI Emoji', 'Apple Color Emoji', 'Noto Color Emoji', sans-serif; font-size:24px; line-height:28px;\">&#129371;<\/td><td valign=\"top\"><p style=\"margin:0; font-family:'Segoe UI', Helvetica, Arial, sans-serif; font-size:15px; font-weight:800; line-height:20px; color:#075653;\">Batches with their own dates<\/p><p style=\"margin:0; font-family:'Segoe UI', Helvetica, Arial, sans-serif; margin:3px 0 0 0; font-size:13px; line-height:19px; color:#547070;\">Same item, different expiry dates, all in one entry.<\/p><\/td><\/tr><\/table><\/td><td class=\"kh-stack\" width=\"50%\" valign=\"top\" style=\"width:50%; padding:10px 8px;\"><table role=\"presentation\" border=\"0\" cellpadding=\"0\" cellspacing=\"0\" width=\"100%\"><tr><td width=\"40\" valign=\"top\" style=\"width:40px; font-family:'Segoe UI Emoji', 'Apple Color Emoji', 'Noto Color Emoji', sans-serif; font-size:24px; line-height:28px;\">&#128221;<\/td><td valign=\"top\"><p style=\"margin:0; font-family:'Segoe UI', Helvetica, Arial, sans-serif; font-size:15px; font-weight:800; line-height:20px; color:#075653;\">Consumed and discarded log<\/p><p style=\"margin:0; font-family:'Segoe UI', Helvetica, Arial, sans-serif; margin:3px 0 0 0; font-size:13px; line-height:19px; color:#547070;\">See what you use and what ends up in the bin.<\/p><\/td><\/tr><\/table><\/td><\/tr><tr><td class=\"kh-stack\" width=\"50%\" valign=\"top\" style=\"width:50%; padding:10px 8px;\"><table role=\"presentation\" border=\"0\" cellpadding=\"0\" cellspacing=\"0\" width=\"100%\"><tr><td width=\"40\" valign=\"top\" style=\"width:40px; font-family:'Segoe UI Emoji', 'Apple Color Emoji', 'Noto Color Emoji', sans-serif; font-size:24px; line-height:28px;\">&#128246;<\/td><td valign=\"top\"><p style=\"margin:0; font-family:'Segoe UI', Helvetica, Arial, sans-serif; font-size:15px; font-weight:800; line-height:20px; color:#075653;\">Works offline<\/p><p style=\"margin:0; font-family:'Segoe UI', Helvetica, Arial, sans-serif; margin:3px 0 0 0; font-size:13px; line-height:19px; color:#547070;\">Your list lives on your phone and syncs when you&#8217;re back online.<\/p><\/td><\/tr><\/table><\/td><td class=\"kh-stack\" width=\"50%\" valign=\"top\" style=\"width:50%; padding:10px 8px;\"><table role=\"presentation\" border=\"0\" cellpadding=\"0\" cellspacing=\"0\" width=\"100%\"><tr><td width=\"40\" valign=\"top\" style=\"width:40px; font-family:'Segoe UI Emoji', 'Apple Color Emoji', 'Noto Color Emoji', sans-serif; font-size:24px; line-height:28px;\">&#127379;<\/td><td valign=\"top\"><p style=\"margin:0; font-family:'Segoe UI', Helvetica, Arial, sans-serif; font-size:15px; font-weight:800; line-height:20px; color:#075653;\">Free to download<\/p><p style=\"margin:0; font-family:'Segoe UI', Helvetica, Arial, sans-serif; margin:3px 0 0 0; font-size:13px; line-height:19px; color:#547070;\">Available on Android and iPhone.<\/p><\/td><\/tr><\/table><\/td><\/tr><\/table><\/td><\/tr><\/table><\/td><\/tr><tr><td class=\"kh-px\" align=\"center\" bgcolor=\"#FFF4D6\" style=\"background-color:#FFF4D6; padding:38px 28px 40px 28px;\"><p style=\"margin:0; font-family:'Segoe UI', Helvetica, Arial, sans-serif; font-size:12px; font-weight:800; line-height:16px; letter-spacing:2.2px; color:#9A6A00;\">TONIGHT&#8217;S CHALLENGE<\/p><h2 class=\"kh-h2\" style=\"margin:8px 0 0 0; font-family:'Segoe UI', Helvetica, Arial, sans-serif; font-size:28px; font-weight:800; line-height:33px; letter-spacing:-0.5px; color:#043F3C;\">Add your 10 most-used items.<\/h2><p style=\"margin:0; font-family:'Segoe UI', Helvetica, Arial, sans-serif; margin:12px auto 0 auto; max-width:470px; font-size:15.5px; line-height:25px; color:#4B4220;\">That&#8217;s it. By tomorrow morning you&#8217;ll know more about your kitchen than you did all year. Create a free account and your kitchen is saved and safe.<\/p><div style=\"height:22px; line-height:22px; font-size:0;\">&#160;<\/div><table role=\"presentation\" border=\"0\" cellpadding=\"0\" cellspacing=\"0\" align=\"center\"><tr><td align=\"center\" bgcolor=\"#087F7B\" style=\"background-color:#087F7B; border-radius:32px; padding:0;\"><a class=\"kh-cta\" href=\"https://kitchenhubapp.com/?utm_source=sendgrid&amp;utm_medium=email&amp;utm_campaign=kitchen_reset_2026&amp;utm_content=f1_challenge\" target=\"_blank\" style=\"display:block; padding:17px 38px; font-family:'Segoe UI', Helvetica, Arial, sans-serif; font-size:17px; font-weight:800; line-height:20px; color:#FFFFFF; text-decoration:none; border-radius:32px;\">Take the Challenge &#8594;<\/a><\/td><\/tr><\/table><\/td><\/tr><tr><td class=\"kh-px\" align=\"left\" bgcolor=\"#DFF4F1\" style=\"background-color:#DFF4F1; padding:20px 28px;\"><table role=\"presentation\" border=\"0\" cellpadding=\"0\" cellspacing=\"0\" width=\"100%\"><tr><td width=\"34\" valign=\"middle\" style=\"width:34px; font-family:'Segoe UI Emoji', 'Apple Color Emoji', 'Noto Color Emoji', sans-serif; font-size:24px; line-height:28px;\">&#128276;<\/td><td valign=\"middle\" style=\"font-family:'Segoe UI', Helvetica, Arial, sans-serif; font-size:13.5px; line-height:20px; color:#123B3B;\"><strong>Next in The Kitchen Reset:<\/strong> the after-Christmas fridge check. Find out exactly what&#8217;s about to expire <em>before<\/em> it reaches the bin.<\/td><\/tr><\/table><\/td><\/tr><tr><td class=\"kh-px\" align=\"center\" bgcolor=\"#043F3C\" style=\"background-color:#043F3C; padding:36px 28px 34px 28px;\"><p style=\"margin:0; font-family:'Segoe UI', Helvetica, Arial, sans-serif; font-size:24px; font-weight:800; line-height:29px; color:#FFFFFF; text-align:center;\">Free on Android &amp; iPhone.<\/p><p style=\"margin:0; font-family:'Segoe UI', Helvetica, Arial, sans-serif; margin:6px 0 20px 0; font-size:14px; line-height:21px; color:#B9E4E0; text-align:center;\">Download Kitchen Hub in seconds.<\/p><table role=\"presentation\" border=\"0\" cellpadding=\"0\" cellspacing=\"0\" align=\"center\"><tr><td style=\"padding:0 3px;\"><a href=\"https://apps.apple.com/us/app/kitchen-hub-smart-pantry/id6783617952\" target=\"_blank\"><img src=\"https://raw.githubusercontent.com/sarath-reubro/email-assets/main/app_store_badge.png\" alt=\"Download on the App Store\" width=\"150\" height=\"45\" style=\"display:block; border:0; width:150px; height:45px;\" /><\/a><\/td><td style=\"padding:0 3px;\"><a href=\"https://play.google.com/store/apps/details?id=com.reubro.kitchenhub\" target=\"_blank\"><img src=\"https://raw.githubusercontent.com/sarath-reubro/email-assets/main/google_play_badge.png\" alt=\"Get it on Google Play\" width=\"150\" height=\"45\" style=\"display:block; border:0; width:150px; height:45px;\" /><\/a><\/td><\/tr><\/table><div style=\"height:26px; line-height:26px; font-size:0;\">&#160;<\/div><table role=\"presentation\" border=\"0\" cellpadding=\"0\" cellspacing=\"0\" width=\"100%\"><tr><td align=\"center\" style=\"border-top:1px solid #0E5C58; padding-top:24px;\"><p style=\"margin:0; font-family:'Segoe UI', Helvetica, Arial, sans-serif; font-size:11px; font-weight:800; line-height:15px; letter-spacing:1.8px; color:#8FD0CA; text-align:center;\">ON A COMPUTER?<\/p><p style=\"margin:0; font-family:'Segoe UI', Helvetica, Arial, sans-serif; margin:4px 0 14px 0; font-size:14px; line-height:20px; color:#C9EAE6; text-align:center;\">Scan with your phone camera to install.<\/p><table role=\"presentation\" border=\"0\" cellpadding=\"0\" cellspacing=\"0\" align=\"center\"><tr><td align=\"center\" valign=\"top\" style=\"padding:0 7px;\"><table role=\"presentation\" border=\"0\" cellpadding=\"0\" cellspacing=\"0\"><tr><td align=\"center\" bgcolor=\"#FFFFFF\" style=\"background-color:#FFFFFF; border-radius:14px; padding:10px 10px 8px 10px;\"><img src=\"https://raw.githubusercontent.com/sarath-reubro/email-assets/main/kh_ny_qr_play_v2.png\" alt=\"QR code: Kitchen Hub on Google Play\" width=\"104\" height=\"104\" style=\"display:block; border:0; width:104px; height:104px;\" /><p style=\"margin:0; font-family:'Segoe UI', Helvetica, Arial, sans-serif; margin:6px 0 0 0; font-size:12px; font-weight:800; line-height:15px; color:#075653; text-align:center;\">Android<\/p><\/td><\/tr><\/table><\/td><td align=\"center\" valign=\"top\" style=\"padding:0 7px;\"><table role=\"presentation\" border=\"0\" cellpadding=\"0\" cellspacing=\"0\"><tr><td align=\"center\" bgcolor=\"#FFFFFF\" style=\"background-color:#FFFFFF; border-radius:14px; padding:10px 10px 8px 10px;\"><img src=\"https://raw.githubusercontent.com/sarath-reubro/email-assets/main/kh_ny_qr_appstore_v2.png\" alt=\"QR code: Kitchen Hub on the App Store\" width=\"104\" height=\"104\" style=\"display:block; border:0; width:104px; height:104px;\" /><p style=\"margin:0; font-family:'Segoe UI', Helvetica, Arial, sans-serif; margin:6px 0 0 0; font-size:12px; font-weight:800; line-height:15px; color:#075653; text-align:center;\">iPhone<\/p><\/td><\/tr><\/table><\/td><\/tr><\/table><\/td><\/tr><\/table><\/td><\/tr><tr><td class=\"kh-px\" align=\"center\" bgcolor=\"#032E2C\" style=\"background-color:#032E2C; padding:24px 28px 30px 28px; border-top:1px solid #0B5C58;\"><p style=\"margin:0; font-family:'Segoe UI', Helvetica, Arial, sans-serif; font-size:12px; line-height:19px; color:#9FCFCB; text-align:center;\">&#169; 2026 Kitchen Hub &#183; a product of Reubro International &#183; <a href=\"https://kitchenhubapp.com/?utm_source=sendgrid&amp;utm_medium=email&amp;utm_campaign=kitchen_reset_2026&amp;utm_content=footer\" target=\"_blank\" style=\"color:#9FD8D3; text-decoration:none;\">kitchenhubapp.com<\/a><\/p><p style=\"margin:0; font-family:'Segoe UI', Helvetica, Arial, sans-serif; margin:6px 0 0 0; font-size:12px; line-height:19px; color:#9FCFCB; text-align:center;\">Reubro International &#183; 39/3122, Valanjambalam, Kochi 682016, Kerala, India<\/p><p style=\"margin:0; font-family:'Segoe UI', Helvetica, Arial, sans-serif; margin:6px 0 0 0; font-size:12px; line-height:19px; color:#9FCFCB; text-align:center;\">Questions? <a href=\"mailto:marketing@reubro.com?subject=Kitchen%20Hub%20enquiry&amp;body=Hi%20Kitchen%20Hub%20team%2C%0A%0AI%20received%20your%20Kitchen%20Reset%20email%20and%20would%20like%20to%20know%20more.%0A%0AThanks%2C%0A%5BYour%20name%5D\" style=\"color:#9FD8D3; text-decoration:underline;\">marketing@reubro.com<\/a><\/p><p style=\"margin:0; font-family:'Segoe UI', Helvetica, Arial, sans-serif; margin:12px 0 0 0; font-size:11px; line-height:17px; color:#7FB5B1; text-align:center;\">You are receiving this email because you may find a smarter kitchen useful. @@UNSUB@@<\/p><\/td><\/tr>", "STYLE": "\n    body { margin:0; padding:0; -webkit-text-size-adjust:100%; -ms-text-size-adjust:100%; }\n    img { -ms-interpolation-mode:bicubic; }\n    table { mso-table-lspace:0pt; mso-table-rspace:0pt; }\n    a[x-apple-data-detectors] { color:inherit !important; text-decoration:none !important; }\n    @media only screen and (max-width:620px) {\n      .kh-wrap { padding:0 !important; }\n      .kh-container { width:100% !important; }\n    }\n    @media only screen and (max-width:560px) {\n      .kh-px { padding-left:20px !important; padding-right:20px !important; }\n      .kh-h1 { font-size:34px !important; line-height:38px !important; letter-spacing:-1px !important; }\n      .kh-h2 { font-size:24px !important; line-height:29px !important; }\n      .kh-stack { display:block !important; width:100% !important; box-sizing:border-box !important; }\n      .kh-nopad { padding-left:0 !important; padding-right:0 !important; }\n      .kh-cta { padding:15px 20px !important; font-size:16px !important; }\n      .kh-step { padding-bottom:20px !important; }\n      .kh-gap { padding-top:14px !important; }\n      .kh-center { text-align:center !important; }\n      .kh-hide { display:none !important; }\n      .kh-pill-hide { display:none !important; }\n      .kh-phone { margin:0 auto !important; }\n      .kh-qr { display:none !important; }\n    }\n", "WRAP_OPEN": "  <table role=\"presentation\" border=\"0\" cellpadding=\"0\" cellspacing=\"0\" width=\"100%\" bgcolor=\"#EEF2F2\" style=\"background-color:#EEF2F2;\">\n    <tr><td class=\"kh-wrap\" align=\"center\" valign=\"top\" style=\"padding:24px 0;\">\n      <!--[if mso]><table role=\"presentation\" border=\"0\" cellpadding=\"0\" cellspacing=\"0\" width=\"600\" align=\"center\"><tr><td><![endif]-->\n      <table role=\"presentation\" class=\"kh-container\" border=\"0\" cellpadding=\"0\" cellspacing=\"0\" width=\"600\" bgcolor=\"#FFFFFF\" style=\"max-width:600px; width:100%; background-color:#FFFFFF;\">\n", "WRAP_CLOSE": "      <\/table>\n      <!--[if mso]><\/td><\/tr><\/table><![endif]-->\n    <\/td><\/tr>\n  <\/table>\n", "UNSUB_LINK": "<a href=\"{{{unsubscribe}}}\" target=\"_blank\" style=\"color:#9FD8D3; text-decoration:underline;\">Unsubscribe<\/a>", "UNSUB_PLACEHOLDER": "@@UNSUB@@", "PAGE_BG": "#EEF2F2", "FONT": "'Segoe UI', Helvetica, Arial, sans-serif"};
+const SITE = "https://kitchenhubapp.com/";
+const FONT = PARTS.FONT;
+const $ = (id) => document.getElementById(id);
+const SAVED_FIELDS = {
+  "f-sender": CFG.storageKey + "_sender", "f-title": CFG.storageKey + "_title", "f-web1": CFG.storageKey + "_web1",
+  "f-phone": CFG.storageKey + "_phone", "f-email": CFG.storageKey + "_email"
+};
+let stale = false;
+
+/* ---------- helpers ---------- */
+function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+function linkify(escaped) {
+  return escaped.replace(/(?:https?:\/\/)?(?:www\.)?kitchenhubapp\.com(?:\/[^\s<]*)?/gi, function (m) {
+    const href = /^https?:/i.test(m) ? m : "https://" + m;
+    return '<a href="' + href + '" target="_blank" style="color:#087F7B; font-weight:700; text-decoration:underline;">' + m + "</a>";
+  });
+}
+function getState() {
+  return { greeting: $("f-greeting").value, name: $("f-name").value.trim(), message: $("f-message").value, signoff: $("f-signoff").value.trim(),
+    sender: $("f-sender").value.trim(), title: $("f-title").value.trim(), web1: $("f-web1").value.trim(), phone: $("f-phone").value.trim(), email: $("f-email").value.trim() };
+}
+function greetingLine(s) {
+  if (s.name) return s.greeting + " " + s.name + ",";
+  return s.greeting === "Dear" ? "Dear [Name]," : s.greeting + ",";
+}
+function updateNameHint() { const g = $("f-greeting").value; $("hint-name").textContent = g === "Dear" ? "A name is required with \u201CDear\u201D." : "Leave blank to say just \u201C" + g + ",\u201D"; }
+function checkName() {
+  const missing = $("f-greeting").value === "Dear" && !$("f-name").value.trim();
+  $("f-name").classList.toggle("ed-invalid", missing); $("hint-name").classList.toggle("warn", missing);
+  if (missing) { setStatus("Please enter the recipient\u2019s name. It\u2019s required when the greeting is \u201CDear\u201D (or choose Hi or Hello).", "warn"); $("f-name").focus(); }
+  return !missing;
+}
+function webHref(w) { return /^https?:\/\//i.test(w) ? w : "https://" + w; }
+function phoneHref(ph) { return "tel:" + ph.replace(/[^\d+]/g, ""); }
+function signatureDetails(s) {
+  const out = [];
+  if (s.title) out.push({ text: s.title });
+  if (s.web1) out.push({ text: s.web1, href: webHref(s.web1) });
+  if (s.phone) out.push({ text: s.phone, href: phoneHref(s.phone), label: "Mobile / WhatsApp: " });
+  if (s.email) out.push({ text: s.email, href: "mailto:" + s.email, label: "Email: " });
+  return out;
+}
+function paragraphs(text) { return text.replace(/\r/g, "").trim().split(/\n\s*\n/).map((x) => x.trim()).filter(Boolean); }
+function p(style, html) { return '<p style="margin:0; font-family:' + FONT + "; " + style + '">' + html + "</p>"; }
+
+/* ---------- email HTML ---------- */
+function noteRow(s) {
+  const paras = paragraphs(s.message);
+  const msgHtml = paras.map((para, i) =>
+    p("margin:" + (i === paras.length - 1 ? "0" : "0 0 14px 0") + "; font-size:15px; font-weight:400; line-height:24px; color:#2F4A4A;",
+      linkify(esc(para)).replace(/\n/g, "<br />"))).join("");
+  const sig = [];
+  if (s.sender) sig.push('<strong style="font-weight:700; color:#075653;">' + esc(s.sender) + "</strong>");
+  signatureDetails(s).forEach((it) => {
+    const val = it.href ? '<a href="' + esc(it.href) + '" target="_blank" style="color:#087F7B; text-decoration:none;">' + esc(it.text) + "</a>" : esc(it.text);
+    sig.push('<span style="font-size:13px; line-height:20px; color:#547070;">' + (it.label ? esc(it.label) : "") + val + "</span>");
+  });
+  const signature = sig.length ? p("margin:20px 0 0 0; font-size:15px; font-weight:400; line-height:23px; color:#2F4A4A;", (s.signoff ? esc(s.signoff) + "<br />" : "") + sig.join("<br />")) : "";
+  return '<tr><td class="kh-px" align="left" bgcolor="#FFFFFF" style="background-color:#FFFFFF; padding:26px 36px 26px 36px; border-bottom:4px solid #FFC83D;">' +
+    p("margin:0 0 14px 0; font-size:16px; font-weight:700; line-height:24px; color:#075653;", esc(greetingLine(s))) + msgHtml + signature + "</td></tr>";
+}
+const UNSUB_REPLY = 'If you would rather not receive further emails from us, simply reply with <strong style="font-weight:700;">UNSUBSCRIBE</strong>.';
+function tableHtml(s, unsubHtml, asDoc) {
+  const open = asDoc ? PARTS.WRAP_OPEN : PARTS.WRAP_OPEN.replace(/<!--\[if mso\]>[\s\S]*?<!\[endif\]-->\s*/g, "");
+  const close = asDoc ? PARTS.WRAP_CLOSE : "</table></td></tr></table>";
+  return open + PARTS.HEADER + noteRow(s) + PARTS.ROWS.split(PARTS.UNSUB_PLACEHOLDER).join(unsubHtml) + close;
+}
+function fullDocument(s) {
+  return '<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">\n' +
+    '<html xmlns="http://www.w3.org/1999/xhtml" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office" lang="en">\n<head>\n' +
+    '<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />\n<meta name="viewport" content="width=device-width, initial-scale=1.0" />\n' +
+    '<meta name="x-apple-disable-message-reformatting" />\n<meta name="color-scheme" content="light only" />\n<meta name="supported-color-schemes" content="light only" />\n' +
+    "<title>" + CFG.docTitle + "</title>\n" +
+    '<!--[if mso]>\n<noscript><xml><o:OfficeDocumentSettings><o:PixelsPerInch>96</o:PixelsPerInch></o:OfficeDocumentSettings></xml></noscript>\n<style type="text/css">body, table, td, p, a, span, h1, h2, h3 { font-family:Arial, Helvetica, sans-serif !important; }</style>\n<![endif]-->\n' +
+    '<style type="text/css">' + PARTS.STYLE + "</style>\n</head>\n" +
+    '<body bgcolor="' + PARTS.PAGE_BG + '" style="margin:0; padding:0; background-color:' + PARTS.PAGE_BG + ';">\n' +
+    '<div style="display:none; max-height:0; overflow:hidden; mso-hide:all;">' + CFG.preheader + "</div>\n" +
+    tableHtml(s, PARTS.UNSUB_LINK, true) + "\n</body>\n</html>\n";
+}
+function buildPlain(s) {
+  const lines = [greetingLine(s), "", paragraphs(s.message).join("\n\n")];
+  const sig = (s.sender ? [s.sender] : []).concat(signatureDetails(s).map((d) => (d.label || "") + d.text));
+  if (sig.length) lines.push("", (s.signoff ? s.signoff + "\n" : "") + sig.join("\n"));
+  lines.push("", "Kitchen Hub: free on Android and iPhone. " + SITE);
+  lines.push("", "If you would rather not receive further emails from us, simply reply with UNSUBSCRIBE.");
+  return lines.join("\n");
+}
+
+/* ---------- UI ---------- */
+function setStatus(msg, kind) { const el = $("status"); el.textContent = msg; el.className = "ed-status" + (kind ? " " + kind : ""); }
+function setStale(v) { stale = v; $("stale").style.display = v ? "inline" : "none"; }
+function render() { $("flyer").innerHTML = tableHtml(getState(), UNSUB_REPLY); setStale(false); }
+function storeSender() { try { Object.keys(SAVED_FIELDS).forEach((id) => localStorage.setItem(SAVED_FIELDS[id], $(id).value.trim())); } catch (e) {} }
+
+async function copyRich(html, plain) {
+  try {
+    if (!window.ClipboardItem || !navigator.clipboard || !navigator.clipboard.write) throw new Error("no rich clipboard");
+    await navigator.clipboard.write([new ClipboardItem({ "text/html": new Blob([html], { type: "text/html" }), "text/plain": new Blob([plain], { type: "text/plain" }) })]);
+    return true;
+  } catch (e) {
+    const sel = window.getSelection(); const range = document.createRange();
+    range.selectNodeContents($("flyer")); sel.removeAllRanges(); sel.addRange(range);
+    let ok = false; try { ok = document.execCommand("copy"); } catch (err) { ok = false; }
+    sel.removeAllRanges(); return ok;
+  }
+}
+async function copyText(text) {
+  try { await navigator.clipboard.writeText(text); return true; }
+  catch (e) {
+    const ta = document.createElement("textarea"); ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select(); let ok = false; try { ok = document.execCommand("copy"); } catch (err) {}
+    ta.remove(); return ok;
+  }
+}
+
+function init() {
+  document.title = CFG.pageTitle;
+  $("ed-kicker").textContent = CFG.kicker;
+  $("ed-title").textContent = CFG.docTitle.replace(" | Kitchen Hub", "") + " (personalized)";
+  $("ed-intro").textContent = CFG.intro;
+  $("f-subject").value = CFG.subjects[0];
+  $("f-greeting").value = CFG.greeting;
+  $("f-name").placeholder = CFG.namePlaceholder;
+  updateNameHint();
+  $("f-signoff").value = CFG.signoff;
+  CFG.subjects.forEach((subj) => {
+    const btn = document.createElement("button"); btn.type = "button"; btn.className = "ed-pill"; btn.textContent = subj;
+    btn.addEventListener("click", () => { $("f-subject").value = subj; setStatus("Subject updated.", "ok"); });
+    $("subject-pills").appendChild(btn);
+  });
+  CFG.messages.forEach((m, i) => { const o = document.createElement("option"); o.value = String(i); o.textContent = m.label; $("f-preset").appendChild(o); });
+  $("f-message").value = CFG.messages[0].text;
+  try { Object.keys(SAVED_FIELDS).forEach((id) => { const v = localStorage.getItem(SAVED_FIELDS[id]); if (v) $(id).value = v; }); } catch (e) {}
+
+  $("f-preset").addEventListener("change", (e) => { $("f-message").value = CFG.messages[Number(e.target.value)].text; setStale(true); setStatus(""); });
+  ["f-greeting", "f-name", "f-message", "f-signoff"].concat(Object.keys(SAVED_FIELDS)).forEach((id) => $(id).addEventListener("input", () => { setStale(true); setStatus(""); }));
+  Object.keys(SAVED_FIELDS).forEach((id) => $(id).addEventListener("change", storeSender));
+  $("f-greeting").addEventListener("change", () => { updateNameHint(); $("f-name").classList.remove("ed-invalid"); $("hint-name").classList.remove("warn"); });
+  $("f-name").addEventListener("input", () => { $("f-name").classList.remove("ed-invalid"); $("hint-name").classList.remove("warn"); });
+
+  $("btn-generate").addEventListener("click", () => { if (!checkName()) return; render(); storeSender(); setStatus("Flyer updated.", "ok"); });
+  $("btn-copy").addEventListener("click", async () => {
+    if (!checkName()) return; render(); storeSender();
+    const s = getState();
+    if (!paragraphs(s.message).length) { setStatus("The message is empty. Add a message first.", "warn"); return; }
+    const ok = await copyRich($("flyer").innerHTML, buildPlain(s));
+    if (!ok) { setStatus("Copy didn\u2019t work in this browser. Select the preview below and press Ctrl+C.", "warn"); return; }
+    const tips = []; if (!s.name) tips.push("no recipient name"); if (!s.sender) tips.push("no sender name");
+    setStatus(tips.length ? "Copied, but note: " + tips.join(" and ") + "." : "Copied! Paste it into the Gmail message body.", tips.length ? "warn" : "ok");
+  });
+  $("btn-html").addEventListener("click", async () => {
+    if (!checkName()) return; render(); storeSender();
+    const ok = await copyText(fullDocument(getState()));
+    setStatus(ok ? "HTML copied. Paste it into the SendGrid code editor." : "Couldn\u2019t copy. Use Download .html instead.", ok ? "ok" : "warn");
+  });
+  $("btn-download").addEventListener("click", () => {
+    if (!checkName()) return; render(); storeSender();
+    const blob = new Blob([fullDocument(getState())], { type: "text/html" });
+    const a = document.createElement("a"); a.href = URL.createObjectURL(blob);
+    a.download = "kitchen_hub_reset_flyer_1_personalized_sendgrid.html";
+    document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    setStatus("Downloaded.", "ok");
+  });
+  $("btn-subject").addEventListener("click", async () => { const ok = await copyText($("f-subject").value); setStatus(ok ? "Subject copied." : "Couldn\u2019t copy the subject. Select it and press Ctrl+C.", ok ? "ok" : "warn"); });
+  render();
+}
+init();
+</script>
+</body>
+</html>
