@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Software to manage your equipment (personalized)</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600;700&amp;display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --ed-bg: #E6EAEB; --ed-panel: #FFFFFF; --ed-text: #2E3A42; --ed-muted: #54616A;
+    --ed-line: #D9DFE2; --ed-focus: #2C6593; --ed-primary: #2C6593; --ed-ok: #16804A; --ed-warn: #A15C00;
+  }
+  * { box-sizing: border-box; }
+  body.ed-body { margin: 0; background: var(--ed-bg); color: var(--ed-text);
+    font-family: 'Segoe UI', system-ui, -apple-system, Arial, sans-serif; font-size: 14px; }
+  .ed-wrap { max-width: 760px; margin: 0 auto; padding: 24px 16px 8px; }
+  .ed-panel { background: var(--ed-panel); border: 1px solid var(--ed-line); border-radius: 12px; padding: 20px 22px 18px; }
+  .ed-kicker { margin: 0; font-size: 11px; font-weight: 700; letter-spacing: 1.4px; color: #2C6593; text-transform: uppercase; }
+  .ed-title { margin: 4px 0 2px; font-size: 21px; line-height: 1.25; color: #2E3A42; }
+  .ed-intro { margin: 0 0 16px; color: var(--ed-muted); line-height: 1.5; }
+  .ed-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 14px; }
+  .ed-full { grid-column: 1 / -1; }
+  .ed-field label { display: block; font-size: 12px; font-weight: 600; color: var(--ed-muted); margin-bottom: 5px; }
+  .ed-field input, .ed-field select, .ed-field textarea {
+    width: 100%; font: inherit; color: #1F2733; background: #FFF; border: 1px solid var(--ed-line);
+    border-radius: 8px; padding: 9px 11px; }
+  .ed-field textarea { min-height: 170px; resize: vertical; line-height: 1.5; }
+  .ed-field input:focus, .ed-field select:focus, .ed-field textarea:focus { outline: 2px solid var(--ed-focus); outline-offset: -1px; border-color: var(--ed-focus); }
+  .ed-row { display: flex; gap: 8px; }
+  .ed-row > input { flex: 1; min-width: 0; }
+  .ed-greet { display: grid; grid-template-columns: 110px 1fr; gap: 8px; }
+  .ed-hint { margin: 5px 0 0; font-size: 12px; color: var(--ed-muted); }
+  .ed-field input.ed-invalid { border-color: var(--ed-warn); background: #FFF6E5; }
+  .ed-hint.warn { color: var(--ed-warn); font-weight: 600; }
+  .ed-pills { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 7px; }
+  .ed-pills-label { font-size: 11.5px; color: var(--ed-muted); }
+  .ed-pill { font: inherit; font-size: 11.5px; color: #2E3A42; background: #F3F5F5; border: 1px solid var(--ed-line);
+    border-radius: 999px; padding: 3px 10px; cursor: pointer; text-align: left; }
+  .ed-pill:hover { background: #E6EAEB; border-color: #D9DFE2; }
+  .ed-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--ed-line); }
+  .ed-btn { font: inherit; font-weight: 600; border-radius: 8px; padding: 10px 16px; cursor: pointer; border: 1px solid var(--ed-line); background: #FFF; color: #1F2733; }
+  .ed-btn:hover { background: #F4F7F7; }
+  .ed-btn-primary { background: var(--ed-primary); border-color: var(--ed-primary); color: #FFF; }
+  .ed-btn-primary:hover { background: var(--ed-primary); filter: brightness(1.08); }
+  .ed-btn-dark { background: #2E3A42; border-color: #2E3A42; color: #FFF; }
+  .ed-btn-dark:hover { background: #43525C; }
+  .ed-btn-small { padding: 8px 12px; font-size: 13px; white-space: nowrap; }
+  .ed-status { font-size: 13px; color: var(--ed-muted); min-height: 18px; }
+  .ed-status.ok { color: var(--ed-ok); } .ed-status.warn { color: var(--ed-warn); }
+  .ed-howto { margin: 12px 0 0; font-size: 12.5px; color: var(--ed-muted); line-height: 1.5; }
+  .ed-howto kbd { font-family: inherit; font-size: 11.5px; border: 1px solid var(--ed-line); border-bottom-width: 2px; border-radius: 4px; padding: 0 5px; background: #FFF; }
+  .ed-preview-head { max-width: 760px; margin: 0 auto; padding: 18px 16px 8px; display: flex; justify-content: space-between; align-items: baseline; }
+  .ed-preview-head h2 { margin: 0; font-size: 13px; letter-spacing: 1.2px; text-transform: uppercase; color: var(--ed-muted); }
+  .ed-stale { font-size: 12.5px; color: var(--ed-warn); display: none; }
+  .ed-flyer { max-width: 680px; margin: 0 auto 40px; padding: 0 16px; }
+  @media (max-width: 560px) { .ed-grid { grid-template-columns: 1fr; } .ed-panel { padding: 16px; } }
+</style>
+</head>
+<body class="ed-body">
+
+<div class="ed-wrap">
+  <div class="ed-panel">
+    <p class="ed-kicker" id="ed-kicker"></p>
+    <h1 class="ed-title" id="ed-title"></h1>
+    <p class="ed-intro" id="ed-intro"></p>
+
+    <div class="ed-grid">
+      <div class="ed-field ed-full">
+        <label for="f-subject">Email subject</label>
+        <div class="ed-row">
+          <input id="f-subject" type="text" />
+          <button class="ed-btn ed-btn-small" id="btn-subject" type="button">Copy subject</button>
+        </div>
+        <div class="ed-pills" id="subject-pills"><span class="ed-pills-label">Suggested:</span></div>
+      </div>
+
+      <div class="ed-field">
+        <label for="f-name">Recipient name</label>
+        <div class="ed-greet">
+          <select id="f-greeting" aria-label="Greeting"><option>Hi</option><option>Hello</option><option>Dear</option></select>
+          <input id="f-name" type="text" />
+        </div>
+        <p class="ed-hint" id="hint-name"></p>
+      </div>
+
+      <div class="ed-field">
+        <label for="f-company">Recipient company (optional)</label>
+        <input id="f-company" type="text" placeholder="e.g. Acme Corp" />
+        <p class="ed-hint">Fills in <code>{company}</code> in the subject and message. Left blank, it reads &ldquo;your company&rdquo;.</p>
+      </div>
+
+      <div class="ed-field ed-full">
+        <label for="f-preset">Starting message</label>
+        <select id="f-preset"></select>
+        <p class="ed-hint">Choosing one replaces the text in the message box.</p>
+      </div>
+
+      <div class="ed-field ed-full">
+        <label for="f-message">Message (edit freely; leave a blank line between paragraphs)</label>
+        <textarea id="f-message"></textarea>
+      </div>
+
+      <div class="ed-field">
+        <label for="f-signoff">Sign-off</label>
+        <input id="f-signoff" type="text" list="signoff-list" />
+        <datalist id="signoff-list">
+          <option value="Best regards,"></option><option value="Warm regards,"></option><option value="Regards,"></option>
+          <option value="Kind regards,"></option><option value="Thanks,"></option>
+        </datalist>
+      </div>
+
+      <div class="ed-field">
+        <label for="f-sender">Your name</label>
+        <input id="f-sender" type="text" placeholder="e.g. Philip Abraham" />
+        <p class="ed-hint">Remembered on this computer for next time.</p>
+      </div>
+
+      <div class="ed-field ed-full">
+        <label for="f-title">Your title / company (optional)</label>
+        <input id="f-title" type="text" placeholder="e.g. CEO, Reubro International" />
+      </div>
+
+      <div class="ed-field">
+        <label for="f-web1">Website (optional)</label>
+        <input id="f-web1" type="text" placeholder="e.g. www.reubrosolutions.com" />
+      </div>
+      <div class="ed-field">
+        <label for="f-phone">Mobile / WhatsApp (optional)</label>
+        <input id="f-phone" type="text" placeholder="e.g. +91 98765 43210" />
+      </div>
+      <div class="ed-field ed-full">
+        <label for="f-email">Email (optional)</label>
+        <input id="f-email" type="email" placeholder="e.g. philip@reubro.com" />
+      </div>
+      <p class="ed-hint ed-full" style="margin-top:-6px;">Each filled-in detail appears on its own line under your name; blank ones are left out. <strong>SendGrid merge tags:</strong> you can type <code>{{first_name}}</code> in the recipient name box and copy the HTML for SendGrid; SendGrid fills it in for each contact.</p>
+    </div>
+
+    <div class="ed-actions">
+      <button class="ed-btn ed-btn-primary" id="btn-generate" type="button">Generate flyer</button>
+      <button class="ed-btn ed-btn-dark" id="btn-copy" type="button">Copy flyer for Gmail</button>
+      <button class="ed-btn ed-btn-dark" id="btn-html" type="button">Copy HTML for SendGrid</button>
+      <button class="ed-btn" id="btn-download" type="button">Download .html</button>
+      <span class="ed-status" id="status" role="status" aria-live="polite"></span>
+    </div>
+    <p class="ed-howto"><strong>Gmail:</strong> click Compose, paste the subject, click in the message body and press <kbd>Ctrl</kbd>+<kbd>V</kbd> (<kbd>&#8984;</kbd>+<kbd>V</kbd> on a Mac). The footer then says &ldquo;reply UNSUBSCRIBE&rdquo;.<br />
+    <strong>SendGrid:</strong> click &ldquo;Copy HTML for SendGrid&rdquo; (or Download), then paste into the Code Editor of a Single Send or Dynamic Template. The footer then uses SendGrid&rsquo;s <code>{{{unsubscribe}}}</code> link. Send a test to yourself first.</p>
+  </div>
+</div>
+
+<div class="ed-preview-head">
+  <h2>Flyer preview</h2>
+  <span class="ed-stale" id="stale">You have unsaved edits. Click Generate to update the preview.</span>
+</div>
+<div class="ed-flyer" id="flyer"></div>
+
+<script>
+const CFG = {"pageTitle": "Software to manage your equipment (personalized)", "kicker": "Reubro Solutions · Equipment software", "intro": "For engineering companies, manufacturers and foundries. Add a personal note, click Generate, then copy it for Gmail or copy the HTML for SendGrid.", "subjects": ["Do you need software to manage your equipment?", "Equipment maintenance and calibration at {company}", "Digitize the operations of {company}"], "greeting": "Hi", "namePlaceholder": "e.g. John, or leave blank", "signoff": "Best regards,", "companyFallback": "your company", "messages": [{"label": "Introduction (default)", "text": "I am writing to ask how {company} keeps track of its equipment today. Many engineering companies still use paper registers or spreadsheets for maintenance and calibration, and it works until something is missed.\n\nReubro Solutions makes software for exactly this. A short overview is below."}, {"label": "Calibration and tools", "text": "If {company} uses torque wrenches, gauges or other tools that need regular calibration, you will know how much work it is to keep every due date and certificate in order.\n\nOur software tracks each tool, tells you what is due and keeps the certificates with it. Please have a look below."}, {"label": "Cranes and equipment rental", "text": "If {company} rents out cranes or other engineering equipment, our software can show you what is on hire, what is due back and what needs inspection before it goes out again.\n\nThe details are below, and I would be glad to arrange a demo."}, {"label": "Digitizing operations", "text": "Does {company} still run part of its operations on paper registers, job sheets or Excel files? We can digitize them, so that your whole team works from one system.\n\nEquipment maintenance and calibration are a good place to start. A short overview is below."}, {"label": "Second send (after 10 to 15 days)", "text": "I wrote to you recently about software for managing equipment, and I am sending it once more in case it was missed.\n\nIf {company} is still using paper or Excel for this, tell me what equipment you have and we will show you the application that fits."}], "docTitle": "Software to manage your equipment", "preheader": "We can digitize the operations of your business, from maintenance and calibration to rental.", "storageKey": "reubro_solutions"};
+const PARTS = {"HEADER": "<tr><td class=\"px\" align=\"left\" bgcolor=\"#FFFFFF\" style=\"background-color:#FFFFFF; padding:30px 44px 0 44px;\"><a href=\"https://reubrosolutions.com/?utm_source=sendgrid&amp;utm_medium=email&amp;utm_campaign=reubro_solutions_equipment\" target=\"_blank\" style=\"text-decoration:none;\"><img src=\"https://raw.githubusercontent.com/sarath-reubro/email-assets/main/cmms_reubro_solutions_logo.png\" alt=\"Reubro Solutions\" width=\"150\" height=\"47\" style=\"display:block; border:0; width:150px; height:47px;\" /><\/a><\/td><\/tr>\n", "ROWS": "<tr><td class=\"px\" align=\"left\" bgcolor=\"#FFFFFF\" style=\"background-color:#FFFFFF; padding:36px 44px 34px 44px;\"><h1 class=\"h1\" style=\"margin:0; font-family:Barlow, 'Segoe UI', Helvetica, Arial, sans-serif; font-size:40px; font-weight:600; line-height:47px; color:#2E3A42; letter-spacing:-0.6px;\">Do you need software to manage your equipment?<\/h1><p style=\"margin:18px 0 0 0; font-family:Barlow, 'Segoe UI', Helvetica, Arial, sans-serif; font-size:18px; font-weight:400; line-height:28px; color:#54616A;\">Does your company have a lot of equipment or tools to manage, and are you struggling to do it on paper and spreadsheets? We can digitize those records and bring them into one system.<\/p><\/td><\/tr>\n<tr><td class=\"px\" align=\"left\" bgcolor=\"#F3F5F5\" style=\"background-color:#F3F5F5; padding:34px 44px 34px 44px;\"><table role=\"presentation\" border=\"0\" cellpadding=\"0\" cellspacing=\"0\" width=\"100%\" bgcolor=\"#FFFFFF\" style=\"background-color:#FFFFFF; border:1px solid #D9DFE2; border-radius:6px; border-collapse:separate;\"><tr><td class=\"st cell\" valign=\"top\" width=\"136\" style=\"width:136px; padding:15px 0 15px 20px;  font-family:Barlow, 'Segoe UI', Helvetica, Arial, sans-serif; font-size:17px; font-weight:600; line-height:24px; color:#2E3A42;\">Maintenance<\/td><td class=\"st st2 cell\" valign=\"top\" style=\"padding:15px 20px 15px 14px;  font-family:Barlow, 'Segoe UI', Helvetica, Arial, sans-serif; font-size:16px; line-height:24px; color:#54616A;\">Service jobs planned ahead, with a history for every machine.<\/td><\/tr><tr><td class=\"st cell\" valign=\"top\" width=\"136\" style=\"width:136px; padding:15px 0 15px 20px; border-top:1px solid #D9DFE2; font-family:Barlow, 'Segoe UI', Helvetica, Arial, sans-serif; font-size:17px; font-weight:600; line-height:24px; color:#2E3A42;\">Calibration<\/td><td class=\"st st2 cell\" valign=\"top\" style=\"padding:15px 20px 15px 14px; border-top:1px solid #D9DFE2; font-family:Barlow, 'Segoe UI', Helvetica, Arial, sans-serif; font-size:16px; line-height:24px; color:#54616A;\">Regular due dates tracked, and certificates kept with each tool.<\/td><\/tr><tr><td class=\"st cell\" valign=\"top\" width=\"136\" style=\"width:136px; padding:15px 0 15px 20px; border-top:1px solid #D9DFE2; font-family:Barlow, 'Segoe UI', Helvetica, Arial, sans-serif; font-size:17px; font-weight:600; line-height:24px; color:#2E3A42;\">Rental<\/td><td class=\"st st2 cell\" valign=\"top\" style=\"padding:15px 20px 15px 14px; border-top:1px solid #D9DFE2; font-family:Barlow, 'Segoe UI', Helvetica, Arial, sans-serif; font-size:16px; line-height:24px; color:#54616A;\">What is on hire, who has it and when it is due back.<\/td><\/tr><\/table><\/td><\/tr>\n<tr><td class=\"px\" align=\"left\" bgcolor=\"#E1EAF1\" style=\"background-color:#E1EAF1; padding:38px 44px 42px 44px;\"><h2 class=\"h1b\" style=\"margin:0; font-family:Barlow, 'Segoe UI', Helvetica, Arial, sans-serif; font-size:30px; font-weight:600; line-height:37px; color:#2E3A42; letter-spacing:-0.3px;\">We can digitize the<br />operations of your business<\/h2><p style=\"margin:14px 0 24px 0; font-family:Barlow, 'Segoe UI', Helvetica, Arial, sans-serif; font-size:18px; font-weight:400; line-height:28px; color:#2E3A42;\">Not only your equipment. The registers, job sheets and Excel files your business runs on today can become one system that your whole team works from.<\/p><table role=\"presentation\" border=\"0\" cellpadding=\"0\" cellspacing=\"0\"><tr><td bgcolor=\"#2C6593\" style=\"background-color:#2C6593; border-radius:6px; mso-padding-alt:14px 26px;\"><a href=\"https://reubrosolutions.com/?utm_source=sendgrid&amp;utm_medium=email&amp;utm_campaign=reubro_solutions_equipment\" target=\"_blank\" style=\"display:inline-block; padding:14px 26px; font-family:Barlow, 'Segoe UI', Helvetica, Arial, sans-serif; font-size:16px; font-weight:600; line-height:20px; color:#FFFFFF; text-decoration:none; border-radius:6px;\">Visit reubrosolutions.com<\/a><\/td><\/tr><\/table><\/td><\/tr>\n<tr><td class=\"px\" align=\"left\" bgcolor=\"#FFFFFF\" style=\"background-color:#FFFFFF; padding:38px 44px 40px 44px;\"><h2 style=\"margin:0; font-family:Barlow, 'Segoe UI', Helvetica, Arial, sans-serif; font-size:23px; font-weight:600; line-height:31px; color:#2E3A42;\">Two of our applications<\/h2><table role=\"presentation\" border=\"0\" cellpadding=\"0\" cellspacing=\"0\" width=\"100%\" style=\"margin-top:22px;\"><tr><td class=\"st\" valign=\"top\" width=\"168\" style=\"width:168px;\"><img src=\"https://raw.githubusercontent.com/sarath-reubro/email-assets/main/reubro_solutions_flyer_wrench.jpg\" alt=\"A torque wrench with a calibration tag\" width=\"168\" height=\"168\" style=\"display:block; border:0; width:168px; height:168px; border-radius:6px;\" /><\/td><td class=\"st app\" valign=\"middle\" style=\"padding:0 0 0 24px;\"><h3 style=\"margin:0; font-family:Barlow, 'Segoe UI', Helvetica, Arial, sans-serif; font-size:20px; font-weight:600; line-height:27px; color:#2E3A42;\">Asset management for torque wrenches<\/h3><p style=\"margin:8px 0 10px 0; font-family:Barlow, 'Segoe UI', Helvetica, Arial, sans-serif; font-size:16px; font-weight:400; line-height:25px; color:#54616A;\">For automobile and tool companies. Follow each wrench from issue to retirement. One installation covers more than 2,000 outlets.<\/p><p style=\"margin:0; font-family:Barlow, 'Segoe UI', Helvetica, Arial, sans-serif; font-size:16px; font-weight:400; line-height:24px; color:#54616A;\"><a href=\"https://reubrosolutions.com/solutions/tyre-service-network-tool-tracking?utm_source=sendgrid&amp;utm_medium=email&amp;utm_campaign=reubro_solutions_equipment\" target=\"_blank\" style=\"color:#2C6593; font-weight:600; text-decoration:underline;\">See tool tracking<\/a><\/p><\/td><\/tr><\/table><table role=\"presentation\" border=\"0\" cellpadding=\"0\" cellspacing=\"0\" width=\"100%\" style=\"margin-top:26px;\"><tr><td class=\"st\" valign=\"top\" width=\"168\" style=\"width:168px;\"><img src=\"https://raw.githubusercontent.com/sarath-reubro/email-assets/main/reubro_solutions_flyer_crane_hook.jpg\" alt=\"A crane hook with an inspection tag\" width=\"168\" height=\"168\" style=\"display:block; border:0; width:168px; height:168px; border-radius:6px;\" /><\/td><td class=\"st app\" valign=\"middle\" style=\"padding:0 0 0 24px;\"><h3 style=\"margin:0; font-family:Barlow, 'Segoe UI', Helvetica, Arial, sans-serif; font-size:20px; font-weight:600; line-height:27px; color:#2E3A42;\">Rental and calibration for cranes and engineering goods<\/h3><p style=\"margin:8px 0 10px 0; font-family:Barlow, 'Segoe UI', Helvetica, Arial, sans-serif; font-size:16px; font-weight:400; line-height:25px; color:#54616A;\">Hires, inspections, load-test certificates, repairs and invoices, kept in one place.<\/p><p style=\"margin:0; font-family:Barlow, 'Segoe UI', Helvetica, Arial, sans-serif; font-size:16px; font-weight:400; line-height:24px; color:#54616A;\"><a href=\"https://reubrosolutions.com/solutions/crane-management-software?utm_source=sendgrid&amp;utm_medium=email&amp;utm_campaign=reubro_solutions_equipment\" target=\"_blank\" style=\"color:#2C6593; font-weight:600; text-decoration:underline;\">See crane software<\/a><\/p><\/td><\/tr><\/table><\/td><\/tr>\n<tr><td class=\"px\" align=\"left\" bgcolor=\"#F3F5F5\" style=\"background-color:#F3F5F5; padding:36px 44px 40px 44px;\"><h2 style=\"margin:0; font-family:Barlow, 'Segoe UI', Helvetica, Arial, sans-serif; font-size:23px; font-weight:600; line-height:31px; color:#2E3A42;\">Tell us what equipment you have<\/h2><p style=\"margin:10px 0 22px 0; font-family:Barlow, 'Segoe UI', Helvetica, Arial, sans-serif; font-size:17px; font-weight:400; line-height:27px; color:#54616A;\">Book a demo and tell us how you keep track of it today. We will show you the application that fits.<\/p><table role=\"presentation\" border=\"0\" cellpadding=\"0\" cellspacing=\"0\"><tr><td bgcolor=\"#2C6593\" style=\"background-color:#2C6593; border-radius:6px; mso-padding-alt:14px 26px;\"><a href=\"https://reubrosolutions.com/book-a-demo?utm_source=sendgrid&amp;utm_medium=email&amp;utm_campaign=reubro_solutions_equipment\" target=\"_blank\" style=\"display:inline-block; padding:14px 26px; font-family:Barlow, 'Segoe UI', Helvetica, Arial, sans-serif; font-size:16px; font-weight:600; line-height:20px; color:#FFFFFF; text-decoration:none; border-radius:6px;\">Ask for a demo<\/a><\/td><\/tr><\/table><\/td><\/tr>\n<tr><td class=\"px\" align=\"left\" bgcolor=\"#FFFFFF\" style=\"background-color:#FFFFFF; padding:26px 44px 30px 44px;\"><p style=\"margin:0; font-family:Barlow, 'Segoe UI', Helvetica, Arial, sans-serif; font-size:14px; font-weight:400; line-height:22px; color:#54616A;\"><strong style=\"color:#2E3A42;\">Reubro Solutions<\/strong>, from Reubro International. Building software since 1996.<br />39/3122, Ravipuram, Valanjambalam, Kochi, Kerala 682016, India<br /><a href=\"mailto:marketing@reubrosolutions.com?subject=Question%20about%20Reubro%20Solutions&amp;body=Hi%20Reubro%20Solutions%20team%2C%0A%0AI%20read%20your%20email%20and%20have%20a%20question.%0A%0ACompany%3A%20%0AQuestion%3A%20%0A%0ARegards%2C%0A\" target=\"_blank\" style=\"color:#2C6593; font-weight:600; text-decoration:underline;\">marketing@reubrosolutions.com<\/a> &nbsp;&middot;&nbsp; <a href=\"tel:+919847039733\" style=\"color:#54616A; text-decoration:none; white-space:nowrap;\">+91 98470 39733<\/a><\/p><p style=\"margin:14px 0 0 0; font-family:Barlow, 'Segoe UI', Helvetica, Arial, sans-serif; font-size:13px; font-weight:400; line-height:19px; color:#54616A;\">@@UNSUB@@<\/p><\/td><\/tr>\n", "WRAP_OPEN": "<table role=\"presentation\" border=\"0\" cellpadding=\"0\" cellspacing=\"0\" width=\"100%\" bgcolor=\"#E6EAEB\" style=\"background-color:#E6EAEB; width:100%;\"><tr><td align=\"center\" valign=\"top\" style=\"padding:24px 0;\"><!--[if mso]><table role=\"presentation\" width=\"600\" align=\"center\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\"><tr><td><![endif]--><table role=\"presentation\" border=\"0\" cellpadding=\"0\" cellspacing=\"0\" width=\"600\" bgcolor=\"#FFFFFF\" style=\"max-width:600px; width:100%; background-color:#FFFFFF;\">\n", "WRAP_CLOSE": "<\/table><!--[if mso]><\/td><\/tr><\/table><![endif]--><\/td><\/tr><\/table>", "UNSUB_PLACEHOLDER": "@@UNSUB@@", "UNSUB_LINK": "You are receiving this email because we believe it is relevant to your business. <a href=\"{{{unsubscribe}}}\" target=\"_blank\" style=\"color:#54616A; text-decoration:underline;\">Unsubscribe<\/a>", "FONT": "Barlow, 'Segoe UI', Helvetica, Arial, sans-serif", "DOC_HEAD": "<!DOCTYPE html PUBLIC \"-//W3C//DTD XHTML 1.0 Transitional//EN\" \"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd\">\n<html xmlns=\"http://www.w3.org/1999/xhtml\" xmlns:o=\"urn:schemas-microsoft-com:office:office\" lang=\"en\">\n<head>\n<meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\" />\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />\n<meta name=\"x-apple-disable-message-reformatting\" />\n<meta name=\"color-scheme\" content=\"light only\" />\n<meta name=\"supported-color-schemes\" content=\"light only\" />\n<title>Software to manage your equipment<\/title>\n<!--[if !mso]><!--><link href=\"https://fonts.googleapis.com/css2?family=Barlow:wght@400;600;700&amp;display=swap\" rel=\"stylesheet\" type=\"text/css\" /><!--<![endif]-->\n<!--[if mso]><noscript><xml><o:OfficeDocumentSettings><o:PixelsPerInch>96<\/o:PixelsPerInch><\/o:OfficeDocumentSettings><\/xml><\/noscript><style type=\"text/css\">body, table, td, p, a, h1, h2, h3 { font-family:Arial, Helvetica, sans-serif !important; }<\/style><![endif]-->\n<style type=\"text/css\">body{margin:0;padding:0;-webkit-text-size-adjust:100%;-ms-text-size-adjust:100%;}table{border-collapse:collapse;}img{-ms-interpolation-mode:bicubic;}\n@media only screen and (max-width:600px){.px{padding-left:24px !important;padding-right:24px !important;}.h1{font-size:33px !important;line-height:39px !important;}.h1b{font-size:26px !important;line-height:33px !important;}.st{display:block !important;width:auto !important;}.st2{border-top:0 !important;padding-top:0 !important;margin-top:-8px !important;}.cell{padding-left:18px !important;padding-right:18px !important;}.gap{display:block !important;height:30px !important;width:auto !important;}.app{padding:16px 0 0 0 !important;}}<\/style>\n<\/head>\n<body bgcolor=\"#E6EAEB\" style=\"margin:0; padding:0; background-color:#E6EAEB;\">\n<div style=\"display:none; max-height:0; overflow:hidden; mso-hide:all;\">We can digitize the operations of your business, from maintenance and calibration to rental.<\/div>\n"};
+const FONT = PARTS.FONT;
+const $ = (id) => document.getElementById(id);
+const SAVED_FIELDS = {
+  "f-sender": CFG.storageKey + "_sender", "f-title": CFG.storageKey + "_title", "f-web1": CFG.storageKey + "_web1",
+  "f-phone": CFG.storageKey + "_phone", "f-email": CFG.storageKey + "_email"
+};
+let stale = false;
+
+/* ---------- helpers ---------- */
+function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+function linkify(escaped) {
+  return escaped.replace(/(?<![@\w.])(?:https?:\/\/)?(?:www\.)?reubro(?:solutions)?\.com(?:\/[^\s<]*)?/gi, function (m) {
+    const href = /^https?:/i.test(m) ? m : "https://" + m;
+    return '<a href="' + href + '" target="_blank" style="color:#2C6593; font-weight:700; text-decoration:underline;">' + m + "</a>";
+  });
+}
+function getState() {
+  return { greeting: $("f-greeting").value, name: $("f-name").value.trim(), company: $("f-company").value.trim(), message: $("f-message").value, signoff: $("f-signoff").value.trim(),
+    sender: $("f-sender").value.trim(), title: $("f-title").value.trim(), web1: $("f-web1").value.trim(), phone: $("f-phone").value.trim(), email: $("f-email").value.trim() };
+}
+function greetingLine(s) {
+  if (s.name) return s.greeting + " " + s.name + ",";
+  return s.greeting === "Dear" ? "Dear [Name]," : s.greeting + ",";
+}
+function updateNameHint() { const g = $("f-greeting").value; $("hint-name").textContent = g === "Dear" ? "A name is required with \u201CDear\u201D." : "Leave blank to say just \u201C" + g + ",\u201D"; }
+function checkName() {
+  const missing = $("f-greeting").value === "Dear" && !$("f-name").value.trim();
+  $("f-name").classList.toggle("ed-invalid", missing); $("hint-name").classList.toggle("warn", missing);
+  if (missing) { setStatus("Please enter the recipient\u2019s name. It\u2019s required when the greeting is \u201CDear\u201D (or choose Hi or Hello).", "warn"); $("f-name").focus(); }
+  return !missing;
+}
+function webHref(w) { return /^https?:\/\//i.test(w) ? w : "https://" + w; }
+function phoneHref(ph) { return "tel:" + ph.replace(/[^\d+]/g, ""); }
+function signatureDetails(s) {
+  const out = [];
+  if (s.title) out.push({ text: s.title });
+  if (s.web1) out.push({ text: s.web1, href: webHref(s.web1) });
+  if (s.phone) out.push({ text: s.phone, href: phoneHref(s.phone), label: "Mobile / WhatsApp: " });
+  if (s.email) out.push({ text: s.email, href: "mailto:" + s.email, label: "Email: " });
+  return out;
+}
+function fillCompany(text, company) { return text.replace(/(^|[^{])\{company\}(?!\})/gi, (m, pre) => pre + (company || CFG.companyFallback)); }
+function paragraphs(text) { return text.replace(/\r/g, "").trim().split(/\n\s*\n/).map((x) => x.trim()).filter(Boolean); }
+function p(style, html) { return '<p style="margin:0; font-family:' + FONT + "; " + style + '">' + html + "</p>"; }
+
+/* ---------- email HTML ---------- */
+function noteRow(s) {
+  const paras = paragraphs(fillCompany(s.message, s.company));
+  const msgHtml = paras.map((para, i) =>
+    p("margin:" + (i === paras.length - 1 ? "0" : "0 0 14px 0") + "; font-size:16px; font-weight:400; line-height:26px; color:#54616A;",
+      linkify(esc(para)).replace(/\n/g, "<br />"))).join("");
+  const sig = [];
+  if (s.sender) sig.push('<strong style="font-weight:700; color:#2E3A42;">' + esc(s.sender) + "</strong>");
+  signatureDetails(s).forEach((it) => {
+    const val = it.href ? '<a href="' + esc(it.href) + '" target="_blank" style="color:#2C6593; text-decoration:none;">' + esc(it.text) + "</a>" : esc(it.text);
+    sig.push('<span style="font-size:13px; line-height:20px; color:#54616A;">' + (it.label ? esc(it.label) : "") + val + "</span>");
+  });
+  const signature = sig.length ? p("margin:20px 0 0 0; font-size:15px; font-weight:400; line-height:23px; color:#54616A;", (s.signoff ? esc(s.signoff) + "<br />" : "") + sig.join("<br />")) : "";
+  return '<tr><td class="px" align="left" bgcolor="#FFFFFF" style="background-color:#FFFFFF; padding:30px 44px 32px 44px; border-bottom:1px solid #D9DFE2;">' +
+    p("margin:0 0 14px 0; font-size:16px; font-weight:700; line-height:24px; color:#2E3A42;", esc(greetingLine(s))) + msgHtml + signature + "</td></tr>";
+}
+const UNSUB_REPLY = 'If you would rather not receive further emails from us, simply reply with <strong style="font-weight:700;">UNSUBSCRIBE</strong>.';
+function tableHtml(s, unsubHtml, asDoc) {
+  const open = asDoc ? PARTS.WRAP_OPEN : PARTS.WRAP_OPEN.replace(/<!--\[if mso\]>[\s\S]*?<!\[endif\]-->\s*/g, "");
+  const close = asDoc ? PARTS.WRAP_CLOSE : "</table></td></tr></table>";
+  return open + PARTS.HEADER + noteRow(s) + PARTS.ROWS.split(PARTS.UNSUB_PLACEHOLDER).join(unsubHtml) + close;
+}
+function fullDocument(s) {
+  return PARTS.DOC_HEAD +
+    tableHtml(s, PARTS.UNSUB_LINK, true) + "\n</body>\n</html>\n";
+}
+function buildPlain(s) {
+  const lines = [greetingLine(s), "", paragraphs(fillCompany(s.message, s.company)).join("\n\n")];
+  const sig = (s.sender ? [s.sender] : []).concat(signatureDetails(s).map((d) => (d.label || "") + d.text));
+  if (sig.length) lines.push("", (s.signoff ? s.signoff + "\n" : "") + sig.join("\n"));
+  lines.push("", "Reubro Solutions: software for equipment maintenance, calibration, rental and digitization. https://reubrosolutions.com/");
+  lines.push("", "If you would rather not receive further emails from us, simply reply with UNSUBSCRIBE.");
+  return lines.join("\n");
+}
+
+/* ---------- UI ---------- */
+function setStatus(msg, kind) { const el = $("status"); el.textContent = msg; el.className = "ed-status" + (kind ? " " + kind : ""); }
+function setStale(v) { stale = v; $("stale").style.display = v ? "inline" : "none"; }
+function render() { $("flyer").innerHTML = tableHtml(getState(), UNSUB_REPLY); setStale(false); }
+function storeSender() { try { Object.keys(SAVED_FIELDS).forEach((id) => localStorage.setItem(SAVED_FIELDS[id], $(id).value.trim())); } catch (e) {} }
+
+async function copyRich(html, plain) {
+  try {
+    if (!window.ClipboardItem || !navigator.clipboard || !navigator.clipboard.write) throw new Error("no rich clipboard");
+    await navigator.clipboard.write([new ClipboardItem({ "text/html": new Blob([html], { type: "text/html" }), "text/plain": new Blob([plain], { type: "text/plain" }) })]);
+    return true;
+  } catch (e) {
+    const sel = window.getSelection(); const range = document.createRange();
+    range.selectNodeContents($("flyer")); sel.removeAllRanges(); sel.addRange(range);
+    let ok = false; try { ok = document.execCommand("copy"); } catch (err) { ok = false; }
+    sel.removeAllRanges(); return ok;
+  }
+}
+async function copyText(text) {
+  try { await navigator.clipboard.writeText(text); return true; }
+  catch (e) {
+    const ta = document.createElement("textarea"); ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select(); let ok = false; try { ok = document.execCommand("copy"); } catch (err) {}
+    ta.remove(); return ok;
+  }
+}
+
+function init() {
+  document.title = CFG.pageTitle;
+  $("ed-kicker").textContent = CFG.kicker;
+  $("ed-title").textContent = CFG.pageTitle;
+  $("ed-intro").textContent = CFG.intro;
+  $("f-subject").value = CFG.subjects[0];
+  $("f-greeting").value = CFG.greeting;
+  $("f-name").placeholder = CFG.namePlaceholder;
+  updateNameHint();
+  $("f-signoff").value = CFG.signoff;
+  CFG.subjects.forEach((subj) => {
+    const btn = document.createElement("button"); btn.type = "button"; btn.className = "ed-pill"; btn.textContent = subj;
+    btn.addEventListener("click", () => { $("f-subject").value = subj; setStatus("Subject updated.", "ok"); });
+    $("subject-pills").appendChild(btn);
+  });
+  CFG.messages.forEach((m, i) => { const o = document.createElement("option"); o.value = String(i); o.textContent = m.label; $("f-preset").appendChild(o); });
+  $("f-message").value = CFG.messages[0].text;
+  try { Object.keys(SAVED_FIELDS).forEach((id) => { const v = localStorage.getItem(SAVED_FIELDS[id]); if (v) $(id).value = v; }); } catch (e) {}
+
+  $("f-preset").addEventListener("change", (e) => { $("f-message").value = CFG.messages[Number(e.target.value)].text; setStale(true); setStatus(""); });
+  ["f-greeting", "f-name", "f-company", "f-message", "f-signoff"].concat(Object.keys(SAVED_FIELDS)).forEach((id) => $(id).addEventListener("input", () => { setStale(true); setStatus(""); }));
+  Object.keys(SAVED_FIELDS).forEach((id) => $(id).addEventListener("change", storeSender));
+  $("f-greeting").addEventListener("change", () => { updateNameHint(); $("f-name").classList.remove("ed-invalid"); $("hint-name").classList.remove("warn"); });
+  $("f-name").addEventListener("input", () => { $("f-name").classList.remove("ed-invalid"); $("hint-name").classList.remove("warn"); });
+
+  $("btn-generate").addEventListener("click", () => { if (!checkName()) return; render(); storeSender(); setStatus("Flyer updated.", "ok"); });
+  $("btn-copy").addEventListener("click", async () => {
+    if (!checkName()) return; render(); storeSender();
+    const s = getState();
+    if (!paragraphs(fillCompany(s.message, s.company)).length) { setStatus("The message is empty. Add a message first.", "warn"); return; }
+    const ok = await copyRich($("flyer").innerHTML, buildPlain(s));
+    if (!ok) { setStatus("Copy didn\u2019t work in this browser. Select the preview below and press Ctrl+C.", "warn"); return; }
+    const tips = []; if (!s.name) tips.push("no recipient name"); if (!s.sender) tips.push("no sender name");
+    setStatus(tips.length ? "Copied, but note: " + tips.join(" and ") + "." : "Copied! Paste it into the Gmail message body.", tips.length ? "warn" : "ok");
+  });
+  $("btn-html").addEventListener("click", async () => {
+    if (!checkName()) return; render(); storeSender();
+    const ok = await copyText(fullDocument(getState()));
+    setStatus(ok ? "HTML copied. Paste it into the SendGrid code editor." : "Couldn\u2019t copy. Use Download .html instead.", ok ? "ok" : "warn");
+  });
+  $("btn-download").addEventListener("click", () => {
+    if (!checkName()) return; render(); storeSender();
+    const blob = new Blob([fullDocument(getState())], { type: "text/html" });
+    const a = document.createElement("a"); a.href = URL.createObjectURL(blob);
+    a.download = "reubro_solutions_flyer_personalized_sendgrid.html";
+    document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    setStatus("Downloaded.", "ok");
+  });
+  $("btn-subject").addEventListener("click", async () => { const ok = await copyText(fillCompany($("f-subject").value, $("f-company").value.trim())); setStatus(ok ? "Subject copied." : "Couldn\u2019t copy the subject. Select it and press Ctrl+C.", ok ? "ok" : "warn"); });
+  render();
+}
+init();
+</script>
+</body>
+</html>
