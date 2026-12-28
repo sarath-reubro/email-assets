@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Flyer 11: Coupon Extended to December 30</title>
+<style>
+  :root {
+    --ed-bg: #E9EEF3; --ed-panel: #FFFFFF; --ed-text: #123B72; --ed-muted: #566277;
+    --ed-line: #D5E0EC; --ed-focus: #1769D2; --ed-primary: #D94E04; --ed-ok: #16804A; --ed-warn: #A15C00;
+  }
+  * { box-sizing: border-box; }
+  body.ed-body { margin: 0; background: var(--ed-bg); color: var(--ed-text);
+    font-family: 'Segoe UI', system-ui, -apple-system, Arial, sans-serif; font-size: 14px; }
+  .ed-wrap { max-width: 760px; margin: 0 auto; padding: 24px 16px 8px; }
+  .ed-panel { background: var(--ed-panel); border: 1px solid var(--ed-line); border-radius: 12px; padding: 20px 22px 18px; }
+  .ed-kicker { margin: 0; font-size: 11px; font-weight: 700; letter-spacing: 1.4px; color: #D94E04; text-transform: uppercase; }
+  .ed-title { margin: 4px 0 2px; font-size: 21px; line-height: 1.25; color: #123B72; }
+  .ed-intro { margin: 0 0 16px; color: var(--ed-muted); line-height: 1.5; }
+  .ed-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 14px; }
+  .ed-full { grid-column: 1 / -1; }
+  .ed-field label { display: block; font-size: 12px; font-weight: 600; color: var(--ed-muted); margin-bottom: 5px; }
+  .ed-field input, .ed-field select, .ed-field textarea {
+    width: 100%; font: inherit; color: #1F2733; background: #FFF; border: 1px solid var(--ed-line);
+    border-radius: 8px; padding: 9px 11px; }
+  .ed-field textarea { min-height: 170px; resize: vertical; line-height: 1.5; }
+  .ed-field input:focus, .ed-field select:focus, .ed-field textarea:focus { outline: 2px solid var(--ed-focus); outline-offset: -1px; border-color: var(--ed-focus); }
+  .ed-row { display: flex; gap: 8px; }
+  .ed-row > input { flex: 1; min-width: 0; }
+  .ed-greet { display: grid; grid-template-columns: 110px 1fr; gap: 8px; }
+  .ed-hint { margin: 5px 0 0; font-size: 12px; color: var(--ed-muted); }
+  .ed-field input.ed-invalid { border-color: var(--ed-warn); background: #FFF6E5; }
+  .ed-hint.warn { color: var(--ed-warn); font-weight: 600; }
+  .ed-pills { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 7px; }
+  .ed-pills-label { font-size: 11.5px; color: var(--ed-muted); }
+  .ed-pill { font: inherit; font-size: 11.5px; color: #123B72; background: #F1F6FB; border: 1px solid var(--ed-line);
+    border-radius: 999px; padding: 3px 10px; cursor: pointer; text-align: left; }
+  .ed-pill:hover { background: #E3EEF8; border-color: #B6CCE0; }
+  .ed-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--ed-line); }
+  .ed-btn { font: inherit; font-weight: 600; border-radius: 8px; padding: 10px 16px; cursor: pointer; border: 1px solid var(--ed-line); background: #FFF; color: #1F2733; }
+  .ed-btn:hover { background: #F4F6F8; }
+  .ed-btn-primary { background: var(--ed-primary); border-color: var(--ed-primary); color: #FFF; }
+  .ed-btn-primary:hover { background: var(--ed-primary); filter: brightness(1.08); }
+  .ed-btn-dark { background: #123B72; border-color: #123B72; color: #FFF; }
+  .ed-btn-dark:hover { background: #194E96; }
+  .ed-btn-small { padding: 8px 12px; font-size: 13px; white-space: nowrap; }
+  .ed-status { font-size: 13px; color: var(--ed-muted); min-height: 18px; }
+  .ed-status.ok { color: var(--ed-ok); } .ed-status.warn { color: var(--ed-warn); }
+  .ed-notice { margin: 12px 0 0; padding: 9px 12px; border-radius: 8px; background: #FFF6E5; color: var(--ed-warn); font-size: 12.5px; line-height: 1.45; display: none; }
+  .ed-howto { margin: 12px 0 0; font-size: 12.5px; color: var(--ed-muted); line-height: 1.5; }
+  .ed-howto kbd { font-family: inherit; font-size: 11.5px; border: 1px solid var(--ed-line); border-bottom-width: 2px; border-radius: 4px; padding: 0 5px; background: #FFF; }
+  .ed-preview-head { max-width: 760px; margin: 0 auto; padding: 18px 16px 8px; display: flex; justify-content: space-between; align-items: baseline; }
+  .ed-preview-head h2 { margin: 0; font-size: 13px; letter-spacing: 1.2px; text-transform: uppercase; color: var(--ed-muted); }
+  .ed-stale { font-size: 12.5px; color: var(--ed-warn); display: none; }
+  .ed-flyer { max-width: 680px; margin: 0 auto 40px; padding: 0 16px; }
+  @media (max-width: 560px) {
+    .ed-grid { grid-template-columns: 1fr; }
+    .ed-panel { padding: 16px; }
+  }
+</style>
+</head>
+<body class="ed-body">
+
+<div class="ed-wrap">
+  <div class="ed-panel">
+    <p class="ed-kicker">123stickers &middot; Christmas 2026 &middot; Flyer 11</p>
+    <h1 class="ed-title" id="ed-title"></h1>
+    <p class="ed-intro" id="ed-intro"></p>
+
+    <div class="ed-grid">
+      <div class="ed-field ed-full">
+        <label for="f-subject">Email subject</label>
+        <div class="ed-row">
+          <input id="f-subject" type="text" />
+          <button class="ed-btn ed-btn-small" id="btn-subject" type="button">Copy subject</button>
+        </div>
+        <div class="ed-pills" id="subject-pills">
+          <span class="ed-pills-label">Suggested:</span>
+        </div>
+      </div>
+
+      <div class="ed-field">
+        <label for="f-name">Recipient name</label>
+        <div class="ed-greet">
+          <select id="f-greeting" aria-label="Greeting">
+            <option>Hi</option><option>Hello</option><option>Dear</option>
+          </select>
+          <input id="f-name" type="text" />
+        </div>
+        <p class="ed-hint" id="hint-name"></p>
+      </div>
+
+      <div class="ed-field">
+        <label for="f-enddate">Campaign end date</label>
+        <input id="f-enddate" type="date" value="2026-12-30" />
+        <p class="ed-hint" id="hint-enddate">Defaults to December 30, 2026. Updates flyer &amp; message dates.</p>
+      </div>
+
+      <div class="ed-field ed-full">
+        <label for="f-code">Recipient&rsquo;s coupon code</label>
+        <input id="f-code" type="text" autocomplete="off" spellcheck="false" placeholder="Paste this customer&rsquo;s code" />
+        <p class="ed-hint">Shown in the coupon box. Leave blank for someone without a code: the box then invites them to sign up at 123stickers.com to get one.</p>
+      </div>
+
+      <div class="ed-field ed-full">
+        <label for="f-preset">Starting message</label>
+        <select id="f-preset"></select>
+        <p class="ed-hint">Choosing one replaces the text in the message box.</p>
+      </div>
+
+      <div class="ed-field ed-full">
+        <label for="f-message">Message (edit freely; leave a blank line between paragraphs)</label>
+        <textarea id="f-message"></textarea>
+      </div>
+
+      <div class="ed-field">
+        <label for="f-signoff">Sign-off</label>
+        <input id="f-signoff" type="text" list="signoff-list" />
+        <datalist id="signoff-list">
+          <option value="Best regards,"></option>
+          <option value="Warm regards,"></option>
+          <option value="Regards,"></option>
+          <option value="Happy New Year,"></option>
+          <option value="Wishing you a great 2027,"></option>
+        </datalist>
+      </div>
+
+      <div class="ed-field">
+        <label for="f-sender">Your name</label>
+        <input id="f-sender" type="text" placeholder="e.g. Philip Abraham" />
+        <p class="ed-hint">Remembered on this computer for next time.</p>
+      </div>
+
+      <div class="ed-field ed-full">
+        <label for="f-title">Your title / company (optional)</label>
+        <input id="f-title" type="text" placeholder="e.g. CEO, Reubro International" />
+      </div>
+
+      <div class="ed-field">
+        <label for="f-web1">Website 1 (optional)</label>
+        <input id="f-web1" type="text" placeholder="e.g. www.reubro.com" />
+      </div>
+
+      <div class="ed-field">
+        <label for="f-web2">Website 2 (optional)</label>
+        <input id="f-web2" type="text" placeholder="e.g. www.123stickers.com" />
+      </div>
+
+      <div class="ed-field">
+        <label for="f-phone">Mobile / WhatsApp (optional)</label>
+        <input id="f-phone" type="text" placeholder="e.g. +1 555 123 4567" />
+      </div>
+
+      <div class="ed-field">
+        <label for="f-email">Email (optional)</label>
+        <input id="f-email" type="email" placeholder="e.g. philip@reubro.com" />
+      </div>
+
+      <p class="ed-hint ed-full" style="margin-top:-6px;">Each filled-in detail is shown on its own line under your name; blank ones are left out. All are remembered on this computer.</p>
+    </div>
+
+    <div class="ed-actions">
+      <button class="ed-btn ed-btn-primary" id="btn-generate" type="button">Generate flyer</button>
+      <button class="ed-btn ed-btn-dark" id="btn-copy" type="button">Copy flyer for Gmail</button>
+      <span class="ed-status" id="status" role="status" aria-live="polite"></span>
+    </div>
+    <p class="ed-notice" id="hero-notice"></p>
+    <p class="ed-howto">In Gmail, click <strong>Compose</strong>, paste the subject, then click in the message body and press <kbd>Ctrl</kbd>+<kbd>V</kbd> (<kbd>&#8984;</kbd>+<kbd>V</kbd> on a Mac). Send yourself a test first to see how it looks.</p>
+  </div>
+</div>
+
+<div class="ed-preview-head">
+  <h2>Flyer preview</h2>
+  <span class="ed-stale" id="stale">You have unsaved edits. Click Generate to update the preview.</span>
+</div>
+<div class="ed-flyer" id="flyer"></div>
+
+<script>
+const DEFAULT_END_DATE = "2026-12-30";
+const MONTHS = [
+  "January", "February", "March", "April", "May", "June",
+  "July", "August", "September", "October", "November", "December"
+];
+
+const CFG = {
+  "pageTitle": "Flyer 11: Coupon Extended to December 30",
+  "intro": "For everybody. Add the recipient\u2019s name and coupon code, adjust the message and your signature, click Generate, then Copy and paste into Gmail.",
+  "subjects": [
+    "Good news: your 10% off is extended to {END_DATE}",
+    "We\u2019ve extended your 10% off",
+    "More time to save: 10% off until {END_DATE}"
+  ],
+  "greeting": "Hi",
+  "namePlaceholder": "e.g. Sarah, or Mr. Thomas",
+  "signoff": "Happy New Year,",
+  "messages": [
+    {
+      "label": "Coupon extended (default)",
+      "text": "The holidays are a busy time, so we’ve given you longer to use your Christmas coupon. It now works until {END_DATE}, the last date to use it in 2026.\n\nTake 10% off custom stickers, labels, decals and banners. There’s no upper limit, so it’s a good time to stock up for 2027."
+    },
+    {
+      "label": "Short note",
+      "text": "Good news: your 10% off coupon for www.123stickers.com is extended until {END_DATE}. It works on your entire order, with no upper limit."
+    },
+    {
+      "label": "Stock up for 2027",
+      "text": "If you’ll need stickers, labels, decals or banners in the new year, this is a good time to order. We’ve extended your 10% off coupon until {END_DATE}.\n\nIt covers your entire order with no upper limit, so the more you order, the more you save."
+    },
+    {
+      "label": "New contact without a coupon code",
+      "text": "I’d like to introduce www.123stickers.com. We print custom stickers, labels, decals and banners, made in the USA.\n\nWe’ve extended our year-end sale, so you can take 10% off your entire order until {END_DATE}, with no upper limit. Sign up on the website to get your coupon."
+    }
+  ],
+  "heroUrl": "https://raw.githubusercontent.com/sarath-reubro/email-assets/main/123_f11_hero_extended.jpg"
+};
+
+const FALLBACK_HERO = "https://raw.githubusercontent.com/sarath-reubro/email-assets/main/123_f5_hero.png";
+const SITE = "https://www.123stickers.com/";
+const FONT = "'Segoe UI', Helvetica, Arial, sans-serif";
+const $ = (id) => document.getElementById(id);
+const SAVED_FIELDS = {
+  "f-sender": "123stickers_xmas_sender",
+  "f-title": "123stickers_xmas_title",
+  "f-web1": "123stickers_xmas_web1",
+  "f-web2": "123stickers_xmas_web2",
+  "f-phone": "123stickers_xmas_phone",
+  "f-email": "123stickers_xmas_email",
+};
+
+let heroSrc = CFG.heroUrl;
+let stale = false;
+let currentEndDate = formatEndDate(DEFAULT_END_DATE);
+
+/* ---------- helpers ---------- */
+function esc(s) {
+  return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+function escapeRegex(s) {
+  return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+function formatEndDate(iso) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec((iso || "").trim());
+  let valid = false;
+  let y = 2026, mo = 11, d = 30;
+  if (m) {
+    y = Number(m[1]);
+    mo = Number(m[2]) - 1;
+    d = Number(m[3]);
+    const dt = new Date(y, mo, d);
+    valid = dt.getFullYear() === y && dt.getMonth() === mo && dt.getDate() === d;
+  }
+  const year = valid ? y : 2026;
+  const month = valid ? MONTHS[mo] : "December";
+  const day = valid ? d : 30;
+  const short = month + " " + day;
+  const long = short + ", " + year;
+  return {
+    iso: valid ? m[0] : DEFAULT_END_DATE,
+    short,
+    long
+  };
+}
+function applyTemplateDate(tmpl, dateInfo) {
+  return tmpl.replace(/\{END_DATE\}/g, dateInfo.short);
+}
+function linkify(escaped) {
+  return escaped.replace(/(?:https?:\/\/)?(?:www\.)?123stickers\.com(?:\/[^\s<]*)?/gi, function (m) {
+    const href = /^https?:/i.test(m) ? m : "https://" + m.replace(/^www\./i, "www.");
+    return '<a href="' + href + '" target="_blank" style="color:#0E1B4D; font-weight:700; text-decoration:underline;">' + m + "</a>";
+  });
+}
+function getState() {
+  return {
+    greeting: $("f-greeting").value,
+    name: $("f-name").value.trim(),
+    endDate: formatEndDate($("f-enddate").value),
+    code: $("f-code").value.trim(),
+    message: $("f-message").value,
+    signoff: $("f-signoff").value.trim(),
+    sender: $("f-sender").value.trim(),
+    title: $("f-title").value.trim(),
+    web1: $("f-web1").value.trim(),
+    web2: $("f-web2").value.trim(),
+    phone: $("f-phone").value.trim(),
+    email: $("f-email").value.trim(),
+  };
+}
+function greetingLine(s) {
+  if (s.name) return s.greeting + " " + s.name + ",";
+  return s.greeting === "Dear" ? "Dear [Name]," : s.greeting + ",";
+}
+function nameHint() {
+  const g = $("f-greeting").value;
+  return g === "Dear" ? "A name is required with \u201CDear\u201D." : "Leave blank to say just \u201C" + g + ",\u201D";
+}
+function updateNameHint() {
+  $("hint-name").textContent = nameHint();
+}
+function checkName() {
+  const missing = $("f-greeting").value === "Dear" && !$("f-name").value.trim();
+  $("f-name").classList.toggle("ed-invalid", missing);
+  $("hint-name").classList.toggle("warn", missing);
+  if (missing) {
+    setStatus("Please enter the recipient\u2019s name. It\u2019s required when the greeting is \u201CDear\u201D (or choose Hi or Hello).", "warn");
+    $("f-name").focus();
+  }
+  return !missing;
+}
+function webHref(w) {
+  return /^https?:\/\//i.test(w) ? w : "https://" + w;
+}
+function phoneHref(ph) {
+  return "tel:" + ph.replace(/[^\d+]/g, "");
+}
+function signatureDetails(s) {
+  const out = [];
+  if (s.title) out.push({ text: s.title });
+  if (s.web1) out.push({ text: s.web1, href: webHref(s.web1) });
+  if (s.web2) out.push({ text: s.web2, href: webHref(s.web2) });
+  if (s.phone) out.push({ text: s.phone, href: phoneHref(s.phone), label: "Mobile / WhatsApp: " });
+  if (s.email) out.push({ text: s.email, href: "mailto:" + s.email, label: "Email: " });
+  return out;
+}
+function paragraphs(text) {
+  return text.replace(/\r/g, "").trim().split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
+}
+function p(style, html) {
+  return '<p style="margin:0; ' + style + '">' + html + "</p>";
+}
+
+/* ---------- email HTML (same design as 123stickers_xmas_flyer_11_extended.html) ---------- */
+function buildEmail(s) {
+  const d = s.endDate;
+  const body = "font-size:16px; line-height:25px; color:#26335C;";
+  const dateRe = new RegExp("(" + escapeRegex(d.long) + "|" + escapeRegex(d.short) + ")(?!\\d)", "g");
+  const msgHtml = paragraphs(s.message).map((para) =>
+    p("margin:14px 0 0 0; " + body,
+      linkify(esc(para))
+        .replace(dateRe, '<strong style="color:#0E1B4D; white-space:nowrap;">$1</strong>')
+        .replace(/\b10% off\b/g, '<strong style="color:#0E1B4D;">10% off</strong>')
+        .replace(/\n/g, "<br />"))
+  ).join("");
+
+  const sigLines = ['<strong style="color:#0E1B4D;">' + esc(s.sender || "The 123stickers team") + "</strong>"];
+  signatureDetails(s).forEach((item) => {
+    const val = item.href
+      ? '<a href="' + esc(item.href) + '" target="_blank" style="color:#0E1B4D; text-decoration:underline;">' + esc(item.text) + "</a>"
+      : esc(item.text);
+    sigLines.push('<span style="font-size:14px; line-height:21px; color:#5A6688;">' + (item.label ? esc(item.label) : "") + val + "</span>");
+  });
+  const signature = p("margin:20px 0 0 0; " + body, (s.signoff ? esc(s.signoff) + "<br />" : "") + sigLines.join("<br />"));
+
+  const small = "font-size:14px; font-weight:600; line-height:20px; color:#26335C;";
+  const coupon = s.code
+    ? p(small, "Enter this code at checkout") +
+      p("margin:6px 0 0 0; font-family:'Roboto Mono', 'Courier New', monospace; font-size:28px; font-weight:700; line-height:34px; letter-spacing:1px; word-break:break-word; color:#C8283D;", esc(s.code))
+    : p(small, "New to 123stickers?") +
+      p("margin:6px 0 0 0; font-size:22px; font-weight:700; line-height:29px; color:#C8283D;", 'Sign up at <a href="' + SITE + '" target="_blank" style="color:#C8283D; text-decoration:underline;">123stickers.com</a> to get your coupon');
+
+  const used = s.code ? p(body, "Already used your coupon? Thank you for your order.") : "";
+  const why = s.sender ? "You&#8217;re receiving this email from " + esc(s.sender) + ". " : "";
+
+  return `<table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" bgcolor="#F1F3FB" style="background-color:#F1F3FB; width:100%; font-family:${FONT};">
+<tr><td align="center" valign="top" style="padding:26px 0 30px 0; font-family:${FONT};">
+  <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="600" style="max-width:600px; width:100%;">
+      <!-- Logo -->
+      <tr>
+      <td align="center" style="padding:0 0 20px 0;">
+      <a href="https://www.123stickers.com/" target="_blank" style="text-decoration:none;">
+      <img src="https://raw.githubusercontent.com/sarath-reubro/email-assets/main/123_f5_logo.png" alt="123stickers.com" width="145" height="48" style="display:block; border:0; width:145px; height:48px; margin:0 auto;" />
+      </a>
+      </td>
+      </tr>
+      <!-- White card -->
+      <tr><td bgcolor="#FFFFFF" style="background-color:#FFFFFF; border-radius:16px;">
+      <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%">
+      <!-- Personal note -->
+      <tr><td align="left" style="padding:32px 28px 30px 28px; border-bottom:1px solid #D5DBEF;">
+      ${p(body, esc(greetingLine(s)))}${msgHtml}${signature}
+      </td></tr>
+      <!-- Offer -->
+      <tr>
+      <td align="center" style="padding:36px 28px 14px 28px;">
+      <p style="margin:0; font-size:16px; font-weight:700; line-height:22px; letter-spacing:0.5px; color:#3F5C8C;">YEAR-END SALE EXTENDED</p>
+      <h1 style="margin:4px 0 0 0; font-size:60px; font-weight:800; line-height:66px; letter-spacing:-1px; color:#C8283D;">10% OFF</h1>
+      <p style="margin:4px 0 0 0; font-size:14px; font-weight:600; line-height:20px; letter-spacing:0.5px; color:#C8283D;">YOUR ENTIRE ORDER*</p>
+      </td>
+      </tr>
+      <!-- Hero image -->
+      <tr>
+      <td align="center" style="font-size:0; line-height:0;">
+      <a href="https://www.123stickers.com/" target="_blank" style="text-decoration:none;">
+      <img src="${heroSrc}"
+      alt="A polar bear cub in a red scarf pressing a round red 10% OFF sticker onto a frosty shop window" width="600"
+      style="display:block; border:0; width:100%; max-width:600px; height:auto; font-size:15px; line-height:22px; color:#0E1B33;" />
+      </a>
+      </td>
+      </tr>
+      <!-- Coupon -->
+      <tr><td align="center" style="padding:26px 28px 0 28px;">
+      <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%"><tr>
+      <td align="center" bgcolor="#FFF6F6" style="background-color:#FFF6F6; border:2px dashed #C8283D; border-radius:12px; padding:18px 16px;">
+      ${coupon}${p("margin:6px 0 0 0; " + small, "Valid until " + esc(d.long))}
+      </td></tr></table>
+      </td></tr>
+      <!-- Button -->
+      <tr>
+      <td align="center" style="padding:22px 28px 0 28px;">
+      <a href="https://www.123stickers.com/" target="_blank" style="display:inline-block; width:228px; max-width:100%; background-color:#0E1B4D; border-radius:6px; font-size:16px; font-weight:700; line-height:50px; text-align:center; color:#FFFFFF; text-decoration:none;">Order now</a>
+      </td>
+      </tr>
+      <!-- Savings cards -->
+      <tr>
+      <td align="center" style="padding:28px 25px 0 25px;">
+      <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" style="table-layout:fixed;">
+      <tr>
+      <td width="33%" valign="top" style="padding:0 3px;">
+      <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%"><tr>
+      <td align="center" bgcolor="#F6F8FE" style="background-color:#F6F8FE; border:1px solid #D5DBEF; border-radius:10px; padding:18px 2px;">
+      <p style="margin:0; font-size:14px; line-height:20px; color:#5A6688;"><span style="text-decoration:line-through;">$250</span> order</p>
+      <p style="margin:2px 0 0 0; font-size:26px; font-weight:800; line-height:36px; color:#0E1B4D;">$225</p>
+      <p style="margin:4px 0 0 0; font-size:14px; font-weight:700; line-height:20px; color:#C8283D;">Save $25</p>
+      </td>
+      </tr></table>
+      </td>
+      <td width="34%" valign="top" style="padding:0 3px;">
+      <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%"><tr>
+      <td align="center" bgcolor="#F6F8FE" style="background-color:#F6F8FE; border:1px solid #D5DBEF; border-radius:10px; padding:18px 2px;">
+      <p style="margin:0; font-size:14px; line-height:20px; color:#5A6688;"><span style="text-decoration:line-through;">$500</span> order</p>
+      <p style="margin:2px 0 0 0; font-size:26px; font-weight:800; line-height:36px; color:#0E1B4D;">$450</p>
+      <p style="margin:4px 0 0 0; font-size:14px; font-weight:700; line-height:20px; color:#C8283D;">Save $50</p>
+      </td>
+      </tr></table>
+      </td>
+      <td width="33%" valign="top" style="padding:0 3px;">
+      <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%"><tr>
+      <td align="center" bgcolor="#F6F8FE" style="background-color:#F6F8FE; border:1px solid #D5DBEF; border-radius:10px; padding:18px 2px;">
+      <p style="margin:0; font-size:14px; line-height:20px; color:#5A6688;"><span style="text-decoration:line-through;">$1,000</span> order</p>
+      <p style="margin:2px 0 0 0; font-size:26px; font-weight:800; line-height:36px; color:#0E1B4D;">$900</p>
+      <p style="margin:4px 0 0 0; font-size:14px; font-weight:700; line-height:20px; color:#C8283D;">Save $100</p>
+      </td>
+      </tr></table>
+      </td>
+      </tr>
+      </table>
+      </td>
+      </tr>
+      <!-- Help -->
+      <tr><td align="left" style="padding:28px 28px 0 28px;">
+      ${used}${p((used ? "margin:14px 0 0 0; " : "") + body, 'Need a hand? Call <a href="tel:+18777784253" style="color:#0E1B4D; font-weight:700; text-decoration:none; white-space:nowrap;">877-778-4253</a> or email <a href="mailto:sales@123stickers.com" style="color:#0E1B4D; font-weight:700; text-decoration:underline; white-space:nowrap;">sales@123stickers.com</a>.')}
+      </td></tr>
+      <!-- Fine print -->
+      <tr><td align="left" style="padding:26px 28px 34px 28px;">
+      <p style="margin:0; font-size:12px; line-height:18px; color:#5A6688;">*Offer valid until ${esc(d.long)} on orders placed at <a href="${SITE}" target="_blank" style="color:#5A6688; text-decoration:underline;">123stickers.com</a>. One use per customer, on one order. No maximum discount. Ships within the USA.</p>
+      </td></tr>
+      </table>
+      </td></tr>
+      <!-- Footer -->
+      <tr><td align="center" style="padding:24px 32px 0 32px;">
+      <p style="margin:0; font-size:12px; line-height:18px; color:#5A6688;">123stickers.com &#183; Custom printing since 1998<br />Charles Ridgeway, 642 Thomasville Dr, Medford, Oregon 97504</p>
+      <p style="margin:8px 0 0 0; font-size:12px; line-height:18px; color:#5A6688;">${why}If you would prefer not to receive further emails from us, simply reply with <strong>UNSUBSCRIBE</strong>.</p>
+      </td></tr>
+  </table>
+</td></tr></table>`;
+}
+
+function buildPlain(s) {
+  const lines = [greetingLine(s), "", paragraphs(s.message).join("\n\n")];
+  const sig = [s.sender || "The 123stickers team"].concat(signatureDetails(s).map((d) => (d.label || "") + d.text));
+  lines.push("", (s.signoff ? s.signoff + "\n" : "") + sig.join("\n"));
+  lines.push("", s.code
+    ? "Your 10% off coupon code: " + s.code + " (valid until " + s.endDate.long + ")"
+    : "Sign up to get your 10% off coupon (valid until " + s.endDate.long + ")", SITE);
+  lines.push("", "If you would prefer not to receive further emails from us, simply reply with UNSUBSCRIBE.");
+  return lines.join("\n");
+}
+
+/* ---------- UI ---------- */
+function setStatus(msg, kind) {
+  const el = $("status");
+  el.textContent = msg;
+  el.className = "ed-status" + (kind ? " " + kind : "");
+}
+function setStale(v) {
+  stale = v;
+  $("stale").style.display = v ? "inline" : "none";
+}
+function render() {
+  $("flyer").innerHTML = buildEmail(getState());
+  setStale(false);
+}
+function storeSender() {
+  try {
+    Object.keys(SAVED_FIELDS).forEach((id) => localStorage.setItem(SAVED_FIELDS[id], $(id).value.trim()));
+  } catch (e) {}
+}
+
+async function copyRich(html, plain) {
+  try {
+    if (!window.ClipboardItem || !navigator.clipboard || !navigator.clipboard.write) throw new Error("no rich clipboard");
+    await navigator.clipboard.write([new ClipboardItem({
+      "text/html": new Blob([html], { type: "text/html" }),
+      "text/plain": new Blob([plain], { type: "text/plain" }),
+    })]);
+    return true;
+  } catch (e) {
+    const sel = window.getSelection();
+    const range = document.createRange();
+    range.selectNodeContents($("flyer"));
+    sel.removeAllRanges();
+    sel.addRange(range);
+    let ok = false;
+    try { ok = document.execCommand("copy"); } catch (err) { ok = false; }
+    sel.removeAllRanges();
+    return ok;
+  }
+}
+async function copyText(text) {
+  try { await navigator.clipboard.writeText(text); return true; }
+  catch (e) {
+    const ta = document.createElement("textarea");
+    ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    let ok = false; try { ok = document.execCommand("copy"); } catch (err) {}
+    ta.remove(); return ok;
+  }
+}
+
+function syncEndDate(isFinal) {
+  const raw = $("f-enddate").value;
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(raw)) {
+    if (!isFinal) return;
+    $("f-enddate").value = DEFAULT_END_DATE;
+  }
+  const next = formatEndDate($("f-enddate").value);
+  if (isFinal && $("f-enddate").value !== next.iso) $("f-enddate").value = next.iso;
+  ["f-subject", "f-message"].forEach((id) => {
+    let txt = $(id).value;
+    [[currentEndDate.long, next.long], [currentEndDate.short, next.short]].forEach(([from, to]) => {
+      if (from !== to) txt = txt.replace(new RegExp(escapeRegex(from) + "(?!\\d)", "g"), to);
+    });
+    $(id).value = txt;
+  });
+  currentEndDate = next;
+  document.querySelectorAll("#subject-pills .ed-pill").forEach((b) => { b.textContent = applyTemplateDate(b.dataset.template, next); });
+  $("hint-enddate").textContent = "Showing: Valid until " + next.long + " (defaults to December 30, 2026).";
+  setStale(true);
+  setStatus("");
+}
+
+function init() {
+  document.title = CFG.pageTitle;
+  $("ed-title").textContent = CFG.pageTitle;
+  $("ed-intro").textContent = CFG.intro;
+  $("f-subject").value = applyTemplateDate(CFG.subjects[0], formatEndDate(DEFAULT_END_DATE));
+  $("f-greeting").value = CFG.greeting;
+  $("f-name").placeholder = CFG.namePlaceholder;
+  updateNameHint();
+  $("f-signoff").value = CFG.signoff;
+  $("f-enddate").value = DEFAULT_END_DATE;
+  currentEndDate = formatEndDate(DEFAULT_END_DATE);
+
+  CFG.subjects.forEach((subj) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "ed-pill";
+    btn.textContent = applyTemplateDate(subj, currentEndDate);
+    btn.dataset.template = subj;
+    btn.addEventListener("click", () => {
+      $("f-subject").value = applyTemplateDate(subj, currentEndDate);
+      setStatus("Subject updated.", "ok");
+    });
+    $("subject-pills").appendChild(btn);
+  });
+
+  CFG.messages.forEach((m, i) => {
+    const o = document.createElement("option");
+    o.value = String(i);
+    o.textContent = m.label;
+    $("f-preset").appendChild(o);
+  });
+  $("f-message").value = applyTemplateDate(CFG.messages[0].text, currentEndDate);
+
+  try {
+    Object.keys(SAVED_FIELDS).forEach((id) => {
+      const v = localStorage.getItem(SAVED_FIELDS[id]);
+      if (v) $(id).value = v;
+    });
+  } catch (e) {}
+
+  $("f-preset").addEventListener("change", (e) => {
+    currentEndDate = formatEndDate($("f-enddate").value);
+    $("f-message").value = applyTemplateDate(CFG.messages[Number(e.target.value)].text, currentEndDate);
+    setStale(true);
+    setStatus("");
+  });
+  $("f-enddate").addEventListener("input", () => syncEndDate(false));
+  $("f-enddate").addEventListener("change", () => syncEndDate(true));
+
+  ["f-greeting", "f-name", "f-code", "f-message", "f-signoff"].concat(Object.keys(SAVED_FIELDS)).forEach((id) =>
+    $(id).addEventListener("input", () => { setStale(true); setStatus(""); })
+  );
+  Object.keys(SAVED_FIELDS).forEach((id) => $(id).addEventListener("change", storeSender));
+  $("f-greeting").addEventListener("change", () => {
+    updateNameHint();
+    $("f-name").classList.remove("ed-invalid");
+    $("hint-name").classList.remove("warn");
+  });
+  $("f-name").addEventListener("input", () => {
+    $("f-name").classList.remove("ed-invalid");
+    $("hint-name").classList.remove("warn");
+  });
+
+  $("btn-generate").addEventListener("click", () => {
+    if (!checkName()) return;
+    render();
+    storeSender();
+    setStatus("Flyer updated.", "ok");
+  });
+
+  $("btn-copy").addEventListener("click", async () => {
+    if (!checkName()) return;
+    render();
+    storeSender();
+    const s = getState();
+    if (!paragraphs(s.message).length) { setStatus("The message is empty. Add a message first.", "warn"); return; }
+    const ok = await copyRich($("flyer").innerHTML, buildPlain(s));
+    if (!ok) { setStatus("Copy didn't work in this browser. Select the preview below and press Ctrl+C.", "warn"); return; }
+    const tips = [];
+    if (!s.name) tips.push("no recipient name");
+    if (!s.code) tips.push("no coupon code (the box invites them to sign up instead)");
+    if (!s.sender) tips.push("no sender name (signed as The 123stickers team)");
+    setStatus(tips.length ? "Copied, but note: " + tips.join(", ") + "." : "Copied! Paste it into the Gmail message body.", tips.length ? "warn" : "ok");
+  });
+
+  $("btn-subject").addEventListener("click", async () => {
+    const ok = await copyText($("f-subject").value);
+    setStatus(ok ? "Subject copied." : "Couldn't copy the subject. Select it and press Ctrl+C.", ok ? "ok" : "warn");
+  });
+
+  render();
+
+  const probe = new Image();
+  probe.onerror = () => {
+    heroSrc = FALLBACK_HERO;
+    const n = $("hero-notice");
+    n.textContent = "This flyer's own hero image isn't online yet (" + CFG.heroUrl.split("/").pop() + "), so the generic Christmas image is shown and will be copied for now.";
+    n.style.display = "block";
+    const wasStale = stale; render(); setStale(wasStale);
+  };
+  probe.src = CFG.heroUrl;
+}
+init();
+</script>
+</body>
+</html>
